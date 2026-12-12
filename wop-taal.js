@@ -136,7 +136,9 @@
     'Mijn vaardigheden': 'My skills',
     'Nog niets in de werf.': 'Nothing in the shipyard yet.',
     'Sails (snelheid)': 'Sails (speed)',
-    'Schip aan anker leggen': 'Anchor a ship', '(kies)': '(choose)'
+    'Schip aan anker leggen': 'Anchor a ship', '(kies)': '(choose)',
+    '(optioneel)': '(optional)', 'bv. 100': 'e.g. 100', '+ Regel': '+ Row',
+    'Naam, bv. Repair Speed': 'Name, e.g. Repair Speed', 'Waarde, bv. 4.6 AP/min.': 'Value, e.g. 4.6 AP/min.'
   };
 
   // ---------- landnamen (zoals ze in LANDNAAM staan) ----------
