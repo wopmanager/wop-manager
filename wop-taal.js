@@ -139,6 +139,7 @@
     'Schip aan anker leggen': 'Anchor a ship', '(kies)': '(choose)',
     '(optioneel)': '(optional)', 'bv. 100': 'e.g. 100', '+ Regel': '+ Row',
     'Nog in opbouw: deze lijst is nog niet compleet.': 'Still under construction: this list is not complete yet.',
+    'Oorlog: hier kun je (voorlopig) niet naar binnen.': "War: you can't enter here (for now).",
     'Naam, bv. Repair Speed': 'Name, e.g. Repair Speed', 'Waarde, bv. 4.6 AP/min.': 'Value, e.g. 4.6 AP/min.'
   };
 
