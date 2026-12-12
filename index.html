@@ -669,7 +669,7 @@ let data = {};
 try { data = JSON.parse(localStorage.getItem(SLEUTEL)) || {}; } catch (e) {}
 let gekozen = null, filter = 'mijn';
 const ANKER_SLEUTEL = eigenSleutel('wop-logboek-anker');
-const SOORTEN = [['crew', 'Crew'], ['cargo', 'Cargo hold'], ['cannons', 'Cannons'], ['sails', 'Sails (snelheid)'],
+const SOORTEN = [['crew', 'Crew'], ['cargo', 'Cargo hold'], ['cannons', 'Cannons'], ['sails', 'Sails (speed)'],
   ['cabins', 'Cabins']];
 // per type: max. upgrades, en wat 1 upgrade geeft aan crew, laadruimte, kanonnen, cabins, knopen
 const UPGRADES = {
@@ -1495,7 +1495,7 @@ function maakUpVelden(p) {
 // de regels onder een schip: wat het kan en welke upgrades erop zitten
 function schipUitleg(s) {
   const w = schipWaarden(s), ups = SOORTEN.filter(([k]) => s.up[k]).map(([k, n]) => n + ' ' + s.up[k]);
-  return [el('small', 'cargo ' + w.laad + ' · cabins ' + w.cabins + ' · crew max ' + w.crew + ' · kanonnen ' + w.kanonnen),
+  return [el('small', 'cargo ' + w.laad + ' · cabins ' + w.cabins + ' · crew max ' + w.crew + ' · cannons ' + w.kanonnen),
     el('small', ups.length ? 'Upgrades: ' + ups.join(', ') : 'Geen upgrades'),
     el('small', 'Upgrades over: ' + (UPGRADES[s.type][0] - Object.values(s.up).reduce((a, n) => a + n, 0)))];
 }

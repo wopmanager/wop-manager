@@ -257,7 +257,9 @@
     [/^([\d.]+) t\/m ([\d.]+)$/, function (m, a, b) { return a + ' to ' + b; }],
     [/^Voor anker in één haven: schepen met samen hoogstens (\d+) navigatie\.$/, function (m, n) {
       return 'At anchor in one harbour: ships with a combined maximum of ' + n + ' navigation.';
-    }]
+    }],
+    [/^Geen upgrades$/, 'No upgrades'],
+    [/^Upgrades over: (\d+)$/, function (m, n) { return 'Upgrades left: ' + n; }]
   ];
 
   function vertaal(s) {
