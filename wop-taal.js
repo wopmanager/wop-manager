@@ -106,6 +106,7 @@
       'The nearest cities you have prices for. Distance sailed along the coast. Profit per item on the first item.',
     '⚔ niet binnen': '⚔ cannot enter',
     'Datum niet bekend': 'Date not known',
+    '(geen)': '(none)',
     'WoP-manager': 'WoP-manager'
   };
 
