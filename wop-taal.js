@@ -83,15 +83,41 @@
     'Steden die bijna het meeste betalen, dichtstbij bovenaan. Afstand langs de kust gevaren, alleen steden waarvan je prijzen stuurde.':
       'Cities paying almost the most, nearest at the top. Distance sailed along the coast, only cities whose prices you sent.',
     'Winst per stuk. Tussen haakjes de speldatum waarop de verkoopprijs gezien is.': 'Profit per item. In brackets the game date on which the selling price was seen.',
-    'Voegt niets toe': 'Adds nothing', 'Overgeslagen door oorlog: ': 'Skipped due to war: ', 'Wijzigingen (': 'Changes (',
+    'Voegt niets toe': 'Adds nothing', 'Overgeslagen door oorlog: ': 'Skipped due to war: ',
+    'Oorlogen nog niet opgehaald: start de meekijker.': 'Wars not fetched yet: start the meekijker.',
+    'buit': 'loot',
     'WoP-manager': 'WoP-manager'
   };
+
+  // ---------- landnamen (zoals ze in LANDNAAM staan) ----------
+  var LAND_EN = {Spanje: 'Spain', Engeland: 'England', Holland: 'Holland', Frankrijk: 'France', 'de piraten': 'the pirates', Portugal: 'Portugal'};
+  function vertaalLand(naam) { return LAND_EN[naam] || naam; }
+  function vertaalLandLijst(lijst) { return lijst.split(', ').map(vertaalLand).join(', '); }
 
   // ---------- stukjes binnen opgebouwde teksten ----------
   var STUK = [
     [/^(\S+): stad met fort, (.+) is in oorlog met (.+)\. Niet binnen: oorlog\.$/, function (m, stad, vijand, eigen) {
-      return stad + ': city with a fort, ' + vijand + ' is at war with ' + eigen + '. Cannot enter: at war.';
+      return stad + ': city with a fort, ' + vertaalLand(vijand) + ' is at war with ' + vertaalLand(eigen) + '. Cannot enter: at war.';
     }],
+    [/^⚔ (.+) in oorlog met: (.+)$/, function (m, land, lijst) { return '⚔ ' + vertaalLand(land) + ' at war with: ' + vertaalLandLijst(lijst); }],
+    [/^(.+) heeft nu geen oorlog$/, function (m, land) { return vertaalLand(land) + ' is not at war right now'; }],
+    [/^Bekeken om (\d{1,2}:\d{2})(?: op ([\d\-]+))?(\. Kan verouderd zijn: start de meekijker\.)?$/, function (m, tijd, datum, oud) {
+      return 'Checked at ' + tijd + (datum ? ' on ' + datum : '') + (oud ? '. May be outdated: start the meekijker.' : '');
+    }],
+    [/^(\d{1,2}-\d{1,2}) tussen (\d{1,2}:\d{2}) en (\d{1,2}:\d{2}): (oorlog met|vrede met) (.+)$/, function (m, dag, van, tot, soort, land) {
+      return dag + ' between ' + van + ' and ' + tot + ': ' + (soort === 'oorlog met' ? 'at war with ' : 'at peace with ') + vertaalLand(land);
+    }],
+    [/^(Geen handelswaar aan boord\. )?Geteld in (.+), (\d{1,2}-\d{1,2}) om (\d{1,2}:\d{2})(, daarna bijgewerkt met Mijn lading)?\.$/, function (m, geen, stad, datum, tijd, bij) {
+      return (geen ? 'No cargo on board. ' : '') + 'Counted in ' + stad + ', ' + datum + ' at ' + tijd + (bij ? ', updated afterward with My cargo' : '') + '.';
+    }],
+    [/^(Geen handelswaar aan boord\. )?Geteld op zee, (\d{1,2}-\d{1,2}) om (\d{1,2}:\d{2})(, daarna bijgewerkt met Mijn lading)?\.$/, function (m, geen, datum, tijd, bij) {
+      return (geen ? 'No cargo on board. ' : '') + 'Counted at sea, ' + datum + ' at ' + tijd + (bij ? ', updated afterward with My cargo' : '') + '.';
+    }],
+    [/^(Geen handelswaar aan boord\. )?Uit Mijn lading\. Druk bij een Merchant op F8, dan staat hier je echte lading\.$/, function (m, geen) {
+      return (geen ? 'No cargo on board. ' : '') + 'From My cargo. Press F8 at a Merchant, then your real cargo will show here.';
+    }],
+    [/^betaald (.+)$/, function (m, bedrag) { return 'paid ' + bedrag; }],
+    [/^Wijzigingen \((\d+)\)$/, function (m, n) { return 'Changes (' + n + ')'; }],
     [/^Niet binnen: oorlog$/, 'Cannot enter: at war'],
     [/^Laatst bijgewerkt: (.+)$/, function (m, d) { return 'Last updated: ' + d; }],
     [/^naar (.+) (\S+ [\d.,]+) · (\d+) zeemijl$/, function (m, stad, prijs, mijl) { return 'to ' + stad + ' ' + prijs + ' · ' + mijl + ' nautical miles'; }],
