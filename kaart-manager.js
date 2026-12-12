@@ -73,10 +73,6 @@
   $('kAlles').onclick = () => { $('kVolg').checked = false; zoom = 0; plaats(); };
 
   // ---- steden ------------------------------------------------------------
-  const VERREKIJKER = '<svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="11" fill="#fff8e6" stroke="#2a2118"/>'
-    + '<g fill="#2a2118"><circle cx="8" cy="14" r="3.6"/><circle cx="16" cy="14" r="3.6"/><rect x="6" y="7" width="4" height="6"/><rect x="14" y="7" width="4" height="6"/><rect x="10" y="12" width="4" height="2"/></g>'
-    + '<path d="M4 4 20 20M20 4 4 20" stroke="#c0261b" stroke-width="2.4"/></svg>';
-
   function maakSteden() {
     const goed = $('kGoed').value;
     const steden = STEDEN.map(s => {
@@ -93,7 +89,6 @@
       const tekst = el('span', '', 'kTekst');
       tekst.append(el('span', s.naam, 'kNaam'), el('span', letters, 'kKen'));
       knop.append(dot, tekst);
-      if (!bezocht(s.naam)) knop.insertAdjacentHTML('beforeend', VERREKIJKER.replace('<svg ', '<svg class="kVerr" '));
       if (goed && PRIJZEN[s.naam]) {
         const [voorraad, k, v] = PRIJZEN[s.naam].goederen[goed] || [0, 0, 0];
         const delen = [];
