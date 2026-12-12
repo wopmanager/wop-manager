@@ -108,15 +108,39 @@
       'The nearest cities you have prices for. Distance sailed along the coast. Profit per item on the first item.',
     '⚔ niet binnen': '⚔ cannot enter',
     'Datum niet bekend': 'Date not known',
-    '(geen)': '(none)',
+    '(geen)': '(none)', '(niet bekend)': '(not known)',
     'Vul eerst rechts in waar je bent.': 'First fill in where you are on the right.',
-    'WoP-manager': 'WoP-manager'
+    'WoP-manager': 'WoP-manager',
+    'Gekocht en nog niet verkocht': 'Bought and not sold yet',
+    'Opschrijven': 'Write down', 'Gekocht': 'Bought', 'Buit': 'Loot', 'Verkocht': 'Sold',
+    'Aan crew gegeven': 'Given to crew', 'Verloren (gevecht)': 'Lost (battle)',
+    'Wat': 'What', 'Aantal': 'Quantity', 'Betaald per stuk': 'Paid per item', 'Waar': 'Where',
+    'Speldatum': 'Game date', 'Prijs per stuk ($)': 'Price per item ($)',
+    'Ook verkochte regels tonen': 'Also show sold lines',
+    'Alles is verkocht.': 'Everything is sold.', 'Nog leeg.': 'Still empty.',
+    'Winst uit handel': 'Profit from trading', 'Opbrengst van buit': 'Proceeds from loot', 'Samen': 'Total',
+    'onbekend': 'unknown',
+    'Staat al in Aan boord (alleen de prijs erbij)': 'Already in On board (just add the price)',
+    'Was al van boord toen de meekijker telde (alleen opschrijven)': 'Was already off board when the meekijker counted (just write it down)',
+    'Buit kost niets.': "Loot costs nothing.",
+    'Voor de crew: gaat van je lading af, maar telt niet als verkoop.': "For the crew: comes off your cargo, but doesn't count as a sale.",
+    'Verloren: gaat van je lading af, maar telt niet als verkoop.': "Lost: comes off your cargo, but doesn't count as a sale.",
+    'Vul het aantal in.': 'Fill in the quantity.',
+    'Vul de prijs per stuk in die de Merchant betaalt. Weet je het niet, laat het dan leeg.':
+      "Fill in the price per item the Merchant pays. Don't know it? Leave it empty.",
+    'Vul de prijs per stuk in. Weet je het niet, laat het dan leeg.':
+      "Fill in the price per item. Don't know it? Leave it empty.",
+    'Food, wood en cloth staan er niet bij: die gebruikt je schip zelf.':
+      "Food, wood and cloth aren't listed: your ship uses those itself."
   };
 
   // ---------- landnamen (zoals ze in LANDNAAM staan) ----------
   var LAND_EN = {Spanje: 'Spain', Engeland: 'England', Holland: 'Holland', Frankrijk: 'France', 'de piraten': 'the pirates', Portugal: 'Portugal'};
   function vertaalLand(naam) { return LAND_EN[naam] || naam; }
   function vertaalLandLijst(lijst) { return lijst.split(', ').map(vertaalLand).join(', '); }
+  function vertaalWanneer(w) {
+    return w.replace(/^(.+) om (\d{1,2}:\d{2})( \(van de site\))?$/, function (x, d, t, s) { return d + ' at ' + t + (s ? ' (from the site)' : ''); });
+  }
 
   // ---------- stukjes binnen opgebouwde teksten ----------
   var STUK = [
@@ -201,7 +225,31 @@
     [/^Jouw positie: (.+)$/, function (m, stad) { return 'Your position: ' + stad; }],
     [/^Klaar om (\d+:\d+) · nog (\d+) min$/, function (m, t, n) { return 'Ready at ' + t + ' · ' + n + ' min left'; }],
     [/^Dit schip uit je vloot halen\?$/, 'Remove this ship from your fleet?'],
-    [/^(.+) staat al op de lijst \((.+)\)\. Toch toevoegen\?$/, function (m, stad, types) { return stad + ' is already on the list (' + types + '). Add anyway?'; }]
+    [/^(.+) staat al op de lijst \((.+)\)\. Toch toevoegen\?$/, function (m, stad, types) { return stad + ' is already on the list (' + types + '). Add anyway?'; }],
+    [/^(.*[.!]) Prijs vanzelf ingevuld: ([^,]+), (.+)\. Klopt hij niet, typ dan de echte prijs\.$/, function (m, basis, stad, wanneer) {
+      return vertaal(basis) + ' Price filled in automatically: ' + stad + ', ' + vertaalWanneer(wanneer) + ". If it's wrong, type the real price.";
+    }],
+    [/^Samen (\d+) stuks\.$/, function (m, n) { return 'Total ' + n + ' items.'; }],
+    [/^Samen (\$[\d.,]+) ontvangen\.$/, function (m, bedrag) { return 'Total ' + bedrag + ' received.'; }],
+    [/^Samen (\$[\d.,]+) betaald\.$/, function (m, bedrag) { return 'Total ' + bedrag + ' paid.'; }],
+    [/^Samen (\$[\d.,]+)\. Verkoop in één keer: dan krijg je voor alles deze prijs, daarna zakt hij\.$/, function (m, bedrag) {
+      return 'Total ' + bedrag + '. Sell it all at once: you get this price for everything, then it drops.';
+    }],
+    [/^Geschiedenis \((\d+)\)$/, function (m, n) { return 'History (' + n + ')'; }],
+    [/^(Gekocht|Buit|Verkocht|Aan de crew gegeven 🎉|Verloren): (\d+) (.+?)(, bedrag onbekend| voor ([^()]+) \(([^()]+) per stuk\))?$/,
+      function (m, wat, n, goed, _suffix, prijs, perStuk) {
+        var watEn = {Gekocht: 'Bought', Buit: 'Loot', Verkocht: 'Sold', 'Aan de crew gegeven 🎉': 'Given to the crew 🎉', Verloren: 'Lost'}[wat];
+        var suffixEn = _suffix ? (prijs ? ' for ' + prijs + ' (' + perStuk + ' per item)' : ', amount unknown') : '';
+        return watEn + ': ' + n + ' ' + goed + suffixEn;
+      }],
+    [/^(.+) · speldatum (.+)$/, function (m, stad, datum) { return stad + ' · game date ' + datum; }],
+    [/^speldatum (.+)$/, function (m, datum) { return 'game date ' + datum; }],
+    [/^(verlies|winst) (\$[\d.,]+)$/, function (m, soort, bedrag) { return (soort === 'verlies' ? 'loss ' : 'profit ') + bedrag; }],
+    [/^(\d+) verkochte stuks tellen niet mee: inkoopprijs of opbrengst onbekend\.$/, function (m, n) {
+      return n + " sold items don't count: buy price or proceeds unknown.";
+    }],
+    [/^\$ 0 \(buit\)$/, '$ 0 (loot)'],
+    [/^([\d.]+) t\/m ([\d.]+)$/, function (m, a, b) { return a + ' to ' + b; }]
   ];
 
   function vertaal(s) {
