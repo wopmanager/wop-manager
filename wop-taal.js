@@ -48,8 +48,9 @@
     'Erbij': 'Add', 'Niet aanpassen': "Don't change",
     'Alle scheepstypes': 'All ship types', 'Vanaf level': 'From level', 'Kost': 'Cost', 'Max. in vloot': 'Max. in fleet', 'Laadruimte': 'Cargo hold',
     'Aankoop nieuw': 'Buy new', 'Aankoop vol upgraded': 'Buy fully upgraded', 'Bouwtijd': 'Build time',
-    'Waarden van nieuwe schepen, zonder verbeteringen van de werf. "Vol upgraded" is de nieuwprijs plus alle upgrades van de werf. Bouwtijd is de echte tijd voor een nieuw schip (een upgrade duurt anders). Bron: Game info &gt; Ships op de website.':
-      'Values for new ships, without shipyard upgrades. "Fully upgraded" is the new price plus all shipyard upgrades. Build time is the real time for a new ship (an upgrade takes a different time). Source: Game info &gt; Ships on the website.',
+    'Waarden van nieuwe schepen, zonder verbeteringen van de werf. "Vol upgraded" is de nieuwprijs plus alle upgrades van de werf. Bouwtijd is de echte tijd voor een nieuw schip (een upgrade duurt anders). Bron: Game info > Ships op de website.':
+      'Values for new ships, without shipyard upgrades. "Fully upgraded" is the new price plus all shipyard upgrades. Build time is the real time for a new ship (an upgrade takes a different time). Source: Game info > Ships on the website.',
+    'Schip': 'Ship',
     'Schip in de werf': 'Ship in the shipyard', 'Nu begonnen te bouwen': 'Just started building',
     'Upgrades mee laten bouwen? Vul de speltijd in': 'Build upgrades along with it? Fill in the game time',
     'Speltijd nu': 'Game time now', 'Speltijd klaar': 'Game time ready',
@@ -131,7 +132,11 @@
     'Vul de prijs per stuk in. Weet je het niet, laat het dan leeg.':
       "Fill in the price per item. Don't know it? Leave it empty.",
     'Food, wood en cloth staan er niet bij: die gebruikt je schip zelf.':
-      "Food, wood and cloth aren't listed: your ship uses those itself."
+      "Food, wood and cloth aren't listed: your ship uses those itself.",
+    'Mijn vaardigheden': 'My skills',
+    'Nog niets in de werf.': 'Nothing in the shipyard yet.',
+    'Sails (snelheid)': 'Sails (speed)',
+    'Schip aan anker leggen': 'Anchor a ship', '(kies)': '(choose)'
   };
 
   // ---------- landnamen (zoals ze in LANDNAAM staan) ----------
@@ -249,7 +254,10 @@
       return n + " sold items don't count: buy price or proceeds unknown.";
     }],
     [/^\$ 0 \(buit\)$/, '$ 0 (loot)'],
-    [/^([\d.]+) t\/m ([\d.]+)$/, function (m, a, b) { return a + ' to ' + b; }]
+    [/^([\d.]+) t\/m ([\d.]+)$/, function (m, a, b) { return a + ' to ' + b; }],
+    [/^Voor anker in één haven: schepen met samen hoogstens (\d+) navigatie\.$/, function (m, n) {
+      return 'At anchor in one harbour: ships with a combined maximum of ' + n + ' navigation.';
+    }]
   ];
 
   function vertaal(s) {
