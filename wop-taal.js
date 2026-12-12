@@ -83,7 +83,9 @@
     'Steden die bijna het meeste betalen, dichtstbij bovenaan. Afstand langs de kust gevaren, alleen steden waarvan je prijzen stuurde.':
       'Cities paying almost the most, nearest at the top. Distance sailed along the coast, only cities whose prices you sent.',
     'Winst per stuk. Tussen haakjes de speldatum waarop de verkoopprijs gezien is.': 'Profit per item. In brackets the game date on which the selling price was seen.',
-    'Voegt niets toe': 'Adds nothing', 'Overgeslagen door oorlog: ': 'Skipped due to war: ',
+    'Voegt niets toe': 'Adds nothing',
+    'Waar koop ik dit?': 'Where do I buy this?', 'Daarna verkopen in': 'Then sell in',
+    'Koopprijs': 'Buy price', 'Verkoopprijs': 'Sell price', 'niet te koop': 'not for sale', 'nog niet gezien': 'not seen yet',
     'Oorlogen nog niet opgehaald: start de meekijker.': 'Wars not fetched yet: start the meekijker.',
     'buit': 'loot',
     'Nog niets ingevuld. Zoek hierboven je eerste stad.': 'Nothing filled in yet. Search for your first city above.',
@@ -118,6 +120,8 @@
 
   // ---------- stukjes binnen opgebouwde teksten ----------
   var STUK = [
+    [/^Overgeslagen door oorlog: (.+)\.$/, function (m, lijst) { return 'Skipped due to war: ' + lijst + '.'; }],
+    [/^± (.+) \(verwacht\)$/, function (m, bedrag) { return '± ' + bedrag + ' (expected)'; }],
     [/^(\S+): stad met fort, (.+) is in oorlog met (.+)\. Niet binnen: oorlog\.$/, function (m, stad, vijand, eigen) {
       return stad + ': city with a fort, ' + vertaalLand(vijand) + ' is at war with ' + vertaalLand(eigen) + '. Cannot enter: at war.';
     }],

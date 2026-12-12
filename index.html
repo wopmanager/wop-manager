@@ -2063,10 +2063,10 @@ function toonWaar() {
   const afzet = open.filter(n => verkoop(n, goed) && verkoop(n, goed) >= 0.9 * top)
     .sort((a, b) => afstand(hier, a) - afstand(hier, b)).slice(0, 8);
   $('wVerkopen').replaceChildren(afzet.length
-    ? tabelMet(['Stad', 'Zeemijl', 'Verkoopprijs', 'Vraag', 'Gezien op'], afzet.map(n => {
+    ? tabelMet(['Stad', 'Zeemijl', 'Verkoopprijs', 'Gezien op'], afzet.map(n => {
       const tr = el('tr');
       tr.append(el('td', n), el('td', String(afstand(hier, n))), el('td', dollar(verkoop(n, goed)), verkoopKleur(goed, verkoop(n, goed))),
-        el('td', String(INDUSTRIE[n]?.goederen[goed]?.[0] ?? '?')), el('td', PRIJZEN[n].datum));
+        el('td', PRIJZEN[n].datum));
       return tr;
     }))
     : el('p', 'Nog geen verkoopprijzen gezien.', 'uitleg'),
