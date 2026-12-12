@@ -187,10 +187,6 @@
       <p class="uitleg" id="handelInfo"></p>
       <div class="rij" id="lAantal"><label>Aantal steden<select id="aantal"><option value="5">5 dichtstbijzijnde</option><option value="10">10 dichtstbijzijnde</option><option value="20">20 dichtstbijzijnde</option><option value="0">Alle steden</option></select></label></div>
       <div id="handel"></div>
-      <h2>Nieuws van de stad</h2>
-      <p class="uitleg" id="nieuwsInfo"></p>
-      <ul id="nieuws"></ul>
-
       <h2>Produceert, vraag en verbruik</h2>
       <table><thead><tr><th>Goed</th><th>Produceert</th><th>Demanded</th><th>Consumed</th></tr></thead><tbody id="goederen"></tbody></table>
       <p class="uitleg">Produceert is al ingevuld vanaf de website van het spel.</p>
@@ -744,36 +740,6 @@ function toonLijst() {
     ? 'Nog niets ingevuld. Zoek hierboven je eerste stad.' : 'Geen steden gevonden.', 'uitleg'));
 }
 
-function toonNieuws() {
-  const r = rec(gekozen.naam);
-  $('nieuws').replaceChildren(...r.nieuws.map((n, i) => {
-    const li = el('li'), t = el('div');
-    const kop = n.soort === 'tekort' ? `Tekort aan ${n.goed}${n.reden ? ' – ' + n.reden : ''}` : (n.tekst || 'Nieuws');
-    t.append(el('span', kop, n.soort === 'tekort' ? 'tekort' : ''));
-    const dagen = Math.floor((Date.now() - new Date(n.ingevoerd)) / 864e5);
-    t.append(el('small', [n.datum && 'speldatum ' + n.datum, n.soort === 'tekort' && n.tekst,
-      'ingevoerd ' + (dagen < 1 ? 'minder dan een dag geleden' : dagen + ' dagen geleden')].filter(Boolean).join(' · ')));
-    const weg = el('button', 'weg', 'klein');
-    weg.onclick = () => { if (confirm('Dit nieuwsbericht weghalen?')) { wijzig(r => r.nieuws.splice(i, 1)); toonNieuws(); } };
-    li.append(t, weg);
-    return li;
-  }));
-  if ($('nieuwsInfo').textContent) toonSchermNieuws(gekozen.naam);
-}
-
-function toonSchermNieuws(stad) {
-  const gezien = NIEUWS[stad], lijst = actueel(stad);
-  $('nieuwsInfo').textContent = !gezien ? (rec(stad).nieuws.length ? '' : 'Nog geen nieuws van deze stad.')
-    : `Stadhuis bekeken op ${gezien.gezien}.` + (lijst.length ? '' : ' Toen liep er geen tekort.');
-  $('nieuws').prepend(...lijst.map(n => {
-    const li = el('li'), t = el('div');
-    t.append(el('span', n.soort === 'tekort' ? `Tekort aan ${n.goed}${n.reden ? ' – ' + n.reden : ''}` : n.tekst, n.soort === 'tekort' ? 'tekort' : ''),
-      el('small', `speldatum ${n.datum} · uit het stadhuis`));
-    li.append(t);
-    return li;
-  }));
-}
-
 function kies(s) {
   gekozen = s;
   const r = rec(s.naam);
@@ -803,8 +769,7 @@ function kies(s) {
   toonPrijzen(s.naam);
   toonHandel(s.naam);
   toonSlim(s.naam);
-  $('nieuwsInfo').textContent = '';
-  toonNieuws(); toonSchermNieuws(s.naam); toonLijst();
+  toonLijst();
   toonVerkoop();
   $('links').scrollTop = 0;
 }

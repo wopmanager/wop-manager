@@ -100,6 +100,12 @@
     'Verkopen met winst': 'Sell at a profit', 'Slim om hier te kopen': 'Smart to buy here',
     'Kies hierboven waar je bent.': 'Pick where you are above.',
     'Aan boord': 'On board',
+    'Naar': 'To', 'Van': 'From', 'Zeemijl': 'Nautical miles', 'Beste lading': 'Best cargo', 'Winst': 'Profit', 'geen winst': 'no profit',
+    'Nog geen nieuws van deze stad.': 'No news from this city yet.',
+    'De dichtstbijzijnde steden waarvan je prijzen hebt. Afstand langs de kust gevaren. Winst per stuk bij het eerste stuk.':
+      'The nearest cities you have prices for. Distance sailed along the coast. Profit per item on the first item.',
+    '⚔ niet binnen': '⚔ cannot enter',
+    'Datum niet bekend': 'Date not known',
     'WoP-manager': 'WoP-manager'
   };
 
@@ -132,6 +138,16 @@
     }],
     [/^betaald (.+)$/, function (m, bedrag) { return 'paid ' + bedrag; }],
     [/^Wijzigingen \((\d+)\)$/, function (m, n) { return 'Changes (' + n + ')'; }],
+    [/^(.+)\. Op de zeekaart staat hier (een ankerplaats|geen ankerplaats vermeld)\.$/, function (m, vlag, welke) {
+      return vlag + '. ' + (welke === 'een ankerplaats' ? 'The sea chart shows an anchorage here.' : "The sea chart doesn't show an anchorage here.");
+    }],
+    [/^Gezien op ([\d.]+) om (\d{1,2}:\d{2})\. Groen = gunstig voor jou \(goedkoop kopen of duur verkopen\), rood = ongunstig\.$/, function (m, datum, tijd) {
+      return 'Seen on ' + datum + ' at ' + tijd + '. Green = good for you (cheap to buy or expensive to sell), red = bad.';
+    }],
+    [/^(Gezien op [\d.]+ om \d{1,2}:\d{2}|Datum niet bekend): ([\d.,]+) inwoners(?: \(groei ([^)]+)\))?\. (.*)\.$/, function (m, prefix, inwoners, groei, bedrijven) {
+      var p = prefix === 'Datum niet bekend' ? 'Date not known' : prefix.replace(/^Gezien op ([\d.]+) om (\d{1,2}:\d{2})$/, function (a, d, t) { return 'Seen on ' + d + ' at ' + t; });
+      return p + ': ' + inwoners + ' inhabitants' + (groei ? ' (growth ' + groei + ')' : '') + '. ' + bedrijven + '.';
+    }],
     [/^(Speler \d+) \((.+)\)$/, function (m, naam, land) { return naam.replace('Speler', 'Player') + ' (' + vertaalLand(land) + ')'; }],
     [/^WoP-manager \[(Speler \d+)\]$/, function (m, naam) { return 'WoP-manager [' + naam.replace('Speler', 'Player') + ']'; }],
     [/^(.+) · nog niet bezocht$/, function (m, vlag) { return vlag + ' · not visited yet'; }],
