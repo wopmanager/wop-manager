@@ -120,6 +120,8 @@
 
   // ---------- stukjes binnen opgebouwde teksten ----------
   var STUK = [
+    [/^koop (\S+)$/, function (m, bedrag) { return 'buy ' + bedrag; }],
+    [/^verkoop (\S+)$/, function (m, bedrag) { return 'sell ' + bedrag; }],
     [/^Overgeslagen door oorlog: (.+)\.$/, function (m, lijst) { return 'Skipped due to war: ' + lijst + '.'; }],
     [/^± (.+) \(verwacht\)$/, function (m, bedrag) { return '± ' + bedrag + ' (expected)'; }],
     [/^(\S+): stad met fort, (.+) is in oorlog met (.+)\. Niet binnen: oorlog\.$/, function (m, stad, vijand, eigen) {
