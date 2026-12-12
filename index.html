@@ -32,6 +32,9 @@
   button:hover{filter:brightness(1.08)}
   button.aan{background:#4d3418;color:#f6e3ae}
   button.klein{font-size:14px;padding:1px 8px;box-shadow:none}
+  .vlagKnop{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px;font-size:13px}
+  .vlagKnop img{width:46px;height:auto;filter:drop-shadow(1px 2px 3px #0008)}
+  .vlagKnop.aan{background:#4d3418;color:#f6e3ae}
   .specRegel{border-bottom:1px solid #6d542655;padding:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .specRegel b{flex-basis:100%}
   .specRegel .uitleg{flex:1;min-width:200px;margin:0}
@@ -155,9 +158,9 @@
 <body>
 <div class="bord">
   <nav id="menu">
-    <div class="rij" style="margin-bottom:4px">
-      <button id="taalNl" class="klein" onclick="wopZetTaal('nl')">Nederlands</button>
-      <button id="taalEn" class="klein" onclick="wopZetTaal('en')">English</button>
+    <div class="rij" style="margin-bottom:8px;justify-content:center;gap:14px">
+      <button id="taalNl" class="vlagKnop" onclick="wopZetTaal('nl')"><img src="plaatjes/vlag-nl.webp" alt=""><span>Dutch</span></button>
+      <button id="taalEn" class="vlagKnop" onclick="wopZetTaal('en')"><img src="plaatjes/vlag-en.webp" alt=""><span>English</span></button>
     </div>
     <button data-p="pSteden" class="aan">&#127984; Steden</button>
     <button data-p="pKaart">&#128506; Kaart</button>
