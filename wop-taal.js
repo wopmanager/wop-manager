@@ -1,0 +1,176 @@
+/* WoP-manager: Nederlands/Engels. De pagina blijft in het Nederlands geschreven; dit script vertaalt
+ * wat er op het scherm staat, zelfde aanpak als TDC's tdc-taal.js (MutationObserver, WOORD + STUK).
+ * Taal = localStorage 'wop-manager-taal'. Nederlands = dit script doet niets.
+ * Nieuwe tekst toevoegen: zet hem in WOORD (hele tekst) of STUK (stukje binnen een langere, opgebouwde tekst).
+ */
+(function () {
+  var taal = 'nl';
+  try { taal = localStorage.getItem('wop-manager-taal') || 'nl'; } catch (e) {}
+  if (taal !== 'en') taal = 'nl';
+
+  window.addEventListener('storage', function (e) { if (e.key === 'wop-manager-taal' && (e.newValue || 'nl') !== taal) location.reload(); });
+
+  // ---------- hele teksten: Nederlands -> Engels ----------
+  var WOORD = {
+    'Steden': 'Cities', 'Kaart': 'Map', 'Trader': 'Trader', 'Waar koop?': 'Where to buy?', 'Mijn lading': 'My cargo',
+    'Mijn vloot': 'My fleet', 'Mijn anker': 'My anchor', 'Specialisten': 'Specialists', 'Scuttle-jobs': 'Scuttle jobs', 'Kopie': 'Backup',
+    'Mijn profiel': 'My profile', '+ Nieuw profiel...': '+ New profile...',
+    'Kies een stad': 'Pick a city', 'Zoek stad...': 'Search city...', 'Ingevuld': 'Filled in', 'Alle steden': 'All cities', 'Tekort': 'Shortage',
+    'Logboek': 'Logbook', 'Kies rechts een stad om iets op te schrijven. Typ een paar letters in het zoekveld.': 'Pick a city on the right to write something down. Type a few letters in the search box.',
+    'Hier waarschijnlijk slim te kopen': 'Probably smart to buy here', 'Handelsvoorstel': 'Trade proposal',
+    'Aantal steden': 'Number of cities', '5 dichtstbijzijnde': '5 nearest', '10 dichtstbijzijnde': '10 nearest', '20 dichtstbijzijnde': '20 nearest', 'Alle steden': 'All cities',
+    'Nieuws van de stad': "City news", 'Produceert, vraag en verbruik': 'Produces, demand and consumption',
+    'Goed': 'Good', 'Produceert': 'Produces', 'Demanded': 'Demanded', 'Consumed': 'Consumed',
+    'Produceert is al ingevuld vanaf de website van het spel.': "Produces is already filled in from the game's website.",
+    'Prijzen bij de handelaar': 'Trader prices', 'Voorraad': 'Stock', 'Koop': 'Buy', 'Verkoop': 'Sell',
+    'Schepen aan anker': 'Ships at anchor', 'Schip hier erbij': 'Add a ship here',
+    'Notitie': 'Note',
+    'Mijn locatie als stad 1': 'My location as city 1', 'Ook de terugreis tonen': 'Also show the return trip',
+    'Trader: vergelijk twee steden': 'Trader: compare two cities', 'Stad 1': 'City 1', 'Stad 2': 'City 2',
+    'Prijzen van': 'Prices of', 'Knopen': 'Knots', 'Centreer op mijn positie': 'Centre on my position', 'Kenmerken (F fort, B bank, S werf)': 'Features (F fort, B bank, S shipyard)',
+    'Hele kaart': 'Whole map',
+    'Wat wil je kopen': 'What do you want to buy', 'Ik ben nu in': "I'm currently in",
+    'Steden die het maken': 'Cities that produce it',
+    'Mijn schepen aan anker': 'My ships at anchor',
+    'Bemanning en voedsel': 'Crew and food', 'Totale crew': 'Total crew', 'Voedsel voor hoeveel speluren': 'Food for how many game hours',
+    'Crew moraal meten': 'Measuring crew morale',
+    'Cooks stapelen op: hoe meer cooks (en hoe hoger hun moraalpunten), hoe meer crew je blij kunt houden. Er is geen vaste formule voor hoeveel je precies nodig hebt — hier verzamelen we jouw eigen metingen, om zelf de vuistregel te vinden. Cook-moraalpunten komen vanzelf uit je Cooks bij Specialisten.':
+      "Cooks stack up: the more cooks (and the higher their morale points), the more crew you can keep happy. There is no fixed formula for exactly how much you need — here we collect your own measurements, to find the rule of thumb yourself. Cook morale points come automatically from your Cooks under Specialists.",
+    'Moraal nu': 'Morale now', 'Stijgt': 'Rising', 'Blijft gelijk': 'Stays the same', 'Daalt': 'Falling',
+    'Moraal-getal (optioneel, als je er een ziet)': 'Morale number (optional, if you see one)',
+    'Meting opslaan': 'Save measurement', 'Nog geen metingen.': 'No measurements yet.',
+    'Vaardigheid': 'Skill', 'Mijn level': 'My level', 'Van specialisten': 'From specialists', 'Totaal': 'Total',
+    'Hoeveel schepen kan ik varen? Kies een scheepstype en vul je navigatiepunten in.': 'How many ships can I sail? Pick a ship type and fill in your navigation points.',
+    'Scheepstype': 'Ship type', 'Mijn navigatiepunten': 'My navigation points',
+    'Nog geen schepen. Voeg ze hieronder toe.': 'No ships yet. Add them below.',
+    'Schip toevoegen': 'Add a ship', 'Type': 'Type', 'Naam van het schip': 'Name of the ship',
+    'Vul per soort in': 'Fill in per kind', 'hoeveel upgrades': 'how many upgrades', 'het schip heeft, niet de waarde zelf.': 'the ship has, not the value itself.',
+    'Erbij': 'Add', 'Niet aanpassen': "Don't change",
+    'Alle scheepstypes': 'All ship types', 'Vanaf level': 'From level', 'Kost': 'Cost', 'Max. in vloot': 'Max. in fleet', 'Laadruimte': 'Cargo hold',
+    'Aankoop nieuw': 'Buy new', 'Aankoop vol upgraded': 'Buy fully upgraded', 'Bouwtijd': 'Build time',
+    'Waarden van nieuwe schepen, zonder verbeteringen van de werf. "Vol upgraded" is de nieuwprijs plus alle upgrades van de werf. Bouwtijd is de echte tijd voor een nieuw schip (een upgrade duurt anders). Bron: Game info &gt; Ships op de website.':
+      'Values for new ships, without shipyard upgrades. "Fully upgraded" is the new price plus all shipyard upgrades. Build time is the real time for a new ship (an upgrade takes a different time). Source: Game info &gt; Ships on the website.',
+    'Schip in de werf': 'Ship in the shipyard', 'Nu begonnen te bouwen': 'Just started building',
+    'Upgrades mee laten bouwen? Vul de speltijd in': 'Build upgrades along with it? Fill in the game time',
+    'Speltijd nu': 'Game time now', 'Speltijd klaar': 'Game time ready',
+    'Alleen nodig als er ook upgrades mee gebouwd worden (dat duurt langer dan hierboven staat). Kijk naar de klok rechtsonder in het spel (nu) en naar het zandloper-tijdstip bij het schip in de werf/dry dock (klaar), en typ ze hier allebei over zoals het spel ze laat zien. TDC rekent dan zelf de echte tijd uit.':
+      'Only needed if upgrades are also being built along with it (that takes longer than shown above). Look at the clock in the bottom-right of the game (now) and the hourglass time next to the ship in the shipyard/dry dock (ready), and type both exactly as the game shows them.',
+    'Druk op "Nu begonnen te bouwen" zodra je in de werf op "Build" drukt, dan zie je hier wanneer het schip klaar is.': 'Press "Just started building" as soon as you press "Build" in the shipyard, then you\'ll see here when the ship is ready.',
+    'Klik op een specialisme voor de leden ernaast. Nooit heeft één specialist alles: de tabel telt de kwalificaties van die groep bij elkaar, laagste minimum tot hoogste maximum. "Voegt niets toe" betekent: zonder hem verandert er niets aan dat minimum of maximum.':
+      'Click a specialism for the members next to it. No single specialist ever has everything: the table combines that group\'s qualifications, lowest minimum to highest maximum. "Adds nothing" means: without them, that minimum or maximum stays the same.',
+    'Mijn specialisten': 'My specialists', 'Specialist toevoegen': 'Add a specialist', 'Specialisme': 'Specialism', 'Naam': 'Name', 'Zijn percentage': 'Their percentage',
+    'Vul de kwalificaties in zoals ze op het scherm van die specialist staan: links de naam (bv. "Min/Max Ship Cond."), rechts de waarde (bv. "42% - 82%").':
+      'Fill in the qualifications as they appear on that specialist\'s screen: name on the left (e.g. "Min/Max Ship Cond."), value on the right (e.g. "42% - 82%").',
+    'Scuttle-jobs per stad': 'Scuttle jobs per city',
+    'Welk scheepstype je bij een stad kunt krijgen voor een scuttle-job. Hier bestaat geen betrouwbare vaste lijst van (oude lijsten op het internet zijn veel te verouderd) - dit is wat Danny zelf bij elke stad heeft gezien op het Jobs-bord. Puur informatief.':
+      "Which ship type you can get at a city for a scuttle job. There's no reliable fixed list for this (old lists online are far too outdated) - this is what Danny himself has seen on the Jobs board at each city. Informational only.",
+    'Nog geen stad bekend.': 'No cities known yet.', 'Stad': 'City', 'Gezien op': 'Seen on',
+    'Kopie van je logboek': 'Backup of your logbook', 'Kopie bewaren': 'Save backup', 'Kopie terugzetten': 'Restore backup',
+    'Alles wat je zelf invult wordt vanzelf bewaard in deze browser. Maak af en toe een kopie, dan raak je niets kwijt.':
+      'Everything you fill in is saved automatically in this browser. Make a backup now and then, so you never lose anything.',
+    'Aanpassen': 'Edit', 'Negeren': 'Ignore', 'Toevoegen': 'Add', 'Verwijderen': 'Remove',
+    'Nog geen schepen ingevuld.': 'No ships filled in yet.', 'Nog niemand ingevuld.': 'Nobody filled in yet.',
+    'Nog geen verkoopprijzen gezien.': 'No selling prices seen yet.', 'Nog niet bezocht. Deze stad maakt onderstaande goederen, dus die zijn er waarschijnlijk goedkoop.':
+      "Not visited yet. This city produces the goods below, so they're probably cheap here.",
+    'Nog niets opgeschreven.': "Nothing written down yet.",
+    'Kies eerst waar je bent.': "First pick where you are.", 'Kies twee verschillende steden.': 'Pick two different cities.',
+    'Geen winstgevende rit.': 'No profitable trip.', 'Daar kopen, hier verkopen:': 'Buy there, sell here:', 'Hier kopen, daar verkopen:': 'Buy here, sell there:',
+    'Klopt niet met het spel': "Doesn't match the game", 'aanpassen': 'edit', 'naar anker': 'to anchor', 'naar vloot': 'to fleet', 'weg': 'remove',
+    'Vul je crew en het aantal speluren in.': 'Fill in your crew and the number of game hours.',
+    'Minimaal, zonder visser. Een visser vangt onderweg eten en dan heb je minder nodig.': 'Minimum, without a fisher. A fisher catches food along the way, so you need less.',
+    'Samen ': 'Together ', 'Toevoegen als buit': 'Add as loot',
+    'Vergeleken met de laatste telling van de meekijker (F8 bij een Merchant).': 'Compared to the last reading (F8 at a Merchant).',
+    'Steden die bijna het meeste betalen, dichtstbij bovenaan. Afstand langs de kust gevaren, alleen steden waarvan je prijzen stuurde.':
+      'Cities paying almost the most, nearest at the top. Distance sailed along the coast, only cities whose prices you sent.',
+    'Winst per stuk. Tussen haakjes de speldatum waarop de verkoopprijs gezien is.': 'Profit per item. In brackets the game date on which the selling price was seen.',
+    'Voegt niets toe': 'Adds nothing', 'Overgeslagen door oorlog: ': 'Skipped due to war: ', 'Wijzigingen (': 'Changes (',
+    'WoP-manager': 'WoP-manager'
+  };
+
+  // ---------- stukjes binnen opgebouwde teksten ----------
+  var STUK = [
+    [/^(\S+): stad met fort, (.+) is in oorlog met (.+)\. Niet binnen: oorlog\.$/, function (m, stad, vijand, eigen) {
+      return stad + ': city with a fort, ' + vijand + ' is at war with ' + eigen + '. Cannot enter: at war.';
+    }],
+    [/^Niet binnen: oorlog$/, 'Cannot enter: at war'],
+    [/^Laatst bijgewerkt: (.+)$/, function (m, d) { return 'Last updated: ' + d; }],
+    [/^naar (.+) (\S+ [\d.,]+) · (\d+) zeemijl$/, function (m, stad, prijs, mijl) { return 'to ' + stad + ' ' + prijs + ' · ' + mijl + ' nautical miles'; }],
+    [/^(\d+) van (\d+)$/, function (m, a, b) { return a + ' of ' + b; }],
+    [/^Navigatie gebruikt$/, 'Navigation used'],
+    [/^Upgrades: (\d+) van (\d+) gebruikt \(sails hoogstens 3\)\.$/, function (m, a, b) { return 'Upgrades: ' + a + ' of ' + b + ' used (sails at most 3).'; }],
+    [/^Vul eerst je crew in bij Mijn vloot( en minstens één Cook bij Specialisten)? om een meting op te slaan\.$/, function (m, extra) {
+      return 'First fill in your crew under My fleet' + (extra ? ' and at least one Cook under Specialists' : '') + ' to save a measurement.';
+    }],
+    [/^Snelheid \(langzaamste schip\)$/, 'Speed (slowest ship)'],
+    [/^Cargo ruimte$/, 'Cargo hold'], [/^Cabins$/, 'Cabins'], [/^Crew hoogstens$/, 'Crew at most'], [/^Kanonnen$/, 'Cannons'],
+    [/^Te veel crew: er passen er (\d+)\.$/, function (m, n) { return 'Too much crew: only ' + n + ' fit.'; }],
+    [/^Je komt (\d+) navigatie tekort: je vloot vaart langzamer\.$/, function (m, n) { return "You're " + n + ' navigation short: your fleet sails slower.'; }],
+    [/^Je kan er (\d+) varen\.$/, function (m, n) { return 'You can sail ' + n + ' of them.'; }],
+    [/^Pas vanaf level (\d+)\.$/, function (m, n) { return 'Only from level ' + n + '.'; }],
+    [/^Vul rechts bij "Ik ben nu in" je stad in om hem hier te zien\.$/, 'Fill in your city on the right under "I\'m currently in" to see it here.'],
+    [/^Jouw positie: (.+)$/, function (m, stad) { return 'Your position: ' + stad; }],
+    [/^Klaar om (\d+:\d+) · nog (\d+) min$/, function (m, t, n) { return 'Ready at ' + t + ' · ' + n + ' min left'; }],
+    [/^Dit schip uit je vloot halen\?$/, 'Remove this ship from your fleet?'],
+    [/^(.+) staat al op de lijst \((.+)\)\. Toch toevoegen\?$/, function (m, stad, types) { return stad + ' is already on the list (' + types + '). Add anyway?'; }]
+  ];
+
+  function vertaal(s) {
+    if (!s) return s;
+    var voor = s.match(/^\s*/)[0], na = s.match(/\s*$/)[0], kern = s.trim();
+    if (!kern) return s;
+    var w = WOORD[kern];
+    if (w) return voor + w + na;
+    var icoonM = kern.match(/^(\S+)\s(.+)$/);                    // bv. "🏰 Steden": icoon + spatie + bekend woord
+    if (icoonM && WOORD[icoonM[2]]) return voor + icoonM[1] + ' ' + WOORD[icoonM[2]] + na;
+    for (var i = 0; i < STUK.length; i++) {
+      var p = STUK[i], m = kern.match(p[0]);
+      if (!m) continue;
+      var uit = typeof p[1] === 'function' ? p[1].apply(null, m) : p[1];
+      return voor + uit + na;
+    }
+    return s;
+  }
+
+  var gedaan = new WeakMap();
+  var OVERSLAAN = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1 };
+  function knoop(n) {
+    if (n.nodeType === 3) {
+      var p = n.parentNode; if (!p || OVERSLAAN[p.nodeName] || p.isContentEditable) return;
+      if (gedaan.get(n) === n.data) return;
+      var v = vertaal(n.data);
+      if (v !== n.data) n.data = v;
+      gedaan.set(n, n.data);
+    } else if (n.nodeType === 1) {
+      if (OVERSLAAN[n.nodeName]) return;
+      ['title', 'placeholder', 'aria-label', 'alt'].forEach(function (a) {
+        var w = n.getAttribute(a); if (w) { var v = vertaal(w); if (v !== w) n.setAttribute(a, v); }
+      });
+      for (var c = n.firstChild; c; c = c.nextSibling) knoop(c);
+    }
+  }
+  function start() {
+    knoop(document.body);
+    if (document.title) document.title = vertaal(document.title);
+    new MutationObserver(function (lijst) {
+      lijst.forEach(function (m) {
+        if (m.type === 'characterData') knoop(m.target);
+        else if (m.type === 'attributes') knoop(m.target);
+        else m.addedNodes.forEach(knoop);
+      });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['title', 'placeholder'] });
+  }
+
+  window.WOP_TAAL = taal;
+  window.wopZetTaal = function (t) {
+    try { localStorage.setItem('wop-manager-taal', t); } catch (e) {}
+    location.reload();
+  };
+  function merkKnoppen() {
+    var nl = document.getElementById('taalNl'), en = document.getElementById('taalEn');
+    if (nl) nl.classList.toggle('aan', taal === 'nl');
+    if (en) en.classList.toggle('aan', taal === 'en');
+  }
+  function init() { merkKnoppen(); if (taal === 'en') start(); }
+  if (document.body) init();
+  else document.addEventListener('DOMContentLoaded', init);
+})();
