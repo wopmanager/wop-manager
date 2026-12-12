@@ -19,11 +19,6 @@
   }
   const snelheid = () => Number($('kKnopen').value.replace(',', '.')) || vlootSnelheid();
 
-  function bezocht(naam) {
-    // prijzen en nieuws delen de spelers, dus die zeggen niet wie er geweest is
-    return false;   // geen eigen bezochte-stedenlijst voor bezoekers
-  }
-
   // ---- schuiven en zoomen ------------------------------------------------
   function plaats() {
     const w = venster.clientWidth, h = venster.clientHeight, klein = Math.min(w / BREED_PX, h / HOOG_PX);
@@ -120,7 +115,7 @@
     sluit.onclick = () => { gekozenStad = null; maakSteden(); toonPaneel(); };
     const kop = el('h3', naam);
     uit.push(sluit, kop, el('p', POSITIE[naam][0].toFixed(2) + '°N ' + POSITIE[naam][1].toFixed(2) + '°W', 'uitleg'));
-    if (uitgebreid) uit.push(el('p', stad.vlag + (bezocht(naam) ? '' : ' · nog niet bezocht'), 'uitleg'));
+    if (uitgebreid) uit.push(el('p', stad.vlag, 'uitleg'));
     if (dicht(naam)) uit.push(el('p', '⚔ ' + NIET_BINNEN, 'tekort winst'));
 
     const van = vanaf();
