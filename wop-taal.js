@@ -86,6 +86,20 @@
     'Voegt niets toe': 'Adds nothing', 'Overgeslagen door oorlog: ': 'Skipped due to war: ',
     'Oorlogen nog niet opgehaald: start de meekijker.': 'Wars not fetched yet: start the meekijker.',
     'buit': 'loot',
+    'Nog niets ingevuld. Zoek hierboven je eerste stad.': 'Nothing filled in yet. Search for your first city above.',
+    'Geen steden gevonden.': 'No cities found.',
+    'Afstand onbekend: nog geen positie.': 'Distance unknown: no position yet.',
+    'Hier slim om te kopen': 'Smart to buy here',
+    'Routepunt voor in het spel': 'Waypoint for the game',
+    'Kopieer routepunt': 'Copy waypoint', 'Gekopieerd ✓': 'Copied ✓',
+    'In het spel: Enter, Ctrl+V, Enter.': 'In the game: Enter, Ctrl+V, Enter.',
+    'Naar stadpagina': 'To city page', 'meer info': 'more info',
+    'Uit je lading verkopen': 'Sell from your cargo',
+    'Niets goedkoop genoeg.': 'Nothing cheap enough.',
+    'Typ een paar letters': 'Type a few letters',
+    'Verkopen met winst': 'Sell at a profit', 'Slim om hier te kopen': 'Smart to buy here',
+    'Kies hierboven waar je bent.': 'Pick where you are above.',
+    'Aan boord': 'On board',
     'WoP-manager': 'WoP-manager'
   };
 
@@ -118,6 +132,24 @@
     }],
     [/^betaald (.+)$/, function (m, bedrag) { return 'paid ' + bedrag; }],
     [/^Wijzigingen \((\d+)\)$/, function (m, n) { return 'Changes (' + n + ')'; }],
+    [/^(Speler \d+) \((.+)\)$/, function (m, naam, land) { return naam.replace('Speler', 'Player') + ' (' + vertaalLand(land) + ')'; }],
+    [/^WoP-manager \[(Speler \d+)\]$/, function (m, naam) { return 'WoP-manager [' + naam.replace('Speler', 'Player') + ']'; }],
+    [/^(.+) · nog niet bezocht$/, function (m, vlag) { return vlag + ' · not visited yet'; }],
+    [/^⚔ Niet binnen: oorlog$/, '⚔ Cannot enter: at war'],
+    [/^Prijzen van (.+) om (\d{1,2}:\d{2})( \(van de site\))? \(speltijd\)$/, function (m, datum, tijd, site) {
+      return 'Prices as of ' + datum + ' at ' + tijd + (site ? ' (from the site)' : '') + ' (game time)';
+    }],
+    [/^Nog geen prijzen van deze stad\.( Maakt: (.+)\.)?$/, function (m, _, lijst) {
+      return 'No prices for this city yet.' + (lijst ? ' Produces: ' + lijst + '.' : '');
+    }],
+    [/^(\d+) (.+) voor (.+?)( \((verlies|winst) (.+) per stuk\))?$/, function (m, n, goed, prijs, _, soort, bedrag) {
+      return n + ' ' + goed + ' for ' + prijs + (soort ? ' (' + (soort === 'verlies' ? 'loss ' : 'profit ') + bedrag + ' per item)' : '');
+    }],
+    [/^(\d+(?:[.,]\d+)?) zeemijl van (.+)$/, function (m, n, stad) { return n + ' nautical miles from ' + stad; }],
+    [/^ETA (\d{1,2}:\d{2}) \((minder dan 1|\d+) min\)$/, function (m, tijd, n) { return 'ETA ' + tijd + ' (' + (n === 'minder dan 1' ? 'less than 1' : n) + ' min)'; }],
+    [/^(Langs de kust gevaren|Rechte lijn) bij (.+) knoop(; wind en land maken het langer)?\.$/, function (m, soort, knoop, extra) {
+      return (soort === 'Langs de kust gevaren' ? 'Sailed along the coast' : 'Straight line') + ' at ' + knoop + ' knots' + (extra ? '; wind and land make it longer' : '') + '.';
+    }],
     [/^Niet binnen: oorlog$/, 'Cannot enter: at war'],
     [/^Laatst bijgewerkt: (.+)$/, function (m, d) { return 'Last updated: ' + d; }],
     [/^naar (.+) (\S+ [\d.,]+) · (\d+) zeemijl$/, function (m, stad, prijs, mijl) { return 'to ' + stad + ' ' + prijs + ' · ' + mijl + ' nautical miles'; }],
