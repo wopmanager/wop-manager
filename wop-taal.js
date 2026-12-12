@@ -107,6 +107,7 @@
     '⚔ niet binnen': '⚔ cannot enter',
     'Datum niet bekend': 'Date not known',
     '(geen)': '(none)',
+    'Vul eerst rechts in waar je bent.': 'First fill in where you are on the right.',
     'WoP-manager': 'WoP-manager'
   };
 
@@ -139,6 +140,14 @@
     }],
     [/^betaald (.+)$/, function (m, bedrag) { return 'paid ' + bedrag; }],
     [/^Wijzigingen \((\d+)\)$/, function (m, n) { return 'Changes (' + n + ')'; }],
+    [/^Ongeveer (\d+(?:[.,]\d+)?) zeemijl, langs de kust gevaren \(niet in een rechte lijn\)\.$/, function (m, n) {
+      return 'About ' + n + ' nautical miles, sailed along the coast (not a straight line).';
+    }],
+    [/^Van (.+) heb je nog geen prijzen\.$/, function (m, stad) { return "You don't have prices for " + stad + ' yet.'; }],
+    [/^Prijzen (.+): (.+) · (.+): (.+) \(speltijd\)$/, function (m, a, wanneerA, b, wanneerB) {
+      var vert = function (w) { return w.replace(/^(.+) om (\d{1,2}:\d{2})( \(van de site\))?$/, function (x, d, t, s) { return d + ' at ' + t + (s ? ' (from the site)' : ''); }); };
+      return 'Prices ' + a + ': ' + vert(wanneerA) + ' · ' + b + ': ' + vert(wanneerB) + ' (game time)';
+    }],
     [/^(.+)\. Op de zeekaart staat hier (een ankerplaats|geen ankerplaats vermeld)\.$/, function (m, vlag, welke) {
       return vlag + '. ' + (welke === 'een ankerplaats' ? 'The sea chart shows an anchorage here.' : "The sea chart doesn't show an anchorage here.");
     }],
