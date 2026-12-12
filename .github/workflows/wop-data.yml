@@ -18,13 +18,11 @@ jobs:
         run: python3 scripts/haal-oorlog.py
 
       - name: Cookie-bestand klaarzetten
-        if: ${{ secrets.WOP_COOKIE != '' }}
         env:
           WOP_COOKIE: ${{ secrets.WOP_COOKIE }}
         run: printf '%s' "$WOP_COOKIE" > cookies.txt
 
       - name: Stadsprijzen ophalen (login nodig)
-        if: ${{ secrets.WOP_COOKIE != '' }}
         run: python3 scripts/haal-prijzen.py
         continue-on-error: true
 
