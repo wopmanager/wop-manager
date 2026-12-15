@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vloot-rekenaar</title>
+<script src="wop-taal.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English&display=swap">
+<style>
+  :root{--inkt:#2a2118;--rood:#9c2f25;--groen:#2f6b2a;--blauw:#37338f}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;padding:18px;color:var(--inkt);font:18px/1.35 'IM Fell English',Georgia,serif;
+       background:#1c0f08 url(plaatjes/kaart.jpg) center/cover fixed;display:flex;justify-content:center}
+  .wrap{max-width:440px;width:100%;display:flex;flex-direction:column;gap:14px}
+  .terug{font-size:15px;color:#f6e3ae;text-decoration:none}
+  .terug:hover{text-decoration:underline}
+  .vlaggen{display:flex;justify-content:center;gap:14px;margin-bottom:2px}
+  .vlagKnop{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px;font-size:13px}
+  .vlagKnop img{width:34px;height:auto;filter:drop-shadow(1px 2px 3px #0008)}
+  .vlagKnop.aan{background:#4d3418;color:#f6e3ae}
+  .perkament{position:relative;background:url(plaatjes/perkament.jpg);box-shadow:3px 4px 10px #0008;padding:18px 22px 22px;border-radius:4px}
+  .spijker{position:absolute;width:20px;height:20px;border-radius:50%;top:8px}
+  .l{left:8px}.r{right:8px}
+  h1{font-size:25px;text-align:center;margin:0 0 2px;text-decoration:underline}
+  h2{font-size:20px;font-weight:normal;text-decoration:underline;text-align:center;margin:0 0 10px}
+  label{display:block;font-size:15px;margin-bottom:2px}
+  input,select{font:inherit;color:var(--blauw);background:#fffdf2b0;border:0;border-bottom:2px solid #6d5426;padding:4px 6px;width:100%}
+  .rij4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px}
+  .scheepRij{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .scheepRij img{width:50px;height:34px;object-fit:contain;flex:none;border:1px solid #000;background:#fffdf2}
+  .scheepRij select{flex:2;min-width:0}
+  .scheepRij input{flex:0 0 3.6em;text-align:center}
+  button,.plank{font:inherit;color:var(--inkt);cursor:pointer;background:url(plaatjes/plank.jpg);
+       border:1px solid #6d5426;box-shadow:inset 0 1px 0 #fff6,2px 3px 5px #0007;padding:5px 12px}
+  button:hover{filter:brightness(1.08)}
+  .verwijder{background:none;border:0;box-shadow:none;color:var(--rood);font-size:19px;padding:0 6px;flex:none}
+  .uitkomst{text-align:center;font-size:18px;margin:10px 0 0}
+  .over{font-weight:bold}
+  .tekort{color:var(--rood)}
+  .goedkoop{color:var(--groen)}
+  .uitleg{font-size:14px;opacity:.75;margin:0 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="terug" href="WoP-manager.html">&larr; Terug naar WoP-manager</a>
+  <div class="vlaggen">
+    <button id="taalNl" class="vlagKnop" onclick="wopZetTaal('nl')"><img src="plaatjes/vlag-nl.webp" alt=""><span>Dutch</span></button>
+    <button id="taalEn" class="vlagKnop" onclick="wopZetTaal('en')"><img src="plaatjes/vlag-en.webp" alt=""><span>English</span></button>
+  </div>
+
+  <section class="perkament">
+    <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
+    <h1>Vloot-rekenaar</h1>
+  </section>
+
+  <section class="perkament">
+    <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
+    <h2>Mijn vaardigheden</h2>
+    <div class="rij4">
+      <label>Navigation<input id="vNav" inputmode="numeric"></label>
+      <label>Weapons<input id="vWeapon" inputmode="numeric"></label>
+      <label>Fencing<input id="vFence" inputmode="numeric"></label>
+      <label>Trading<input id="vTrade" inputmode="numeric"></label>
+    </div>
+  </section>
+
+  <section class="perkament">
+    <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
+    <h2>Mijn vloot samen varen</h2>
+    <p class="uitleg">Hoeveel navigatie je nodig hebt om deze schepen samen te laten varen, en hoeveel je nog over hebt.</p>
+    <div id="vlootRijen"></div>
+    <button type="button" id="vlootErbij">+ Scheepstype</button>
+    <p class="uitkomst" id="vlootUitkomst"></p>
+  </section>
+
+  <section class="perkament">
+    <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
+    <h2>Gameuren omrekenen</h2>
+    <p class="uitleg">De speelklok loopt 12x zo snel als de echte tijd.</p>
+    <label>Speluren (bv. 2:30 of 2,5)<input id="uurIn" inputmode="decimal" placeholder="uren"></label>
+    <p class="uitkomst"><b id="uurUit">?</b> echt</p>
+  </section>
+</div>
+<script>
+(function () {
+  // naam, nav-kost per stuk (zelfde cijfers als SCHEPEN in WoP-manager.html)
+  const SCHEPEN = [
+    ['Sloop', 3], ['Pinnace', 8], ['Barque', 11], ['Fluyt', 16], ['Merchant', 19],
+    ['Frigate', 22], ['Fast Galleon', 24], ['Spanish Galleon', 27], ['War Galleon', 30]
+  ];
+  const schipBeeld = naam => 'plaatjes/schip-' + naam.toLowerCase().replace(/ /g, '-') + '.png';
+
+  const SLEUTEL = 'wop-vloot-rekenaar';
+  let data = {skills: {nav: '', weapon: '', fence: '', trade: ''}, schepen: [], uurIn: ''};
+  try { data = {...data, ...JSON.parse(localStorage.getItem(SLEUTEL))}; } catch (e) {}
+  const bewaar = () => { try { localStorage.setItem(SLEUTEL, JSON.stringify(data)); } catch (e) {} };
+  const cijfers = s => s.replace(/\D/g, '');
+
+  // vaardigheden
+  for (const [k, id] of Object.entries({nav: 'vNav', weapon: 'vWeapon', fence: 'vFence', trade: 'vTrade'})) {
+    const veld = document.getElementById(id);
+    veld.value = data.skills[k] || '';
+    veld.oninput = () => { data.skills[k] = cijfers(veld.value); veld.value = data.skills[k]; bewaar(); toonVloot(); };
+  }
+
+  // vloot
+  const rijenDiv = document.getElementById('vlootRijen');
+  function tekenRijen() {
+    rijenDiv.replaceChildren(...data.schepen.map((s, i) => {
+      const rij = document.createElement('div'); rij.className = 'scheepRij';
+      const img = document.createElement('img'); img.src = schipBeeld(s.type); img.alt = '';
+      const sel = document.createElement('select');
+      sel.append(...SCHEPEN.map(([naam]) => new Option(naam, naam)));
+      sel.value = s.type;
+      sel.onchange = () => { s.type = sel.value; img.src = schipBeeld(s.type); bewaar(); toonVloot(); };
+      const aantal = document.createElement('input');
+      aantal.inputMode = 'numeric'; aantal.value = s.aantal || '';
+      aantal.oninput = () => { s.aantal = cijfers(aantal.value); aantal.value = s.aantal; bewaar(); toonVloot(); };
+      const weg = document.createElement('button');
+      weg.type = 'button'; weg.className = 'verwijder'; weg.textContent = '✕';
+      weg.title = 'Verwijderen';
+      weg.onclick = () => { data.schepen.splice(i, 1); bewaar(); tekenRijen(); toonVloot(); };
+      rij.append(img, sel, aantal, weg);
+      return rij;
+    }));
+  }
+  document.getElementById('vlootErbij').onclick = () => {
+    data.schepen.push({type: SCHEPEN[0][0], aantal: ''});
+    bewaar(); tekenRijen(); toonVloot();
+  };
+
+  function toonVloot() {
+    const kost = Object.fromEntries(SCHEPEN);
+    let nodig = 0;
+    for (const s of data.schepen) nodig += (kost[s.type] || 0) * (Number(s.aantal) || 0);
+    const nav = Number(data.skills.nav) || 0, over = nav - nodig;
+    document.getElementById('vlootUitkomst').innerHTML =
+      `<span>Nodig: ${nodig} nav</span>   <span>Jouw nav: ${nav}</span>   <span class="over ${over < 0 ? 'tekort' : 'goedkoop'}">Over: ${over}</span>`;
+  }
+
+  tekenRijen();
+  toonVloot();
+
+  // gameuren omrekenen
+  const uurVeld = document.getElementById('uurIn'), uurUit = document.getElementById('uurUit');
+  uurVeld.value = data.uurIn || '';
+  function rekenUur() {
+    const t = uurVeld.value.trim().replace(',', '.'), hm = t.match(/^(\d+):(\d{1,2})$/);
+    const u = hm ? Number(hm[1]) + Number(hm[2]) / 60 : /^\d+(\.\d+)?$/.test(t) ? Number(t) : null;
+    if (u == null) { uurUit.textContent = '?'; return; }
+    const sec = Math.round(u * 300), h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), r = sec % 60;
+    uurUit.textContent = (h ? h + ' uur ' : '') + (m || !h ? m + ' min' : '') + (r ? ' ' + r + ' sec' : '');
+  }
+  uurVeld.oninput = () => { data.uurIn = uurVeld.value; bewaar(); rekenUur(); };
+  rekenUur();
+})();
+</script>
+</body>
+</html>
