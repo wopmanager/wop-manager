@@ -1,176 +1,806 @@
 window.SCUTTLE_LIJST = [
  {
-  "id": "sc-1796932289242-xs4mk",
-  "stad": "St. George's",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T19:51:29.242Z"
+  "id": "sc-off-Abaco",
+  "stad": "Abaco",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1796933889518-lrbfz",
-  "stad": "Kingstown",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T20:18:09.518Z"
+  "id": "sc-off-Andros",
+  "stad": "Andros",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1796934915933-qjian",
-  "stad": "Sainte Marie",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T20:35:15.933Z"
- },
- {
-  "id": "sc-1796935295958-dnorv",
-  "stad": "Fort-de-France",
-  "type": "War Galleon",
-  "gemaakt": "2026-12-10T20:41:35.958Z"
- },
- {
-  "id": "sc-1796935843354-3wg6v",
-  "stad": "Saint Lucia",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T20:50:43.354Z"
- },
- {
-  "id": "sc-1796936303581-d48y2",
-  "stad": "Dominica",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T20:58:23.581Z"
- },
- {
-  "id": "sc-1796936722430-v8fyo",
-  "stad": "Montserrat",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T21:05:22.430Z"
- },
- {
-  "id": "sc-1796937115679-sgm9q",
-  "stad": "Antigua",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T21:11:55.679Z"
- },
- {
-  "id": "sc-1796937522393-2ls2c",
-  "stad": "Barbuda",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T21:18:42.393Z"
- },
- {
-  "id": "sc-1796937940250-z2p3m",
-  "stad": "St. Kitts",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T21:25:40.250Z"
- },
- {
-  "id": "sc-1796938130142-k4t81",
-  "stad": "Nevis",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T21:28:50.142Z"
- },
- {
-  "id": "sc-1796938404204-z7oh1",
-  "stad": "Saint Eustatius",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-10T21:33:24.204Z"
- },
- {
-  "id": "sc-1796959125898-ztr6n",
-  "stad": "Port St. Joseph",
+  "id": "sc-off-Anguilla",
+  "stad": "Anguilla",
   "type": "Merchant",
-  "gemaakt": "2026-12-11T03:18:45.898Z"
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1796959717452-noc0m",
-  "stad": "Santa Maria de Galve",
-  "type": "War Galleon",
-  "gemaakt": "2026-12-11T03:28:37.452Z"
+  "id": "sc-off-Antigua",
+  "stad": "Antigua",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1796960165668-ej4zu",
-  "stad": "Old Biloxi",
-  "type": "Spanish Galleon",
-  "gemaakt": "2026-12-11T03:36:05.668Z"
+  "id": "sc-off-Arecibo",
+  "stad": "Arecibo",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1796960756142-ow38b",
-  "stad": "Pointe a la Hache",
-  "type": "Spanish Galleon",
-  "gemaakt": "2026-12-11T03:45:56.142Z"
+  "id": "sc-off-Aruba",
+  "stad": "Aruba",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1796962835290-cs96p",
-  "stad": "Florida Keys",
-  "type": "Barque",
-  "gemaakt": "2026-12-11T04:20:35.290Z"
- },
- {
-  "id": "sc-1796963571271-k9tn5",
-  "stad": "Matanzas",
-  "type": "Barque",
-  "gemaakt": "2026-12-11T04:32:51.271Z"
- },
- {
-  "id": "sc-1797018217373-4h58i",
-  "stad": "Camarco",
-  "type": "Barque",
-  "gemaakt": "2026-12-11T19:43:37.373Z"
- },
- {
-  "id": "sc-1797018908606-1ehn6",
-  "stad": "George Town",
-  "type": "Fast Galleon",
-  "gemaakt": "2026-12-11T19:55:08.606Z"
- },
- {
-  "id": "sc-1797038873121-7lo9h",
-  "stad": "Swan Islands",
+  "id": "sc-off-Baracoa",
+  "stad": "Baracoa",
   "type": "Pinnace",
-  "gemaakt": "2026-12-12T01:27:53.121Z"
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1797039403270-rjz3b",
-  "stad": "Iriona",
+  "id": "sc-off-Barbados",
+  "stad": "Barbados",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Barbuda",
+  "stad": "Barbuda",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Barcelona",
+  "stad": "Barcelona",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Basse-Terre",
+  "stad": "Basse-Terre",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Belize City",
+  "stad": "Belize City",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Bermuda",
+  "stad": "Bermuda",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Bluefields",
+  "stad": "Bluefields",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Bonaire",
+  "stad": "Bonaire",
   "type": "Sloop",
-  "gemaakt": "2026-12-12T01:36:43.270Z"
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1797040233331-i2o7u",
-  "stad": "La Ceiba",
-  "type": "Sloop",
-  "gemaakt": "2026-12-12T01:50:33.331Z"
+  "id": "sc-off-Caibarien",
+  "stad": "Caibarien",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1797040527530-92zh7",
-  "stad": "Limon",
-  "type": "Sloop",
-  "gemaakt": "2026-12-12T01:55:27.530Z"
+  "id": "sc-off-Camarco",
+  "stad": "Camarco",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1797041251996-ki131",
+  "id": "sc-off-Campeche",
+  "stad": "Campeche",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Cancun",
+  "stad": "Cancun",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Caracas",
+  "stad": "Caracas",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Caratasca",
   "stad": "Caratasca",
   "type": "Pinnace",
-  "gemaakt": "2026-12-12T02:07:31.996Z"
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1797041851339-5opw9",
-  "stad": "Puerto Cabezas",
+  "id": "sc-off-Cartagena",
+  "stad": "Cartagena",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Carupano",
+  "stad": "Carupano",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Cat Island",
+  "stad": "Cat Island",
   "type": "Pinnace",
-  "gemaakt": "2026-12-12T02:17:31.339Z"
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1797054397694-8qvbs",
+  "id": "sc-off-Chetumal",
+  "stad": "Chetumal",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Ciudad del Carmen",
+  "stad": "Ciudad del Carmen",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Cojoida",
+  "stad": "Cojoida",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Colon",
+  "stad": "Colon",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Coro",
+  "stad": "Coro",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Corpus Christi",
+  "stad": "Corpus Christi",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Cozumel",
+  "stad": "Cozumel",
+  "type": "Fast Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Cumana",
+  "stad": "Cumana",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Curacao",
+  "stad": "Curacao",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Dominica",
+  "stad": "Dominica",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Don Diego",
+  "stad": "Don Diego",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-El Macao",
+  "stad": "El Macao",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Eleuthera",
+  "stad": "Eleuthera",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Espirtu Santo",
+  "stad": "Espirtu Santo",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Florida Keys",
+  "stad": "Florida Keys",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Fort Caroline",
+  "stad": "Fort Caroline",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Fort Lauderdale",
+  "stad": "Fort Lauderdale",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Fort Louis de la Mobile",
+  "stad": "Fort Louis de la Mobile",
+  "type": "Spanish Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Fort-de-France",
+  "stad": "Fort-de-France",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Galveston Bay",
+  "stad": "Galveston Bay",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-George Town",
+  "stad": "George Town",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Gibara",
+  "stad": "Gibara",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Gibraltar",
+  "stad": "Gibraltar",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Gran Granada",
+  "stad": "Gran Granada",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Grand Bahama",
+  "stad": "Grand Bahama",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Grand Turk",
+  "stad": "Grand Turk",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Havanna",
+  "stad": "Havanna",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Iriona",
+  "stad": "Iriona",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Isla Beata",
+  "stad": "Isla Beata",
+  "type": "Spanish Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Joana",
+  "stad": "Joana",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Kingstown",
+  "stad": "Kingstown",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-La Ceiba",
+  "stad": "La Ceiba",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Limon",
+  "stad": "Limon",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Manzanillo",
+  "stad": "Manzanillo",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Maracaibo",
+  "stad": "Maracaibo",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Margarita",
+  "stad": "Margarita",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Marie-Galante",
+  "stad": "Marie-Galante",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Matanzas",
+  "stad": "Matanzas",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Matthew Town",
+  "stad": "Matthew Town",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Monte Cristi",
+  "stad": "Monte Cristi",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Montego Bay",
+  "stad": "Montego Bay",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Montserrat",
+  "stad": "Montserrat",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Nassau",
+  "stad": "Nassau",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Navassa Island",
+  "stad": "Navassa Island",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Nevis",
+  "stad": "Nevis",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-New Orleans",
+  "stad": "New Orleans",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Nombre de Dios",
+  "stad": "Nombre de Dios",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Nuestra Senora de Guadalupe de Reynosa",
+  "stad": "Nuestra Senora de Guadalupe de Reynosa",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Old Biloxi",
+  "stad": "Old Biloxi",
+  "type": "Fast Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Pedernales",
+  "stad": "Pedernales",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Petit-Goave",
+  "stad": "Petit-Goave",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Pointe a la Hache",
+  "stad": "Pointe a la Hache",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Pointe-a-Pitre",
+  "stad": "Pointe-a-Pitre",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Ponce",
+  "stad": "Ponce",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Port Antonio",
+  "stad": "Port Antonio",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Port Royal",
+  "stad": "Port Royal",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Port Salut",
+  "stad": "Port Salut",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Port St. Joseph",
+  "stad": "Port St. Joseph",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Port of Spain",
+  "stad": "Port of Spain",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Port-de-Paix",
+  "stad": "Port-de-Paix",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Prinzapolca",
+  "stad": "Prinzapolca",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Providence",
+  "stad": "Providence",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Puerto Barrios",
+  "stad": "Puerto Barrios",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Puerto Bello",
+  "stad": "Puerto Bello",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Puerto Cabello",
+  "stad": "Puerto Cabello",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Puerto Cabezas",
+  "stad": "Puerto Cabezas",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Puerto Cortes",
+  "stad": "Puerto Cortes",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Puerto Estrella",
+  "stad": "Puerto Estrella",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Puerto Plata",
+  "stad": "Puerto Plata",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Punta Gorda",
+  "stad": "Punta Gorda",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Punto Fijo",
+  "stad": "Punto Fijo",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Road Town",
+  "stad": "Road Town",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Roatan",
+  "stad": "Roatan",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Saba",
   "stad": "Saba",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-12T05:46:37.694Z"
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1797054640572-1hkgt",
+  "id": "sc-off-Saint Eustatius",
+  "stad": "Saint Eustatius",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Saint Lucia",
+  "stad": "Saint Lucia",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Sainte Marie",
+  "stad": "Sainte Marie",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-San Andres",
+  "stad": "San Andres",
+  "type": "Fast Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-San Carlos",
+  "stad": "San Carlos",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-San Juan del Norte",
+  "stad": "San Juan del Norte",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-San Juan",
+  "stad": "San Juan",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-San Rafael de Curiapo",
+  "stad": "San Rafael de Curiapo",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-San Sebastian",
+  "stad": "San Sebastian",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Santa Maria de Galve",
+  "stad": "Santa Maria de Galve",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Santa Maria de l' Antigua",
+  "stad": "Santa Maria de l' Antigua",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Santa Maria",
+  "stad": "Santa Maria",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Santa Marta",
+  "stad": "Santa Marta",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Santiago de Cuba",
+  "stad": "Santiago de Cuba",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Santo Domingo",
+  "stad": "Santo Domingo",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Sint Maarten",
   "stad": "Sint Maarten",
-  "type": "Fluyt",
-  "gemaakt": "2026-12-12T05:50:40.572Z"
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
-  "id": "sc-1797055103679-zzh8q",
-  "stad": "Anguilla",
+  "id": "sc-off-South Andros",
+  "stad": "South Andros",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Spring Point",
+  "stad": "Spring Point",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-St. Augustine",
+  "stad": "St. Augustine",
   "type": "Fluyt",
-  "gemaakt": "2026-12-12T05:58:23.679Z"
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-St. George's",
+  "stad": "St. George's",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-St. John",
+  "stad": "St. John",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-St. Kitts",
+  "stad": "St. Kitts",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-St. Thomas",
+  "stad": "St. Thomas",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Swan Islands",
+  "stad": "Swan Islands",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Tampa",
+  "stad": "Tampa",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Tampico",
+  "stad": "Tampico",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Tobago",
+  "stad": "Tobago",
+  "type": "Fluyt",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Tortuga",
+  "stad": "Tortuga",
+  "type": "Sloop",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Tortuguero",
+  "stad": "Tortuguero",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Trinidad de Cuba",
+  "stad": "Trinidad de Cuba",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Trinidad",
+  "stad": "Trinidad",
+  "type": "Barque",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Tucupita",
+  "stad": "Tucupita",
+  "type": "Merchant",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Vera Cruz",
+  "stad": "Vera Cruz",
+  "type": "Frigate",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Victoria Hill",
+  "stad": "Victoria Hill",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Villa Hermosa",
+  "stad": "Villa Hermosa",
+  "type": "War Galleon",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
+ },
+ {
+  "id": "sc-off-Yaguana",
+  "stad": "Yaguana",
+  "type": "Pinnace",
+  "gemaakt": "2026-12-15T19:00:00.000Z"
  }
 ];
