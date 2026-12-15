@@ -1,0 +1,14 @@
+{
+  "name": "WoP Fleet Manager",
+  "short_name": "Fleet Manager",
+  "description": "Skills, fleet nav-cost calculator and game-hour conversion for World of Pirates.",
+  "start_url": "Fleet-Manager.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#1c0f08",
+  "theme_color": "#1c0f08",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fleet calculator - WoP</title>
+<title>Fleet Manager - WoP</title>
+<link rel="manifest" href="fleet-manager.webmanifest">
+<meta name="theme-color" content="#1c0f08">
+<link rel="icon" href="icon-192.png">
 <style>
   :root{--inkt:#2a2118;--rood:#9c2f25;--groen:#2f6b2a;--blauw:#37338f}
   *{box-sizing:border-box}
@@ -36,15 +39,18 @@
   .uitleg{font-size:14px;opacity:.75;margin:0 0 10px}
   .downloadLijn{text-align:center;font-size:14px;opacity:.85}
   .downloadLijn a{color:#f6e3ae}
+  #installKnop{display:none;margin:0 auto 4px}
+  #installKnop.toon{display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="terug" href="WoP-manager.html">&larr; Back to WoP-manager</a>
+  <a class="terug" href="index.html">&larr; Back to WoP-manager</a>
 
   <section class="perkament">
-    <h1>Fleet calculator</h1>
-    <p class="downloadLijn">Works online or <a href="vloot-rekenaar.html" download>download this one file</a> and open it anytime, even offline.</p>
+    <h1>Fleet Manager</h1>
+    <button type="button" id="installKnop">Install as app</button>
+    <p class="downloadLijn">Works online or <a href="Fleet-Manager.html" download>download this one file</a> and open it anytime, even offline.</p>
   </section>
 
   <section class="perkament">
@@ -163,6 +169,26 @@
   }
   uurVeld.oninput = () => { data.uurIn = uurVeld.value; bewaar(); rekenUur(); };
   rekenUur();
+
+  // installeren als app (werkt alleen als je de pagina online bezoekt, niet bij het losse bestand)
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('fleet-manager-sw.js').catch(() => {});
+  }
+  const installKnop = document.getElementById('installKnop');
+  let uitstel = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    uitstel = e;
+    installKnop.classList.add('toon');
+  });
+  installKnop.onclick = async () => {
+    if (!uitstel) return;
+    uitstel.prompt();
+    await uitstel.userChoice;
+    uitstel = null;
+    installKnop.classList.remove('toon');
+  };
+  window.addEventListener('appinstalled', () => installKnop.classList.remove('toon'));
 })();
 </script>
 </body>

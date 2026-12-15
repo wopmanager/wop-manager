@@ -140,13 +140,7 @@
     '(optioneel)': '(optional)', 'bv. 100': 'e.g. 100', '+ Regel': '+ Row',
     'Nog in opbouw: deze lijst is nog niet compleet.': 'Still under construction: this list is not complete yet.',
     'Oorlog: hier kun je (voorlopig) niet naar binnen.': "War: you can't enter here (for now).",
-    'Vloot-rekenaar': 'Fleet calculator', '← Terug naar WoP-manager': '← Back to WoP-manager',
-    'Mijn vaardigheden': 'My skills', 'Mijn vloot samen varen': 'My fleet sailing together',
-    'Hoeveel navigatie je nodig hebt om deze schepen samen te laten varen, en hoeveel je nog over hebt.':
-      'How much navigation you need to sail these ships together, and how much you have left.',
-    '+ Scheepstype': '+ Ship type', 'Gameuren omrekenen': 'Converting game hours',
-    'De speelklok loopt 12x zo snel als de echte tijd.': 'The in-game clock runs 12x faster than real time.',
-    'Speluren (bv. 2:30 of 2,5)': 'Game hours (e.g. 2:30 or 2.5)', 'uren': 'hours', 'echt': 'real',
+    'Mijn vaardigheden': 'My skills',
     'Naam, bv. Repair Speed': 'Name, e.g. Repair Speed', 'Waarde, bv. 4.6 AP/min.': 'Value, e.g. 4.6 AP/min.'
   };
 
@@ -270,14 +264,7 @@
       return 'At anchor in one harbour: ships with a combined maximum of ' + n + ' navigation.';
     }],
     [/^Geen upgrades$/, 'No upgrades'],
-    [/^Upgrades over: (\d+)$/, function (m, n) { return 'Upgrades left: ' + n; }],
-    [/^Nodig: (\d+) nav$/, function (m, n) { return 'Need: ' + n + ' nav'; }],
-    [/^Jouw nav: (\d+)$/, function (m, n) { return 'Your nav: ' + n; }],
-    [/^Over: (-?\d+)$/, function (m, n) { return 'Left: ' + n; }],
-    [/^(\d+) uur\s*(?:(\d+) min)?\s*(?:(\d+) sec)?$/, function (m, u, min, sec) {
-      return u + ' hour' + (u === '1' ? '' : 's') + (min ? ' ' + min + ' min' : '') + (sec ? ' ' + sec + ' sec' : '');
-    }],
-    [/^(\d+) min(?: (\d+) sec)?$/, function (m, min, sec) { return min + ' min' + (sec ? ' ' + sec + ' sec' : ''); }]
+    [/^Upgrades over: (\d+)$/, function (m, n) { return 'Upgrades left: ' + n; }]
   ];
 
   function vertaal(s) {
