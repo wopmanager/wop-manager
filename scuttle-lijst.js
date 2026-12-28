@@ -284,7 +284,7 @@ window.SCUTTLE_LIJST = [
  {
   "id": "sc-off-Gran Granada",
   "stad": "Gran Granada",
-  "type": "Fluyt",
+  "type": "Fast Galleon",
   "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
@@ -494,7 +494,7 @@ window.SCUTTLE_LIJST = [
  {
   "id": "sc-off-Port of Spain",
   "stad": "Port of Spain",
-  "type": "Barque",
+  "type": "War Galleon",
   "gemaakt": "2026-12-15T19:00:00.000Z"
  },
  {
