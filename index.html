@@ -17,7 +17,8 @@
   .pagina[hidden]{display:none}
   #menu{display:flex;flex-direction:column;gap:10px;position:sticky;top:12px}
   #menu button{text-align:left;font-size:20px;padding:10px 12px}
-  #pWaar,#pVergelijk,#pLading,#pAnker,#pVloot,#pSchepen,#pKopie,#pSpecialisten{max-width:760px}
+  #pStart,#pWaar,#pPrijzen,#pScuttle,#pAnker,#pSpecialisten{max-width:760px}
+  th.sorteer{cursor:pointer;text-decoration:underline}
   .aantal{width:4.5em;text-align:center;padding:1px 4px}
   .perkament,.naam,.zij{position:relative;background:url(plaatjes/perkament.jpg);box-shadow:3px 4px 10px #0008}
   .perkament{padding:20px 26px 24px}
@@ -33,7 +34,7 @@
   button.aan{background:#4d3418;color:#f6e3ae}
   button.klein{font-size:14px;padding:1px 8px;box-shadow:none}
   .vlagKnop{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 6px;font-size:13px}
-  .vlagKnop img{width:46px;height:auto;filter:drop-shadow(1px 2px 3px #0008)}
+  .vlagKnop img{width:40px;height:auto;filter:drop-shadow(1px 2px 3px #0008)}
   .vlagKnop.aan{background:#4d3418;color:#f6e3ae}
   .specRegel{border-bottom:1px solid #6d542655;padding:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .specRegel b{flex-basis:100%}
@@ -73,6 +74,9 @@
   .keuzes button{display:block;width:100%;text-align:left;font-size:16px;background:none;border:0;box-shadow:none;padding:3px 8px}
   .keuzes button:hover,.keuzes button:first-child{background:#e9d9a8}
   .uitleg{font-size:15px;opacity:.75;margin:4px 0}
+  .stBlok{border-top:1px solid #6d542655;padding:10px 0}
+  .stBlok:first-child{border-top:0;padding-top:0}
+  .stBlok h3{margin:0 0 2px}
   summary{font-size:22px;text-decoration:underline;text-align:center;margin:18px 0 10px;cursor:pointer}
   #lAlles{width:16px;height:16px;vertical-align:middle}
   .schip{width:130px;height:90px;object-fit:contain;flex:none}
@@ -86,28 +90,11 @@
   .pagina{max-height:82vh;overflow:auto}
   /* rechts: boven het winstvak (schuift), eronder de lading die altijd in beeld blijft */
   #zijkant{display:flex;flex-direction:column;gap:12px;max-height:82vh;min-width:0;align-self:start}
-  #verkoopVak{flex:0 1 auto;min-height:130px;overflow:auto}
-  #ruimVak{flex:none;max-height:40vh;overflow:auto;padding:8px 14px}
-  #ruimVak h3{margin:0 0 4px;text-align:center;text-decoration:underline}
-  #lAanBoord tr.klik{cursor:pointer}
-  #lAanBoord tr.klik:hover td{background:#ffffff55}
-  #lAanBoord tr.keuze td{text-align:left;padding:4px 0 8px}
-  #lAanBoord tr.keuze button{margin:2px 6px 2px 0}
-  #ruimLijst{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin:0;padding:0}
-  #ruimLijst li{display:block;padding:2px 0}
-  #ruimLijst .icoon{width:30px;height:20px;margin-right:6px}
-  #ruimLijst small{display:block}
-  #verkoopVak{padding:14px 18px}
+  #verkoopVak{flex:0 1 auto;min-height:130px;overflow:auto;padding:14px 18px}
   /* op Steden schuiven de stadpagina en de stedenlijst apart */
   .pagina.steden{max-height:none;overflow:visible}
   #links,.rechts{max-height:82vh;overflow:auto}
   .pagina,#links,.rechts,.lijst,#verkoopVak{scrollbar-width:thin;scrollbar-color:#6d5426 transparent}
-  #verkoopVak summary{font-size:20px;margin:12px 0 0}
-  #koopLijst li{display:block}
-  #koopLijst .icoon{margin-right:8px}
-  .uitersten{display:flex;gap:16px;font-size:15px}
-  #winstLijst li{display:block}
-  #winstLijst .icoon{margin-right:8px}
   /* de zeekaart: zo groot mogelijk, voor op het tweede scherm */
   .bord.opKaart{grid-template-columns:190px minmax(0,1fr) minmax(230px,260px);gap:14px}
   #pKaart[hidden]{display:none}
@@ -115,13 +102,10 @@
   #kKnoppen{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:end;padding:8px 14px}
   #kKnoppen label{font-size:14px}
   #kKnoppen select{display:block;width:9em}
-  #kKnoppen input#kKnopen{display:block;width:5em}
   #kKnoppen .kVink{display:flex;gap:5px;align-items:center;padding-bottom:5px}
-  #kStand{flex:1 1 220px;padding-bottom:6px}
   #kVenster{position:relative;flex:1;min-height:360px;overflow:hidden;background:#b9c9c4;border:3px solid #3b2210;box-shadow:0 8px 24px #000a;cursor:grab;touch-action:none}
   #kVlak{position:absolute;left:0;top:0;width:9200px;height:5150px;transform-origin:0 0}
   #kVlak>img{display:block;user-select:none}
-  #kSchip img{display:block}
   .kStad,.kStad:hover{position:absolute;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;transform:translate(-50%,-50%) scale(var(--s));display:grid;place-items:center}
   .kStad svg{pointer-events:none}
   .kStad:hover{background:#ffffff55}
@@ -140,120 +124,83 @@
   .kPrijs{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;font-size:13px;background:#fffdf2ee;border:1px solid #6d5426;padding:0 4px;pointer-events:none}
   .kPrijs b{font-weight:normal}
   .kPrijs .goedkoop{font-weight:bold}
-  #kSchip{position:absolute;transform-origin:0 0;transform:scale(var(--s)) translate(-50%,-62%);filter:drop-shadow(0 1px 2px #000c);pointer-events:none;z-index:2}
-  #kSchip.oud{filter:grayscale(1);opacity:.75}
-  #kPaneel{position:absolute;right:8px;top:8px;width:310px;max-height:calc(100% - 16px);overflow:auto;padding:12px 16px;cursor:auto;z-index:3}
-  #kPaneel.klein{width:240px}
+  #kPaneel{position:absolute;right:8px;top:8px;width:380px;max-height:calc(100% - 16px);overflow:auto;padding:12px 16px;cursor:auto;z-index:3}
+  #kPaneel.klein{width:300px}
+  #kPaneel table{width:auto}
+  #kPaneel td{text-align:left;white-space:nowrap;padding:3px 10px 3px 0}
   #kPaneel h3{margin:0 26px 0 0;text-decoration:underline;cursor:pointer}
   #kPaneel h4{margin:10px 0 2px;font-weight:normal;font-size:17px;text-decoration:underline}
   #kPaneel p{margin:2px 0;font-size:16px}
   #kPaneel input{font-size:14px;margin-bottom:4px}
+  #scLijst table{table-layout:fixed}
+  #scLijst td,#scLijst th{text-align:left;white-space:nowrap}
+  #scLijst td:first-child,#scLijst th:first-child{width:38%}
+  #scLijst td:not(:first-child),#scLijst th:not(:first-child){width:31%}
   .kSluit{position:absolute;right:8px;top:8px}
   #spelerKeuze{font-size:15px;color:#f6e3ae;text-align:center}
   #spelerKeuze select{display:block;background:url(plaatjes/plank.jpg);color:var(--inkt);border:2px solid #f6e3ae;font-size:20px;padding:6px 8px;cursor:pointer}
   @media (max-width:1150px){.bord.opKaart{grid-template-columns:170px minmax(0,1fr)}}
   @media (max-width:1150px){.bord{grid-template-columns:170px minmax(0,1fr)}#zijkant{grid-column:2}}
-  @media (max-width:800px){.pagina,#links,.rechts,#zijkant,#ruimVak{max-height:none}#zijkant{grid-column:auto}}
+  @media (max-width:800px){.pagina,#links,.rechts,#zijkant{max-height:none}#zijkant{grid-column:auto}}
   @media (max-width:800px){body{padding:8px}.bord{grid-template-columns:1fr;padding:10px}.steden{grid-template-columns:1fr}#menu{flex-direction:row;flex-wrap:wrap;position:static}#menu button{font-size:16px}.rechts{order:-1}.lijst{max-height:30vh}}
 </style>
 </head>
 <body>
 <div class="bord">
   <nav id="menu">
-    <div class="rij" style="margin-bottom:8px;justify-content:center;gap:14px">
+    <div class="rij" style="margin-bottom:8px;justify-content:center;gap:6px">
       <button id="taalNl" class="vlagKnop" onclick="wopZetTaal('nl')"><img src="plaatjes/vlag-nl.webp" alt=""><span>Dutch</span></button>
+      <button id="taalDe" class="vlagKnop" onclick="wopZetTaal('de')"><img src="plaatjes/vlag-de.webp" alt=""><span>Deutsch</span></button>
       <button id="taalEn" class="vlagKnop" onclick="wopZetTaal('en')"><img src="plaatjes/vlag-en.webp" alt=""><span>English</span></button>
     </div>
-    <button data-p="pSteden" class="aan">&#127984; Steden</button>
+    <button data-p="pStart" class="aan">&#127968; Start</button>
     <button data-p="pKaart">&#128506; Kaart</button>
-    <button data-p="pVergelijk">&#9878; Trader</button>
+    <button data-p="pPrijzen">&#128176; Handelsprijzen</button>
     <button data-p="pWaar">&#128270; Waar koop?</button>
-    <button data-p="pLading">&#128230; Mijn lading</button>
-    <button data-p="pVloot">&#129517; Mijn vloot</button>
+    <button data-p="pScuttle">&#127919; Scuttle &amp; Capture</button>
     <button data-p="pAnker">&#9875; Mijn anker</button>
     <button data-p="pSpecialisten">&#127942; Specialisten</button>
-    <button data-p="pScuttle">&#127919; Scuttle-jobs</button>
-    <button data-p="pKopie">&#128190; Kopie</button>
     <a href="Fleet-Manager.html" class="plank" style="display:block;text-align:left;font-size:20px;padding:10px 12px;text-decoration:none;color:inherit">&#129518; Fleet Manager</a>
   </nav>
-  <div id="pSteden" class="pagina steden">
-  <div class="perkament" id="links">
+  <div id="pStart" class="pagina perkament" hidden>
     <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
-    
-    <div id="leeg"><h2>Logboek</h2><p>Kies rechts een stad om iets op te schrijven. Typ een paar letters in het zoekveld.</p></div>
-    <div id="form" hidden>
-      <div id="slimBlok">
-        <h2>Hier waarschijnlijk slim te kopen</h2>
-        <div id="slim"></div>
-      </div>
-      <h2>Handelsvoorstel</h2>
-      <p class="uitleg" id="handelInfo"></p>
-      <div class="rij" id="lAantal"><label>Aantal steden<select id="aantal"><option value="5">5 dichtstbijzijnde</option><option value="10">10 dichtstbijzijnde</option><option value="20">20 dichtstbijzijnde</option><option value="0">Alle steden</option></select></label></div>
-      <div id="handel"></div>
-      <h2>Produceert, vraag en verbruik</h2>
-      <table><thead><tr><th>Goed</th><th>Produceert</th><th>Demanded</th><th>Consumed</th></tr></thead><tbody id="goederen"></tbody></table>
-      <p class="uitleg">Produceert is al ingevuld vanaf de website van het spel.</p>
-      <p class="uitleg" id="industrieInfo"></p>
-
-      <h2>Prijzen bij de handelaar</h2>
-      <p class="uitleg" id="prijsInfo"></p>
-      <table id="prijsTabel"><thead><tr><th>Goed</th><th>Voorraad</th><th>Koop</th><th>Verkoop</th></tr></thead><tbody id="prijzen"></tbody></table>
-
-      <h2>Schepen aan anker</h2>
-      <ul id="stadSchepen"></ul>
-      <button id="stadSchipErbij">Schip hier erbij</button>
-      <p class="uitleg" id="oudAnker"></p>
-      <p class="uitleg" id="ankerInfo"></p>
-
-      <h2>Notitie</h2>
-      <textarea id="notitie"></textarea>
-      <p class="uitleg" id="bewaard"></p>
-    </div>
+    <h2>Welkom bij WoP-manager</h2>
+    <p class="uitleg">WoP-manager is een hulppagina voor het spel World of Pirates, gemaakt door spelers voor spelers. Je vindt hier scuttle- en capture-informatie, handelsprijzen, en meer, allemaal bij elkaar.</p>
+    <p class="tekort">Let op: deze site slaat niets op een server op. Alles wat je hier invult blijft alleen in jouw eigen browser. Vul hier nooit je echte e-mailadres, wachtwoord of andere persoonlijke gegevens in.</p>
+    <h2>Wat kun je hier doen</h2>
+    <div id="stKop"></div>
+    <h2>Fleet Manager</h2>
+    <p class="uitleg">Reken uit hoeveel navigatie je nodig hebt om je schepen samen te laten varen, en hoeveel je nog over hebt.</p>
+    <a href="Fleet-Manager.html" class="plank" style="display:inline-block;padding:6px 14px;text-decoration:none;color:inherit">Naar Fleet Manager</a>
   </div>
-
-  <div class="rechts">
-    <div class="naam"><img class="spijker l" src="plaatjes/spijker.png" alt=""><span id="titel">Kies een stad</span><small id="prijsDatum"></small><img class="spijker r" src="plaatjes/spijker.png" alt=""></div>
-    <div class="zij">
-      <input id="zoek" placeholder="Zoek stad...">
-      <div class="rij" style="margin-top:10px" id="filters">
-        <button data-f="mijn" class="aan">Ingevuld</button>
-        <button data-f="alle">Alle steden</button>
-        <button data-f="tekort">Tekort</button>
-        <button data-f="anker">Mijn anker</button>
-      </div>
-      <div class="lijst" id="steden"></div>
-    </div>
-  </div>
-  </div>
-
   <div id="pKaart" class="pagina" hidden>
     <div id="kKnoppen" class="perkament">
       <label>Prijzen van<select id="kGoed"></select></label>
-      <label>Knopen<input id="kKnopen" inputmode="decimal"></label>
-      <label class="kVink"><input type="checkbox" id="kVolg"> Centreer op mijn positie</label>
+      <div class="veld">Zoek stad<input id="kZoek" list="kStadLijst" placeholder="Typ een stad..." autocomplete="off" aria-label="Zoek stad"></div>
+      <datalist id="kStadLijst"></datalist>
       <label class="kVink"><input type="checkbox" id="kKenmerken"> Kenmerken (F fort, B bank, S werf)</label>
       <button id="kMeer">+</button><button id="kMinder">−</button><button id="kAlles">Hele kaart</button>
-      <span id="kStand" class="uitleg"></span>
       <p class="uitleg" style="flex-basis:100%"><span class="kLegende"><i></i></span>Oorlog: hier kun je (voorlopig) niet naar binnen.</p>
     </div>
     <div id="kVenster">
       <div id="kVlak">
         <img src="plaatjes/zeekaart.png" width="9200" height="5150" alt="Zeekaart" draggable="false">
         <div id="kSteden"></div>
-        <div id="kSchip" hidden><img src="plaatjes/mijn-schip.png" alt="Mijn schip" width="42" draggable="false"></div>
       </div>
       <div id="kPaneel" class="perkament" hidden></div>
     </div>
   </div>
 
-  <div id="pVergelijk" class="pagina perkament" hidden>
+  <div id="pPrijzen" class="pagina perkament" hidden>
     <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
-    <h2>Trader: vergelijk twee steden</h2>
-    <div class="rij"><label>Stad 1<select id="vA"></select></label><label>Stad 2<select id="vB"></select></label></div>
-    <div class="rij" style="margin-top:8px"><button id="vHier">Mijn locatie als stad 1</button></div>
-    <label class="rij" style="margin-top:8px"><input type="checkbox" id="vTerug"> Ook de terugreis tonen</label>
-    <p class="uitleg" id="vMelding"></p>
-    <div id="vUit"></div>
+    <h2>Handelsprijzen</h2>
+    <p class="uitleg" id="prInfo"></p>
+    <div class="rij">
+      <label>Goed<select id="prGoed"></select></label>
+      <div class="veld">Stad<input id="prStad" placeholder="Typ een paar letters" autocomplete="off" aria-label="Stad"></div>
+      <button id="prAlle">Alle steden</button>
+    </div>
+    <div id="prUit"></div>
   </div>
 
   <div id="pWaar" class="pagina perkament" hidden>
@@ -267,113 +214,6 @@
     <div id="wKopen"></div>
     <h2>Daarna verkopen in</h2>
     <div id="wVerkopen"></div>
-  </div>
-
-  <div id="pLading" class="pagina perkament" hidden>
-    <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
-    <div id="lVerschil"></div>
-    <h2>Gekocht en nog niet verkocht</h2>
-    <div id="lAanBoord"></div>
-    <p class="uitleg">Food, wood en cloth staan er niet bij: die gebruikt je schip zelf.</p>
-    <div id="buitKandidaat" class="specGroep" hidden></div>
-    <h2 id="lKop">Opschrijven</h2>
-    <div class="rij">
-      <label>Wat<select id="lSoort"><option value="koop">Gekocht</option><option value="buit">Buit</option><option value="verkoop">Verkocht</option><option value="crew">Aan crew gegeven</option><option value="verloren">Verloren (gevecht)</option></select></label>
-      <label>Goed<select id="lG"></select></label>
-      <label>Aantal<input id="lN" inputmode="numeric"></label>
-      <label id="lTotaalVak"><span id="lTotaalKop">Prijs per stuk ($)</span><input id="lTotaal" inputmode="numeric"></label>
-    </div>
-    <div class="rij" style="margin-top:8px">
-      <label id="lStadVak">Stad<select id="lStad"></select></label>
-      <label>Speldatum<input id="lDatum" placeholder="22.01.1601"></label>
-      <button id="lErbij">Opschrijven</button>
-      <button id="lStop" hidden>Niet aanpassen</button>
-    </div>
-    <p id="lAlVak" hidden><label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="lAl" style="width:auto"> <span id="lAlTekst"></span></label></p>
-    <p class="uitleg" id="lHint"></p>
-    <h2>Winst</h2>
-    <div id="lWinst"></div>
-    <details id="lGesch">
-      <summary id="lGeschKop">Geschiedenis</summary>
-      <label class="uitleg"><input type="checkbox" id="lAlles"> Ook verkochte regels tonen</label>
-      <ul id="lLijst"></ul>
-    </details>
-  </div>
-
-  <div id="pVloot" class="pagina perkament" hidden>
-    <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
-    <h2>Bemanning en voedsel</h2>
-    <div class="rij">
-      <label>Totale crew<input id="mCrew" inputmode="numeric"></label>
-      <label>Voedsel voor hoeveel speluren<input id="mUren" inputmode="numeric"></label>
-    </div>
-    <div id="mFood"></div>
-
-    <details class="specGroep" id="moraalVak">
-      <summary>Crew moraal meten</summary>
-      <p class="uitleg">Cooks stapelen op: hoe meer cooks (en hoe hoger hun moraalpunten), hoe meer crew je blij kunt houden. Er is geen vaste formule voor hoeveel je precies nodig hebt — hier verzamelen we jouw eigen metingen, om zelf de vuistregel te vinden. Cook-moraalpunten komen vanzelf uit je Cooks bij Specialisten.</p>
-      <p id="moraalNu" class="uitleg"></p>
-      <div class="rij">
-        <label>Moraal nu<select id="moraalStatus">
-          <option value="stijgt">Stijgt</option>
-          <option value="stabiel">Blijft gelijk</option>
-          <option value="daalt">Daalt</option>
-        </select></label>
-        <label>Moraal-getal (optioneel, als je er een ziet)<input id="moraalWaarde" inputmode="decimal" placeholder="bv. 72%"></label>
-      </div>
-      <div class="rij"><button id="moraalErbij">Meting opslaan</button></div>
-      <div id="moraalTabel"></div>
-      <p id="moraalAdvies" class="uitleg"></p>
-    </details>
-
-    <h2>Mijn vaardigheden</h2>
-    <table><thead><tr><th>Vaardigheid</th><th>Mijn level</th><th>Van specialisten</th><th>Totaal</th></tr></thead><tbody id="mSkills"></tbody></table>
-    <h2>Mijn vloot</h2>
-    <div class="specGroep">
-      <p class="uitleg">Hoeveel schepen kan ik varen? Kies een scheepstype en vul je navigatiepunten in.</p>
-      <div class="rij">
-        <label>Scheepstype<select id="rkType"></select></label>
-        <label>Mijn navigatiepunten<input id="rkNav" inputmode="numeric"></label>
-      </div>
-      <p class="uitleg" id="rkUit" style="font-size:22px;font-weight:bold"></p>
-    </div>
-    <div id="mTotaal"></div>
-    <ul id="vLijst"></ul>
-    <h2 id="mKop">Schip toevoegen</h2>
-    <div class="rij">
-      <label>Type<select id="mType"></select></label>
-      <label>Naam van het schip<input id="mNaam" maxlength="40"></label>
-      <img id="mPlaatje" class="schip" alt="">
-    </div>
-    <p class="uitleg">Vul per soort in <b>hoeveel upgrades</b> het schip heeft, niet de waarde zelf.</p>
-    <p class="uitleg" id="mMax"></p>
-    <div class="rij" id="mUp"></div>
-    <div class="rij" style="margin-top:8px">
-      <button id="mErbij">Erbij</button>
-      <button id="mStop" hidden>Niet aanpassen</button>
-    </div>
-    <p class="tekort" id="mFout"></p>
-    <details>
-      <summary>Alle scheepstypes</summary>
-      <p class="uitleg" id="ankerMax"></p>
-      <table><thead><tr><th>Schip</th><th>Vanaf level</th><th>Kost</th><th>Max. in vloot</th><th>Laadruimte</th><th>Aankoop nieuw</th><th>Aankoop vol upgraded</th><th>Bouwtijd</th></tr></thead><tbody id="schipLijst"></tbody></table>
-      <p class="uitleg">Waarden van nieuwe schepen, zonder verbeteringen van de werf. "Vol upgraded" is de nieuwprijs plus alle upgrades van de werf. Bouwtijd is de echte tijd voor een nieuw schip (een upgrade duurt anders). Bron: Game info &gt; Ships op de website.</p>
-    </details>
-    <h2>Schip in de werf</h2>
-    <div class="rij">
-      <label>Type<select id="bouwType"></select></label>
-      <button id="bouwErbij">Nu begonnen te bouwen</button>
-    </div>
-    <details>
-      <summary>Upgrades mee laten bouwen? Vul de speltijd in</summary>
-      <div class="rij">
-        <label>Speltijd nu<input id="bouwSpelNu" placeholder="18.04.1601 11:42"></label>
-        <label>Speltijd klaar<input id="bouwSpelKlaar" placeholder="18.04.1601 12:44"></label>
-      </div>
-      <p class="uitleg">Alleen nodig als er ook upgrades mee gebouwd worden (dat duurt langer dan hierboven staat). Kijk naar de klok rechtsonder in het spel (nu) en naar het zandloper-tijdstip bij het schip in de werf/dry dock (klaar), en typ ze hier allebei over zoals het spel ze laat zien. TDC rekent dan zelf de echte tijd uit.</p>
-    </details>
-    <ul id="bouwLijst"></ul>
-    <p class="uitleg">Druk op "Nu begonnen te bouwen" zodra je in de werf op "Build" drukt, dan zie je hier wanneer het schip klaar is.</p>
   </div>
 
   <div id="pAnker" class="pagina perkament" hidden>
@@ -395,12 +235,16 @@
     <p class="tekort" id="aFout"></p>
     <h2>Mijn schepen aan anker</h2>
     <div id="aLijst"></div>
+    <h2>Goed om te weten</h2>
+    <p class="uitleg">Voor anker in één haven: schepen met samen hoogstens 10 × je navigatielevel.</p>
+    <p class="uitleg">Steden met een ankerplaats op de zeekaart:</p>
+    <p id="aPlaatsen"></p>
   </div>
 
   <div id="pSpecialisten" class="pagina perkament" hidden>
     <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
     <h2>Mijn specialisten</h2>
-    <p class="uitleg">Klik op een specialisme voor de leden ernaast. Nooit heeft één specialist alles: de tabel telt de kwalificaties van die groep bij elkaar, laagste minimum tot hoogste maximum. "Voegt niets toe" betekent: zonder hem verandert er niets aan dat minimum of maximum.</p>
+    <p class="uitleg">Klik op een specialisme voor de leden ernaast. Een Cook-moraalpunt is goed voor ongeveer 20 man crew. Nooit heeft één specialist alles: de tabel telt de kwalificaties van die groep bij elkaar, laagste minimum tot hoogste maximum. "Voegt niets toe" betekent: zonder hem verandert er niets aan dat minimum of maximum.</p>
     <div id="spKandidaat" class="specGroep" hidden></div>
 
     <div id="spGroepen"></div>
@@ -423,50 +267,26 @@
 
   <div id="pScuttle" class="pagina perkament" hidden>
     <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
-    <h2>Scuttle-jobs per stad</h2>
-    <p class="uitleg">Welk scheepstype je bij een stad kunt krijgen voor een scuttle-job: de officiële lijst van de website (patch v0.3647), alle steden. Puur informatief.</p>
+    <h2>Scuttle &amp; Capture per stad</h2>
+    <p class="uitleg">Welk scheepstype je bij een stad krijgt: scuttle (laten zinken) en capture (buitmaken). Gegevens van de website van het spel. Klik op een kop om te sorteren.</p>
+    <div class="rij"><label>Stad<input id="scZoek" placeholder="Zoek stad..." autocomplete="off"></label></div>
     <div id="scLijst"></div>
-  </div>
-
-  <div id="pKopie" class="pagina perkament" hidden>
-    <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
-    <h2>Kopie van je logboek</h2>
-    <div class="rij">
-      <button id="kopie">Kopie bewaren</button>
-      <button id="terug">Kopie terugzetten</button>
-      <input type="file" id="bestand" accept=".json" hidden>
-    </div>
-    <p class="uitleg">Alles wat je zelf invult wordt vanzelf bewaard in deze browser. Maak af en toe een kopie, dan raak je niets kwijt.</p>
+    <h2>Wat heb je nodig</h2>
+    <div id="scEisen"></div>
+    <p class="uitleg">Minimum levels en loon per scheepstype.</p>
   </div>
   <div id="zijkant">
   <aside id="verkoopVak" class="perkament">
-    <p id="oorlogInfo"></p>
-    <div class="uitleg">Ik ben nu in<input id="hierStad" placeholder="Typ een paar letters" autocomplete="off" aria-label="Ik ben nu in"></div>
-    <p class="uitleg" id="meetInfo"></p>
-    <details id="verkoopKlap" open>
-      <summary>Verkopen met winst</summary>
-      <p class="uitleg" id="winstStad"></p>
-      <ul id="winstLijst"></ul>
-      <p class="uitleg" id="winstUitleg"></p>
-    </details>
-    <details id="koopKlap" open>
-      <summary>Slim om hier te kopen</summary>
-      <p class="uitleg" id="koopInfo"></p>
-      <ul id="koopLijst"></ul>
-    </details>
+    <h3 id="uitlegKop"></h3>
+    <p class="uitleg" id="uitlegTekst"></p>
   </aside>
-  <section id="ruimVak" class="perkament">
-    <h3>Aan boord</h3>
-    <ul id="ruimLijst"></ul>
-    <p class="uitleg" id="ruimInfo"></p>
-  </section>
   </div>
 </div>
 <script src="siteprijzen.js"></script>
 <script src="oorlog.js"></script>
 <script src="stedeninfo.js"></script>
 <script src="vaarafstand.js"></script>
-<script src="scuttle-lijst.js"></script>
+<script src="jobs.js"></script>
 <script>
 // WoP-manager: iedereen maakt zelf een profiel (naam + land); blijft lokaal in zijn eigen browser.
 const LANDNAAM = {1: 'Spanje', 2: 'Engeland', 3: 'Holland', 4: 'Frankrijk', 5: 'de piraten', 6: 'Portugal'};
@@ -522,47 +342,6 @@ function verkoopKleur(goed, prijs) {
   const [laag, hoog] = BEREIK[goed].map(x => x * 0.72), deel = (prijs - laag) / (hoog - laag);
   return deel >= 0.67 ? 'goedkoop' : deel <= 0.33 ? 'tekort' : '';
 }
-// Beste ritten van en naar deze stad, op basis van de opgeslagen prijzen
-function ritten(van, naar) {
-  return SPEL.map(g => ({goed: g, van, naar, k: koop(van, g), v: verkoop(naar, g)}))
-    .filter(r => r.k && r.v > r.k);
-}
-// Tabel met ritten, met het plaatje uit het spel zodat je de goede rij kiest
-function ritTabel(lijst, anderKop, ander, aantal) {
-  if (!lijst.length) return el('p', 'Geen winstgevende rit.', 'uitleg');
-  const t = el('table'), kr = el('tr');
-  kr.append(...['Goed', ...(ander ? [anderKop] : []), 'Koop', 'Verkoop', 'Winst'].map(x => el('th', x)));
-  t.append(kr, ...lijst.sort((a, b) => (b.v - b.k) - (a.v - a.k)).slice(0, aantal).map(r => {
-    const tr = el('tr'), n = el('td'), img = el('img', '', 'icoon');
-    img.src = 'plaatjes/goed-' + r.goed + '.png'; img.alt = '';
-    n.append(img, r.goed);
-    tr.append(n, ...(ander ? [el('td', r[ander])] : []), el('td', '$ ' + r.k.toLocaleString('nl-NL')),
-      el('td', '$ ' + r.v.toLocaleString('nl-NL')), el('td', '+' + (r.v - r.k).toLocaleString('nl-NL'), 'goedkoop winst'));
-    return tr;
-  }));
-  return t;
-}
-const AANTAL_SLEUTEL = 'wop-logboek-aantal';
-// Per buurstad de rit met de meeste winst, dichtstbijzijnde eerst
-function dichtbijTabel(naam, buren, ritVoor, kop) {
-  const t = el('table'), kr = el('tr');
-  kr.append(...[kop, 'Zeemijl', 'Beste lading', 'Koop', 'Verkoop', 'Winst'].map(x => el('th', x)));
-  t.append(kr, ...buren.map(n => {
-    const r = ritVoor(n).sort((a, b) => (b.v - b.k) - (a.v - a.k))[0], tr = el('tr');
-    tr.append(el('td', n), el('td', String(afstand(naam, n))));
-    if (!r) {
-      const td = el('td', 'geen winst'); td.colSpan = 4; tr.append(td);
-      return tr;
-    }
-    const g = el('td'), img = el('img', '', 'icoon');
-    img.src = 'plaatjes/goed-' + r.goed + '.png'; img.alt = '';
-    g.append(img, r.goed);
-    tr.append(g, el('td', '$ ' + r.k.toLocaleString('nl-NL')), el('td', '$ ' + r.v.toLocaleString('nl-NL')),
-      el('td', '+' + (r.v - r.k).toLocaleString('nl-NL'), 'goedkoop winst'));
-    return tr;
-  }));
-  return t;
-}
 // Verwachte koopprijs: het midden van wat in bezochte steden gezien is die het goed zelf maken
 function verwachtePrijs(goed) {
   const gezien = STEDEN.filter(s => s.maakt.includes(goed) && koop(s.naam, goed)).map(s => koop(s.naam, goed)).sort((a, b) => a - b);
@@ -593,39 +372,6 @@ function slimLijst(naam) {
     return {goed, k, doel, v: doel ? verkoop(doel, goed) : 0};
   }).filter(Boolean).sort((a, b) => (b.v ? (b.v - b.k) / b.k : -1) - (a.v ? (a.v - a.k) / a.k : -1));
 }
-function toonSlim(naam) {
-  const uit = $('slim'), echt = Boolean(PRIJZEN[naam]), lijst = slimLijst(naam);
-  $('slimBlok').hidden = echt;
-  if (echt) return;
-  if (!lijst.length) return uit.replaceChildren(el('p', echt ? 'Hier is nu niets goedkoop genoeg.' : 'Nog niet bezocht, en niet bekend wat deze stad maakt.', 'uitleg'));
-  const tabel = el('table'), kr = el('tr');
-  kr.append(...['Goed', echt ? 'Koop' : 'Koop (verwacht)', 'Verkoop in', 'Zeemijl', 'Verkoop', 'Winst'].map(x => el('th', x)));
-  tabel.append(kr, ...lijst.map(r => {
-    const tr = el('tr'), doel = el('td', r.doel || '–');
-    if (r.doel) doel.append(el('small', ' (' + PRIJZEN[r.doel].datum.slice(0, 5) + ')'));
-    tr.append(goedCel(r.goed), el('td', r.k ? (echt ? '' : '± ') + dollar(r.k) : 'onbekend', echt ? 'goedkoop' : 'verwacht'), doel,
-      el('td', r.doel ? String(afstand(naam, r.doel)) : '–'), el('td', r.doel ? dollar(r.v) : '–'),
-      el('td', r.doel ? (echt ? '+' : '± +') + (r.v - r.k).toLocaleString('nl-NL') : '–', r.doel ? (echt ? 'goedkoop winst' : 'verwacht winst') : ''));
-    return tr;
-  }));
-  uit.replaceChildren(
-    ...(echt ? [] : [el('p', 'Nog niet bezocht. Deze stad maakt onderstaande goederen, dus die zijn er waarschijnlijk goedkoop.', 'verwacht')]),
-    tabel, el('p', 'Winst per stuk. Tussen haakjes de speldatum waarop de verkoopprijs gezien is.', 'uitleg'));
-}
-
-function toonHandel(naam) {
-  const anderen = Object.keys(PRIJZEN).filter(n => n !== naam && !dicht(n));
-  const bruikbaar = PRIJZEN[naam] && anderen.length;
-  $('handelInfo').textContent = bruikbaar
-    ? 'De dichtstbijzijnde steden waarvan je prijzen hebt. Afstand langs de kust gevaren. Winst per stuk bij het eerste stuk.'
-    : PRIJZEN[naam] ? 'Nog geen prijzen van een andere stad om mee te vergelijken.' : 'Nog geen prijzen van deze stad.';
-  $('lAantal').hidden = !bruikbaar;
-  if (!bruikbaar) return $('handel').replaceChildren();
-  const buren = anderen.sort((a, b) => afstand(naam, a) - afstand(naam, b)).slice(0, Number($('aantal').value) || anderen.length);
-  $('handel').replaceChildren(
-    el('p', 'Hier kopen, daar verkopen:'), dichtbijTabel(naam, buren, n => ritten(naam, n), 'Naar'),
-    el('p', 'Daar kopen, hier verkopen:'), dichtbijTabel(naam, buren, n => ritten(n, naam), 'Van'));
-}
 const wanneer = n => `${PRIJZEN[n].datum} om ${PRIJZEN[n].tijd}` + (PRIJZEN[n].site ? ' (van de site)' : '');
 // Rechte lijn in zeemijlen: 1 graad = 60 mijl, lengtegraden gecorrigeerd voor de breedte
 // Spelmaten (openbare wereldkaart van de website): de wereld is 570.400 x 319.300 punten over 40 lengte- en
@@ -638,40 +384,10 @@ function mijlen(a, b) {
 // Echte vaarafstand langs de kust (vaarafstand.js, voorgerekend met bereken-vaarafstand.py op de zeekaart);
 // rechte lijn als terugval (bv. een stad die nog niet in POSITIE/vaarafstand.js staat).
 function afstand(a, b) { return window.VAARAFSTAND?.[a]?.[b] ?? mijlen(POSITIE[a], POSITIE[b]); }
-function toonVergelijk() {
-  const a = $('vA').value, b = $('vB').value, uit = $('vUit');
-  if (!a || !b || a === b) return uit.replaceChildren(el('p', 'Kies twee verschillende steden.', 'uitleg'));
-  uit.replaceChildren(
-    ...[a, b].filter(dicht).map(dichtRegel),
-    el('p', `Ongeveer ${afstand(a, b)} zeemijl, langs de kust gevaren (niet in een rechte lijn).`, 'uitleg'),
-    el('p', `Prijzen ${a}: ${wanneer(a)} · ${b}: ${wanneer(b)} (speltijd)`, 'uitleg'),
-    el('p', `${a} → ${b}`), ritTabel(ritten(a, b), '', '', 13),
-    ...($('vTerug').checked ? [el('p', `Terug: ${b} → ${a}`), ritTabel(ritten(b, a), '', '', 13)] : []));
-}
-function toonPrijzen(naam) {
-  const p = PRIJZEN[naam];
-  $('prijsTabel').hidden = !p;
-  $('prijsInfo').textContent = p
-    ? `Gezien op ${p.datum} om ${p.tijd}. Groen = gunstig voor jou (goedkoop kopen of duur verkopen), rood = ongunstig.`
-    : 'Nog geen prijzen. Plaats een screenshot van de handelaar in de chat met Claude.';
-  $('prijzen').replaceChildren(...(p ? SPEL.map(g => {
-    const [voorraad, prijs, vk] = p.goederen[g] || [0, 0, 0], tr = el('tr'), n = el('td'), img = el('img', '', 'icoon');
-    img.src = 'plaatjes/goed-' + g + '.png'; img.alt = '';
-    n.append(img, g);
-    tr.append(n, el('td', String(voorraad)), el('td', prijs ? '$ ' + prijs.toLocaleString('nl-NL') : '–', prijs ? kleur(g, prijs) : ''),
-      el('td', vk ? '$ ' + vk.toLocaleString('nl-NL') : '–', vk ? verkoopKleur(g, vk) : ''));
-    return tr;
-  }) : []));
-}
-
 // Positie per stad (breedte N, lengte W) volgens Game info > Towns op de website
 const POSITIE = Object.fromEntries("Abaco:28.35,77.37;Andros:26.73,77.92;Anguilla:18.79,64.17;Antigua:16.91,62.74;Arecibo:18.58,67.43;Aruba:11.11,70.57;Baracoa:21.02,74.61;Barbados:11.84,60.68;Barbuda:17.55,62.75;Barcelona:7.92,65.54;Basse-Terre:15.52,62.66;Belize City:17.51,87.85;Bermuda:34.04,65.98;Bluefields:10.42,83.60;Bonaire:10.55,68.92;Caibarien:23.77,79.47;Camarco:23.00,82.57;Campeche:20.73,89.90;Cancun:22.19,86.57;Caracas:8.57,67.58;Caratasca:14.66,83.58;Cartagena:8.22,75.71;Carupano:8.64,64.29;Cat Island:26.08,75.62;Chetumal:18.71,87.81;Ciudad del Carmen:18.86,91.07;Cojoida:5.96,61.63;Colon:6.95,79.88;Coro:9.82,70.19;Corpus Christi:30.50,96.39;Cozumel:21.16,86.57;Cumana:8.41,65.01;Curacao:10.68,69.53;Dominica:14.96,62.42;Don Diego:9.46,73.68;El Macao:19.08,69.55;Eleuthera:27.15,76.35;Espirtu Santo:18.17,93.64;Florida Keys:26.36,81.51;Fort Caroline:33.91,81.27;Fort Lauderdale:28.70,80.06;Fort Louis de la Mobile:34.30,87.59;Fort-de-France:13.64,62.07;Galveston Bay:33.09,93.80;George Town:19.63,81.31;Gibara:21.99,76.40;Gibraltar:6.98,71.51;Gran Granada:10.27,85.70;Grand Bahama:29.04,78.41;Grand Turk:22.48,71.59;Havanna:24.72,82.15;Iriona:15.33,84.95;Isla Beata:17.67,72.16;Joana:6.79,61.34;Kingstown:11.70,62.14;La Ceiba:15.21,86.33;Limon:15.33,85.85;Manzanillo:21.07,77.29;Maracaibo:8.65,72.05;Margarita:9.10,65.17;Marie-Galante:15.39,62.28;Matanzas:24.58,81.51;Matthew Town:21.78,74.00;Monte Cristi:20.48,72.26;Montego Bay:18.80,78.04;Montserrat:16.42,63.15;Nassau:27.17,77.61;Navassa Island:18.53,75.45;Nevis:16.96,63.53;New Orleans:33.49,89.48;Nombre de Dios:7.22,79.23;Nuestra Senora de Guadalupe de Reynosa:28.37,97.14;Old Biloxi:33.94,88.57;Pedernales:7.70,63.15;Petit-Goave:18.74,73.18;Pointe a la Hache:32.89,89.22;Pointe-a-Pitre:15.81,62.47;Ponce:17.97,67.38;Port Antonio:18.43,76.61;Port of Spain:8.65,62.55;Port Royal:18.06,77.14;Port Salut:18.37,74.27;Port St. Joseph:33.15,85.12;Port-de-Paix:20.42,73.26;Prinzapolca:12.08,83.37;Providence:12.15,81.30;Puerto Barrios:15.18,88.16;Puerto Bello:7.19,79.69;Puerto Cabello:8.41,68.64;Puerto Cabezas:13.00,83.20;Puerto Cortes:15.32,87.51;Puerto Estrella:10.83,71.78;Puerto Plata:20.29,71.22;Punta Gorda:29.23,82.08;Punto Fijo:10.04,70.78;Road Town:18.47,65.17;Roatan:15.69,86.10;Saba:17.65,64.28;Saint Eustatius:17.47,63.93;Saint Lucia:13.06,61.97;Sainte Marie:13.89,62.03;San Andres:11.07,81.60;San Carlos:9.30,84.58;San Juan:18.57,66.76;San Juan del Norte:9.05,83.62;San Rafael de Curiapo:5.22,61.38;San Sebastian:5.70,76.94;Santa Maria:6.65,71.85;Santa Maria de Galve:33.96,86.91;Santa Maria de l' Antigua:5.67,77.28;Santa Marta:9.34,74.52;Santiago de Cuba:20.53,76.10;Santo Domingo:18.74,70.71;Sint Maarten:18.60,64.07;South Andros:25.73,77.68;Spring Point:23.94,74.29;St. Augustine:33.30,81.09;St. George's:10.46,62.73;St. John:18.38,65.39;St. Kitts:17.18,63.65;St. Thomas:18.43,65.64;Swan Islands:16.73,83.74;Tampa:30.75,82.50;Tampico:23.46,96.76;Tobago:9.45,61.57;Tortuga:20.71,73.29;Tortuguero:7.44,82.64;Trinidad:8.22,62.35;Trinidad de Cuba:22.84,80.04;Tucupita:5.77,63.02;Vera Cruz:19.72,95.52;Victoria Hill:25.81,74.79;Villa Hermosa:17.75,92.18;Yaguana:18.90,72.82".split(';').map(r => { const [n, c] = r.split(':'); return [n, c.split(',').map(Number)]; }));
 
-const SLEUTEL = 'wop-logboek-v1';
 const $ = id => document.getElementById(id);
-let data = {};
-try { data = JSON.parse(localStorage.getItem(SLEUTEL)) || {}; } catch (e) {}
-let gekozen = null, filter = 'mijn';
 const ANKER_SLEUTEL = eigenSleutel('wop-logboek-anker');
 const SOORTEN = [['crew', 'Crew'], ['cargo', 'Cargo hold'], ['cannons', 'Cannons'], ['sails', 'Sails (speed)'],
   ['cabins', 'Cabins']];
@@ -685,20 +401,6 @@ let ankers = [];
 try { ankers = JSON.parse(localStorage.getItem(ANKER_SLEUTEL)) || []; } catch (e) {}
 const schepenIn = stad => ankers.filter(a => a.stad === stad);
 
-const leegRec = () => ({nieuws:[], produceert:[], ontvangt:[], vraag:{}, verbruik:{}, anker:false, schepen:'', notitie:''});
-const rec = naam => ({...leegRec(), ...data[naam]});
-const ingevuld = r => r.nieuws.length || r.ontvangt.length || Object.keys(r.vraag).length || Object.keys(r.verbruik).length || r.anker || r.schepen || r.notitie;
-const NIEUWS = window.NIEUWS || {};
-// Uit een screenshot: een tekort geldt tot er voor datzelfde goed een "weer genoeg" na komt
-function actueel(stad) {
-  const laatste = {}, rest = [];
-  for (const b of NIEUWS[stad]?.berichten || []) {
-    if (b.soort === 'anders') rest.push(b); else laatste[b.goed] = b;
-  }
-  return [...Object.values(laatste).filter(b => b.soort === 'tekort'), ...rest];
-}
-const tekorten = (r, stad) => [...r.nieuws, ...actueel(stad)].filter(n => n.soort === 'tekort');
-
 function el(tag, tekst, klasse) {
   const e = document.createElement(tag);
   if (tekst) e.textContent = tekst;
@@ -706,138 +408,6 @@ function el(tag, tekst, klasse) {
   return e;
 }
 
-function bewaar(r) {
-  r.bijgewerkt = new Date().toISOString();
-  if (ingevuld(r)) data[gekozen.naam] = r; else delete data[gekozen.naam];
-  try {
-    localStorage.setItem(SLEUTEL, JSON.stringify(data));
-    $('bewaard').textContent = 'Bewaard om ' + new Date().toLocaleTimeString('nl-NL');
-  } catch (e) {
-    $('bewaard').textContent = 'LET OP: bewaren lukt niet in deze browser. Klik op "Kopie bewaren".';
-  }
-  toonLijst();
-}
-
-function wijzig(fn) { const r = rec(gekozen.naam); fn(r); bewaar(r); }
-
-function toonLijst() {
-  const q = $('zoek').value.trim().toLowerCase();
-  const lijst = STEDEN.filter(s => {
-    const r = rec(s.naam);
-    if (q) return s.naam.toLowerCase().includes(q);   // zoeken gaat altijd door alle steden
-    if (filter === 'mijn') return ingevuld(r) || schepenIn(s.naam).length || (PRIJZEN[s.naam] && (!PRIJZEN[s.naam].site || PRIJZEN[s.naam].eigen)) || INDUSTRIE[s.naam] || NIEUWS[s.naam];
-    if (filter === 'tekort') return tekorten(r, s.naam).length;
-    if (filter === 'anker') return schepenIn(s.naam).length;
-    return true;
-  });
-  $('steden').replaceChildren(...lijst.map(s => {
-    const r = rec(s.naam), b = el('button', '', 'stad' + (gekozen === s ? ' aan' : ''));
-    const merk = [];
-    if (dicht(s.naam)) merk.push('⚔ niet binnen');
-    if (tekorten(r, s.naam).length) merk.push('tekort: ' + tekorten(r, s.naam).length);
-    if (schepenIn(s.naam).length) merk.push('⚓ ' + schepenIn(s.naam).length);
-    b.append(el('span', s.naam), el('span', merk.join(' · ')));
-    b.onclick = () => kies(s);
-    return b;
-  }));
-  if (!lijst.length) $('steden').append(el('p', filter === 'mijn' && !q
-    ? 'Nog niets ingevuld. Zoek hierboven je eerste stad.' : 'Geen steden gevonden.', 'uitleg'));
-}
-
-function kies(s) {
-  gekozen = s;
-  const r = rec(s.naam);
-  $('leeg').hidden = true; $('form').hidden = false;
-  $('titel').textContent = s.naam;
-  document.querySelector('.oorlogStad')?.remove();
-  if (dicht(s.naam)) { const p = dichtRegel(s.naam); p.classList.add('oorlogStad', 'perkament'); p.style.cssText = 'padding:10px 14px;margin:0 0 10px;font-weight:bold'; $('titel').parentElement.after(p); }
-  $('prijsDatum').textContent = PRIJZEN[s.naam] ? 'Prijzen van ' + wanneer(s.naam) + ' (speltijd)' : 'Nog geen prijzen';
-  if (PRIJZEN[s.naam]) { $('vA').value = s.naam; toonVergelijk(); }
-  $('goederen').replaceChildren(...SPEL.map(g => {
-    const tr = el('tr'), naam = el('td'), plaatje = el('img', '', 'icoon');
-    plaatje.src = 'plaatjes/goed-' + g + '.png'; plaatje.alt = '';
-    naam.append(plaatje, g); tr.append(naam);
-    tr.append(el('td', s.maakt.includes(g) ? '✔' : ''));
-    for (const veld of ['vraag', 'verbruik']) {
-      tr.append(el('td', String(getal(r, s.naam, veld, g) ?? (veld === 'vraag' && r.ontvangt.includes(g) ? '✔' : '–'))));
-    }
-    return tr;
-  }));
-  toonStadSchepen(s.naam);
-  $('oudAnker').textContent = '';
-  $('notitie').value = r.notitie;
-  $('ankerInfo').textContent = `${s.vlag}. ` + (s.ankerplaats ? 'Op de zeekaart staat hier een ankerplaats.' : 'Op de zeekaart staat hier geen ankerplaats vermeld.');
-  $('bewaard').textContent = r.bijgewerkt ? 'Laatst bijgewerkt: ' + new Date(r.bijgewerkt).toLocaleString('nl-NL') : '';
-  const ind = INDUSTRIE[s.naam];
-  $('industrieInfo').textContent = ind ? `${ind.datum ? `Gezien op ${ind.datum} om ${ind.tijd}` : 'Datum niet bekend'}: ${ind.inwoners.toLocaleString('nl-NL')} inwoners${ind.groei == null ? '' : ` (groei ${ind.groei})`}. ${ind.bedrijven}.` : '';
-  toonPrijzen(s.naam);
-  toonHandel(s.naam);
-  toonSlim(s.naam);
-  toonLijst();
-  toonVerkoop();
-  $('links').scrollTop = 0;
-}
-
-$('notitie').oninput = () => wijzig(r => r.notitie = $('notitie').value);
-$('zoek').oninput = toonLijst;
-for (const b of $('filters').children) b.onclick = () => {
-  filter = b.dataset.f; $('zoek').value = '';
-  for (const x of $('filters').children) x.classList.toggle('aan', x === b);
-  toonLijst();
-};
-
-// alles wat per speler in de browser staat, voor in de kopie
-function opslagPerSpeler() {
-  const uit = {};
-  try {
-    for (const k of Object.keys(localStorage)) if (/^wop-logboek-(lading|anker|vloot|schepen|hier)(-tijd)?(@\w+)?$/.test(k)) uit[k] = localStorage.getItem(k);
-  } catch (e) {}
-  return uit;
-}
-$('kopie').onclick = () => {
-  const a = el('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({...data, __lading: eigenLading, __anker: ankers, __vloot: vloot, __speler: SPELER, __spelers: opslagPerSpeler()}, null, 1)], {type: 'application/json'}));
-  a.download = 'wop-logboek-' + new Date().toISOString().slice(0, 10) + '.json';
-  a.click();
-};
-$('terug').onclick = () => $('bestand').click();
-$('bestand').onchange = async () => {
-  const f = $('bestand').files[0]; $('bestand').value = '';
-  if (!f) return;
-  try {
-    const nieuw = JSON.parse(await f.text());
-    const lading = nieuw.__lading;
-    delete nieuw.__lading;
-    const anker = nieuw.__anker;
-    delete nieuw.__anker;
-    const vl = nieuw.__vloot;
-    delete nieuw.__vloot;
-    const spelers = nieuw.__spelers, van = nieuw.__speler;
-    delete nieuw.__spelers;
-    delete nieuw.__speler;
-    if (vl && !Array.isArray(vl.schepen)) throw 0;
-    if (anker && !Array.isArray(anker)) throw 0;
-    if (lading && !(Array.isArray(lading.eigen) && Array.isArray(lading.weg))) throw 0;
-    if (!Object.entries(nieuw).every(([k, r]) => STEDEN.some(s => s.naam === k) && Array.isArray(r.nieuws))) throw 0;
-    if (!confirm('Je huidige logboek vervangen door deze kopie?')) return;
-    data = nieuw;
-    if (spelers) for (const [k, w] of Object.entries(spelers)) if (k.startsWith('wop-logboek-')) localStorage.setItem(k, w);
-    if (van && van !== SPELER) { localStorage.setItem(SLEUTEL, JSON.stringify(data)); return location.reload(); }
-    if (vl) localStorage.setItem(VLOOT_SLEUTEL, JSON.stringify(vl));
-    if (anker) localStorage.setItem(ANKER_SLEUTEL, JSON.stringify(anker));
-    if (lading) localStorage.setItem(LADING_SLEUTEL, JSON.stringify(lading));
-    localStorage.setItem(SLEUTEL, JSON.stringify(data));
-    location.reload();
-  } catch (e) { alert('Dit is geen kopie van WoP-manager.'); }
-};
-
-try { $('aantal').value = localStorage.getItem(AANTAL_SLEUTEL) || '5'; } catch (e) {}
-if (!$('aantal').value) $('aantal').value = '5';
-$('aantal').onchange = () => { try { localStorage.setItem(AANTAL_SLEUTEL, $('aantal').value); } catch (e) {} if (gekozen) toonHandel(gekozen.naam); };
-const metPrijs = Object.keys(PRIJZEN).sort();
-for (const id of ['vA', 'vB']) { $(id).append(new Option('(kies)', ''), ...metPrijs.map(n => new Option(n, n))); $(id).onchange = toonVergelijk; }
-$('vTerug').onchange = toonVergelijk;
-toonVergelijk();
 const dollar = x => (x < 0 ? '- $ ' : '$ ') + Math.abs(Math.round(x)).toLocaleString('nl-NL');
 // Waarden van nieuwe schepen: website, Game info > Ships (v0.2513); aankoopprijzen + bouwtijd erbij: Game info > Ships >
 // All ships compared + Shipyard and upgrades (v0.3139) - "vol upgraded" = nieuwprijs + (aantal upgrades x prijs per upgrade)
@@ -847,117 +417,7 @@ const SCHEPEN = [
   ['Fluyt',24,16,100,10,60,10.8,230000,710000,100], ['Merchant',35,19,168,16,100,10.4,345000,1045000,115], ['Frigate',55,22,54,26,110,11,524400,1484400,150],
   ['Fast Galleon',65,24,86,20,140,10.6,627900,1887900,165], ['Spanish Galleon',80,27,242,26,210,10,809600,2409600,180], ['War Galleon',100,30,110,34,280,9.3,1242000,3582000,200]
 ];
-const SCHIP_SLEUTEL = eigenSleutel('wop-logboek-schepen');
-let mijnVloot = {nav: 0, aantal: {}};
-try { mijnVloot = {...mijnVloot, ...JSON.parse(localStorage.getItem(SCHIP_SLEUTEL))}; } catch (e) {}
-
-function toonSchepen() {
-  const nav = mijnVloot.nav || 0;
-  $('ankerMax').textContent = `Voor anker in één haven: schepen met samen hoogstens ${10 * nav} navigatie.`;
-  for (const tr of $('schipLijst').children) {
-    const [, vanaf, kost] = SCHEPEN[tr.dataset.i], max = nav >= vanaf ? Math.floor(nav / kost) : 0;
-    tr.children[3].textContent = max || '–';
-    tr.children[3].className = max ? 'goedkoop winst' : '';
-  }
-}
-const bewaarSchepen = () => { try { localStorage.setItem(SCHIP_SLEUTEL, JSON.stringify(mijnVloot)); } catch (e) {} toonSchepen(); };
-
-$('schipLijst').append(...SCHEPEN.map(([naam, vanaf, kost, laad, , , , nieuw, volUp, bouwMin], i) => {
-  const tr = el('tr');
-  tr.dataset.i = i;
-  tr.append(el('td', naam), el('td', String(vanaf)), el('td', String(kost)), el('td'), el('td', String(laad)),
-    el('td', dollar(nieuw)), el('td', dollar(volUp)), el('td', bouwMin + ' min'));
-  return tr;
-}));
-toonSchepen();
-
-const BOUW_SLEUTEL = eigenSleutel('wop-logboek-bouw');
-let bouw = [];
-try { bouw = JSON.parse(localStorage.getItem(BOUW_SLEUTEL)) || []; } catch (e) {}
-const bewaarBouw = () => { try { localStorage.setItem(BOUW_SLEUTEL, JSON.stringify(bouw)); } catch (e) {} };
-
-// De speeltijd loopt 12x zo snel als de echte tijd (door Danny gemeten: de speelklok ging in 5 echte minuten
-// van 11:58 naar 12:58 speeltijd, 06-12-2026). Zo reken je een "klaar om"-speldatum/tijd om naar echte minuten.
-const GAME_MIN_PER_ECHTE_MIN = 12;
-function parseSpelKlok(tekst) {
-  const m = String(tekst).trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2}):(\d{2})$/);
-  if (!m) return null;
-  const [d, mnd, j, u, min] = m.slice(1).map(Number);
-  return new Date(j, mnd - 1, d, u, min).getTime();
-}
-
-function toonBouw() {
-  const ul = $('bouwLijst');
-  if (!bouw.length) return ul.replaceChildren(el('li', 'Nog niets in de werf.', 'uitleg'));
-  ul.replaceChildren(...bouw.map((b, i) => {
-    const klaarOm = b.start + b.minuten * 60000, over = Math.ceil((klaarOm - Date.now()) / 60000);
-    const li = el('li'), tekst = el('div'), weg = el('button', 'weg', 'klein');
-    const tijd = new Date(klaarOm).toLocaleTimeString('nl-NL', {hour: '2-digit', minute: '2-digit'});
-    tekst.append(el('span', b.type + (b.metUpgrades ? ' (incl. upgrades)' : '')),
-      el('small', over <= 0 ? 'Klaar om ' + tijd + '!' : 'Klaar om ' + tijd + ' · nog ' + over + ' min', over <= 0 ? 'goedkoop winst' : ''));
-    weg.onclick = () => { bouw.splice(i, 1); bewaarBouw(); toonBouw(); };
-    li.append(tekst, weg);
-    return li;
-  }));
-}
-$('bouwType').append(...SCHEPEN.map(s => new Option(s[0], s[0])));
-$('bouwErbij').onclick = () => {
-  const type = $('bouwType').value;
-  let minuten = SCHEPEN.find(x => x[0] === type)[9], metUpgrades = false;
-  const nu = parseSpelKlok($('bouwSpelNu').value), klaar = parseSpelKlok($('bouwSpelKlaar').value);
-  if (nu != null && klaar != null && klaar > nu) {
-    minuten = (klaar - nu) / 60000 / GAME_MIN_PER_ECHTE_MIN;
-    metUpgrades = true;
-    $('bouwSpelNu').value = ''; $('bouwSpelKlaar').value = '';
-  }
-  bouw.push({type, start: Date.now(), minuten, metUpgrades});
-  bewaarBouw(); toonBouw();
-};
-toonBouw();
-setInterval(toonBouw, 10000);
-
-// Mijn lading. Regels uit het gesprek met Claude staan in lading.js, zelf ingetypte in deze browser.
-const LADING_SLEUTEL = eigenSleutel('wop-logboek-lading');
-// Food, wood en cloth gebruikt het schip zelf: die houden we niet bij
-const HANDEL = SPEL.filter(g => !['Food', 'Wood', 'Cloth'].includes(g));
-let eigenLading = {eigen: [], weg: []};
-try { eigenLading = {...eigenLading, ...JSON.parse(localStorage.getItem(LADING_SLEUTEL))}; } catch (e) {}
-let aanpassen = null;
-const alleRegels = () => [...(window.LADING || []).filter(r => (r.speler || 'Blieck') === SPELER && !eigenLading.weg.includes(r.id)), ...eigenLading.eigen]
-  .filter(r => HANDEL.includes(r.goed))
-  .sort((a, b) => a.gemaakt.localeCompare(b.gemaakt));
 const cijfers = tekst => { const c = tekst.replace(/\D/g, ''); return c ? Number(c) : null; };
-
-// Verkopen gaan van de oudste partij af. Rum voor de crew en lading die je verloor ook, maar dat telt niet als winst of verlies.
-const kwijt = soort => soort === 'crew' || soort === 'verloren';
-const eraf = soort => soort === 'verkoop' || kwijt(soort);
-function rekenLading() {
-  const partijen = Object.fromEntries(SPEL.map(g => [g, []])), uitslag = new Map();
-  let handel = 0, buit = 0, onbekend = 0;
-  for (const r of alleRegels()) {
-    if (!eraf(r.soort)) {
-      partijen[r.goed].push({id: r.id, n: r.aantal, soort: r.soort, stad: r.stad, datum: r.datum,
-        prijs: r.soort === 'buit' ? 0 : r.totaal == null ? null : r.totaal / r.aantal});
-      continue;
-    }
-    const stuk = r.totaal == null ? null : r.totaal / r.aantal, u = {handel: 0, buit: 0, onbekend: 0};
-    let rest = r.aantal;
-    while (rest && partijen[r.goed].length) {
-      const p = partijen[r.goed][0], m = Math.min(rest, p.n);
-      if (kwijt(r.soort)) { p.n -= m; rest -= m; if (!p.n) partijen[r.goed].shift(); continue; }
-      if (stuk == null || p.prijs == null) u.onbekend += m;
-      else if (p.soort === 'buit') u.buit += m * stuk;
-      else u.handel += m * (stuk - p.prijs);
-      p.n -= m; rest -= m;
-      if (!p.n) partijen[r.goed].shift();
-    }
-    if (kwijt(r.soort)) continue;
-    u.onbekend += rest;
-    handel += u.handel; buit += u.buit; onbekend += u.onbekend;
-    uitslag.set(r.id, u);
-  }
-  return {partijen, uitslag, handel, buit, onbekend};
-}
 
 function goedCel(g) {
   const td = el('td'), img = el('img', '', 'icoon');
@@ -965,330 +425,6 @@ function goedCel(g) {
   td.append(img, g);
   return td;
 }
-
-// De meekijker is de baas over de aantallen: wijkt Mijn lading af, dan hier melden
-function verschillen() {
-  if (!eigenMeting()?.lading) return [];
-  const {partijen} = rekenLading();
-  return HANDEL.map(goed => ({goed, n: partijen[goed].reduce((s, p) => s + p.n, 0) - aantalAanBoord(goed, partijen)})).filter(v => v.n);
-}
-function vulVerschil(v) {
-  leegFormulier();
-  $('lSoort').value = v.n > 0 ? 'verkoop' : 'koop';
-  $('lG').value = v.goed; $('lN').value = Math.abs(v.n); $('lStad').value = v.n > 0 ? '' : $('lStad').value;
-  alZelfGezet = true; $('lAl').checked = true;
-  soortGekozen();
-  $('lKop').scrollIntoView();
-  $('lTotaal').focus();
-}
-function toonVerschil() {
-  const lijst = verschillen();
-  if (!lijst.length) return $('lVerschil').replaceChildren();
-  const ul = el('ul');
-  ul.append(...lijst.map(v => {
-    const li = el('li'), knop = el('button', v.n > 0 ? 'verkoop opschrijven' : 'opschrijven', 'klein');
-    knop.onclick = () => vulVerschil(v);
-    // meteen opschrijven als crew of verloren: het spel telde het al
-    const weg = (soort, tekst) => {
-      const b = el('button', tekst, 'klein');
-      b.onclick = () => {
-        eigenLading.eigen.push({id: 'zelf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), gemaakt: new Date().toISOString(),
-          soort, goed: v.goed, aantal: v.n, totaal: null, stad: '', datum: eigenMeting()?.lading?.datum || '', al: true});
-        bewaarLading();
-      };
-      return b;
-    };
-    if (v.n > 0 && v.goed === 'Rum') {
-      // rum verdwijnt vaak in de crew
-      li.append(el('span', v.n + ' Rum niet meer aan boord. Heeft de crew een feestje gehad? 🎉', 'tekort'), weg('crew', 'ja, aan de crew'), weg('verloren', 'verloren'), knop);
-      return li;
-    }
-    if (v.n > 0) {
-      li.append(el('span', v.n + ' ' + v.goed + ' niet meer aan boord. Verkocht of verloren?', 'tekort'), knop, weg('verloren', 'verloren'));
-      return li;
-    }
-    li.append(el('span', v.n > 0 ? v.n + ' ' + v.goed + ' niet meer aan boord. Verkocht?'
-      : -v.n + ' ' + v.goed + ' aan boord, maar niet opgeschreven. Gekocht of buit?', v.n > 0 ? 'tekort' : ''), knop);
-    return li;
-  }));
-  $('lVerschil').replaceChildren(el('h2', 'Klopt niet met het spel'), ul,
-    el('p', 'Vergeleken met de laatste telling van de meekijker (F8 bij een Merchant).', 'uitleg'));
-}
-// de partijen die echt nog aan boord zijn: nooit meer dan geteld, de oudste vallen eerst af
-function opSchip(goed, partijen) {
-  if (!eigenMeting()?.lading) return partijen[goed];
-  let over = aantalAanBoord(goed, partijen);
-  return [...partijen[goed]].reverse().map(p => {
-    const n = Math.min(p.n, over);
-    over -= n;
-    return {...p, n};
-  }).filter(p => p.n).reverse();
-}
-
-// Klik op een goed in de tabel: kies wat er gebeurd is, dan staat het formulier al klaar
-function kiesActie(tr, g) {
-  const open = tr.nextElementSibling?.classList.contains('keuze');
-  document.querySelectorAll('#lAanBoord tr.keuze').forEach(x => x.remove());
-  if (open) return;
-  const rij = el('tr', '', 'keuze'), td = el('td');
-  td.colSpan = 5;
-  const keuzes = [['koop', 'Gekocht'], ['buit', 'Buit'], ['verkoop', 'Verkocht'], ['verloren', 'Verloren'], ...(g === 'Rum' ? [['crew', 'Aan crew gegeven']] : [])];
-  td.append(el('span', g + ': ', ''), ...keuzes.map(([soort, tekst]) => {
-    const b = el('button', tekst, 'klein');
-    b.onclick = e => {
-      e.stopPropagation();
-      leegFormulier();
-      $('lSoort').value = soort; $('lG').value = g;
-      soortGekozen();      // vult via zetAantal() alvast het aantal aan boord in bij Verkocht/Verloren/crew
-      rij.remove();
-      $('lKop').scrollIntoView({block: 'center'});
-      $('lN').focus();
-      $('lN').select();
-    };
-    return b;
-  }));
-  rij.append(td);
-  tr.after(rij);
-}
-
-function toonLading() {
-  toonBuitVak();
-  toonVerschil();
-  const {partijen, uitslag, handel, buit, onbekend} = rekenLading();
-  const rijen = SPEL.flatMap(g => partijen[g].map(p => ({g, p})));
-  if (!rijen.length) $('lAanBoord').replaceChildren(el('p', 'Nog niets opgeschreven.', 'uitleg'));
-  else {
-    const t = el('table'), kop = el('tr');
-    kop.append(...['Goed', 'Aantal', 'Betaald per stuk', 'Waar', 'Speldatum'].map(x => el('th', x)));
-    // alle buit van één soort op één regel; gekocht alleen samen als de prijs per stuk gelijk was
-    const groepen = new Map();
-    for (const {g, p} of rijen) {
-      const sleutel = g + '|' + (p.soort === 'buit' ? 'buit' : p.prijs == null ? '?' : Math.round(p.prijs * 100));
-      const x = groepen.get(sleutel);
-      if (!x) groepen.set(sleutel, {g, p, n: p.n, steden: [p.stad].filter(Boolean), data: [p.datum].filter(Boolean)});
-      else { x.n += p.n; if (p.stad) x.steden.push(p.stad); if (p.datum) x.data.push(p.datum); }
-    }
-    const uniek = a => [...new Set(a)];
-    t.append(kop, ...[...groepen.values()].map(({g, p, n, steden, data}) => {
-      const tr = el('tr', '', 'klik'), dagen = uniek(data);
-      tr.title = 'Klik om iets op te schrijven voor ' + g;
-      tr.onclick = () => kiesActie(tr, g);
-      tr.append(goedCel(g), el('td', String(n)),
-        el('td', p.soort === 'buit' ? '$ 0 (buit)' : p.prijs == null ? 'onbekend' : dollar(p.prijs)),
-        el('td', p.soort === 'buit' ? 'buit' : uniek(steden).join(', ') || '–'),
-        el('td', dagen.length > 1 ? dagen[0] + ' t/m ' + dagen[dagen.length - 1] : dagen[0] || '–'));
-      return tr;
-    }));
-    $('lAanBoord').replaceChildren(t, el('p', 'Samen ' + rijen.reduce((s, x) => s + x.p.n, 0) + ' stuks.', 'uitleg'));
-  }
-
-  const w = el('table');
-  for (const [naam, bedrag] of [['Winst uit handel', handel], ['Opbrengst van buit', buit], ['Samen', handel + buit]]) {
-    const tr = el('tr');
-    tr.append(el('td', naam), el('td', dollar(bedrag), bedrag < 0 ? 'tekort winst' : 'goedkoop winst'));
-    w.append(tr);
-  }
-  $('lWinst').replaceChildren(w, ...(onbekend ? [el('p', onbekend + ' verkochte stuks tellen niet mee: inkoopprijs of opbrengst onbekend.', 'uitleg')] : []));
-
-  // Verkochte lading verdwijnt uit de lijst; de winst hierboven blijft meetellen
-  const aanBoord = new Set(rijen.map(x => x.p.id));
-  const regels = alleRegels().reverse().filter(r => $('lAlles').checked || aanBoord.has(r.id));
-  $('lGeschKop').textContent = 'Geschiedenis (' + regels.length + ')';
-  $('lLijst').replaceChildren(...regels.map(r => {
-    const li = el('li'), tekst = el('div'), knoppen = el('div'), u = uitslag.get(r.id);
-    const wat = {koop: 'Gekocht', buit: 'Buit', verkoop: 'Verkocht', crew: 'Aan de crew gegeven 🎉', verloren: 'Verloren'}[r.soort];
-    const bedrag = r.soort === 'buit' || kwijt(r.soort) ? '' : r.totaal == null ? ', bedrag onbekend' : ' voor ' + dollar(r.totaal) + ' (' + dollar(r.totaal / r.aantal) + ' per stuk)';
-    tekst.append(el('span', wat + ': ' + r.aantal + ' ' + r.goed + bedrag));
-    const winst = u && u.handel + u.buit;
-    tekst.append(el('small', [r.soort !== 'buit' && !kwijt(r.soort) && r.stad, r.datum && 'speldatum ' + r.datum].filter(Boolean).join(' · ')));
-    if (u && u.onbekend < r.aantal) tekst.append(el('small', (winst < 0 ? 'verlies ' : 'winst ') + dollar(Math.abs(winst)), winst < 0 ? 'tekort winst' : 'goedkoop winst'));
-    const pas = el('button', 'aanpassen', 'klein'), weg = el('button', 'weg', 'klein');
-    pas.onclick = () => vulFormulier(r);
-    weg.onclick = () => {
-      if (!confirm('Deze regel weghalen?')) return;
-      haalWeg(r.id); bewaarLading();
-      if (aanpassen?.id === r.id) leegFormulier();
-    };
-    knoppen.append(pas, ' ', weg);
-    li.append(tekst, knoppen);
-    return li;
-  }));
-  if (!regels.length) $('lLijst').append(el('li', alleRegels().length ? 'Alles is verkocht.' : 'Nog leeg.', 'uitleg'));
-}
-
-function haalWeg(id) {
-  if ((window.LADING || []).some(r => r.id === id) && !eigenLading.weg.includes(id)) eigenLading.weg.push(id);
-  eigenLading.eigen = eigenLading.eigen.filter(r => r.id !== id);
-}
-
-function bewaarLading() {
-  try { localStorage.setItem(LADING_SLEUTEL, JSON.stringify(eigenLading)); }
-  catch (e) { alert('Bewaren lukt niet in deze browser.'); }
-  toonLading();
-  toonVerkoop();
-}
-
-function soortGekozen() {
-  const s = $('lSoort').value;
-  $('lTotaalVak').hidden = $('lStadVak').hidden = s === 'buit' || kwijt(s);
-  zetPrijs();
-  zetAantal();
-  toonHint();
-}
-// Verkocht/Verloren/Aan crew: meestal gaat het in één keer om alles wat aan boord is, dus vast invullen.
-// Zelf getypt (of aangepast) blijft staan, net als bij de prijs.
-function zetAantal() {
-  if (aanpassen || ($('lN').value && !$('lN').dataset.auto)) return;
-  const n = eraf($('lSoort').value) ? aantalAanBoord($('lG').value) : 0;
-  $('lN').value = n || '';
-  $('lN').dataset.auto = n ? '1' : '';
-}
-// Gekocht/verkocht: zet de prijs per stuk van die stad er vanzelf in (prijzen van de site of F8). Zelf getypt blijft staan.
-function zetPrijs() {
-  if (aanpassen) return;
-  const soort = $('lSoort').value, stad = $('lStad').value, goed = $('lG').value;
-  if ($('lTotaal').value && !$('lTotaal').dataset.auto) return;
-  const prijs = soort === 'koop' ? koop(stad, goed) : soort === 'verkoop' ? verkoop(stad, goed) : 0;
-  $('lTotaal').value = prijs || '';
-  $('lTotaal').dataset.auto = prijs ? '1' : '';
-}
-
-// Aan boord geteld maar nog niet opgeschreven: dan is dit alleen de prijs erbij, niet nog eens tellen
-let alZelfGezet = false;
-function toonAl() {
-  const goed = $('lG').value, n = cijfers($('lN').value);
-  const verkocht = eraf($('lSoort').value);
-  $('lAlVak').hidden = !eigenMeting()?.lading;
-  $('lAlTekst').textContent = verkocht ? 'Was al van boord toen de meekijker telde (alleen opschrijven)' : 'Staat al in Aan boord (alleen de prijs erbij)';
-  if (alZelfGezet || aanpassen) return;
-  const {partijen} = rekenLading();
-  const geteld = aantalAanBoord(goed, partijen), geschreven = partijen[goed].reduce((s, p) => s + p.n, 0);
-  // verkoop: Mijn lading heeft dit nog te veel. Koop: het is al geteld, maar nog niet opgeschreven.
-  // Staan er nog oude verkopen open (meer geschreven dan geteld), dan kijken we alleen naar de telling.
-  $('lAl').checked = Boolean(n) && (verkocht ? n <= geschreven - geteld : n <= (geschreven > geteld ? geteld : geteld - geschreven));
-}
-// Wat een verkoop oplevert: net als bij het opschrijven gaat hij van de oudste partijen af (buit kostte niets)
-function verkoopWinst(goed, n, stuk) {
-  let rest = n, winst = 0, onbekend = 0;
-  for (const p of rekenLading().partijen[goed]) {
-    if (!rest) break;
-    const m = Math.min(rest, p.n);
-    if (p.prijs == null) onbekend += m; else winst += m * (stuk - p.prijs);
-    rest -= m;
-  }
-  return {winst, onbekend: onbekend + rest};
-}
-function toonHint() {
-  toonAl();
-  const n = cijfers($('lN').value), totaal = cijfers($('lTotaal').value);
-  const bron = $('lTotaal').dataset.auto && PRIJZEN[$('lStad').value]
-    ? ' Prijs vanzelf ingevuld: ' + $('lStad').value + ', ' + wanneer($('lStad').value) + '. Klopt hij niet, typ dan de echte prijs.' : '';
-  const tekst0 = toonHintTekst(n, totaal);
-  $('lHint').textContent = tekst0 + (['koop', 'verkoop'].includes($('lSoort').value) && totaal != null ? bron : '');
-}
-function toonHintTekst(n, totaal) {
-  if ($('lSoort').value === 'verkoop') {
-    if (!n || totaal == null) return totaal == null ? 'Vul de prijs per stuk in die de Merchant betaalt. Weet je het niet, laat het dan leeg.' : 'Vul het aantal in.';
-    let tekst = 'Samen ' + dollar(n * totaal) + ' ontvangen.';
-    if (!aanpassen) {
-      const {winst, onbekend} = verkoopWinst($('lG').value, n, totaal);
-      if (onbekend < n) tekst += ' ' + (winst < 0 ? 'Verlies ' : 'Winst ') + dollar(Math.abs(winst)) + (onbekend ? ' (' + onbekend + ' stuks zonder bekende inkoopprijs niet meegeteld)' : '') + '.';
-    }
-    return tekst;
-  }
-  return $('lSoort').value === 'buit' ? 'Buit kost niets.'
-    : $('lSoort').value === 'crew' ? 'Voor de crew: gaat van je lading af, maar telt niet als verkoop.'
-    : $('lSoort').value === 'verloren' ? 'Verloren: gaat van je lading af, maar telt niet als verkoop.'
-    : n && totaal != null ? 'Samen ' + dollar(n * totaal) + ' betaald.'
-    : totaal != null ? 'Vul het aantal in.'
-    : 'Vul de prijs per stuk in. Weet je het niet, laat het dan leeg.';
-}
-
-const laatsteStad = () => Object.keys(PRIJZEN).sort((a, b) =>
-  (PRIJZEN[b].datum.split('.').reverse().join('') + PRIJZEN[b].tijd).localeCompare(PRIJZEN[a].datum.split('.').reverse().join('') + PRIJZEN[a].tijd))[0];
-
-function leegFormulier() {
-  aanpassen = null;
-  alZelfGezet = false;
-  $('lAl').checked = false;
-  const stad = hierStad() || gekozen?.naam || laatsteStad() || '';     // eerst: waar je nu bent
-  $('lKop').textContent = 'Opschrijven'; $('lErbij').textContent = 'Opschrijven'; $('lStop').hidden = true;
-  $('lN').value = $('lTotaal').value = '';
-  $('lN').dataset.auto = $('lTotaal').dataset.auto = '';
-  $('lStad').value = stad;
-  $('lDatum').value = PRIJZEN[laatsteStad()]?.datum || '';
-  soortGekozen();
-}
-
-function vulFormulier(r) {
-  aanpassen = r;
-  $('lKop').textContent = 'Regel aanpassen'; $('lErbij').textContent = 'Opslaan'; $('lStop').hidden = false;
-  $('lSoort').value = r.soort; $('lG').value = r.goed; $('lN').value = r.aantal;
-  $('lAl').checked = Boolean(r.al);
-  $('lTotaal').value = r.totaal == null ? '' : Math.round(r.totaal / r.aantal); $('lStad').value = r.stad || ''; $('lDatum').value = r.datum || '';
-  soortGekozen();
-  $('lKop').scrollIntoView();
-}
-
-// Flotsam (drijfhout) net gelezen met F8: eerst laten zien en checken, niet blind opslaan (zelfde
-// vangnet als bij de Specialisten-kandidaat hierboven - F8 leest een cijfer soms net verkeerd).
-let buitKandidaat = null;
-function toonBuitVak() {
-  const vak = $('buitKandidaat');
-  if (!vak) return;
-  if (!buitKandidaat || !Object.keys(buitKandidaat.goederen).length) { vak.hidden = true; return; }
-  const b = buitKandidaat;
-  vak.hidden = false;
-  const toe = el('button', 'Toevoegen als buit'), neg = el('button', 'Negeren', 'klein'), rij = el('div', '', 'rij');
-  toe.onclick = () => {
-    for (const [goed, aantal] of Object.entries(b.goederen)) {
-      eigenLading.eigen.push({id: 'zelf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-        gemaakt: new Date().toISOString(), soort: 'buit', goed, aantal, totaal: null, stad: '', datum: b.datum || ''});
-    }
-    bewaarLading();
-    buitKandidaat = null;
-    toonLading();
-  };
-  neg.onclick = () => { buitKandidaat = null; toonBuitVak(); };
-  rij.append(toe, neg);
-  vak.replaceChildren(
-    el('b', 'Net gelezen (F8): Flotsam'),
-    el('p', Object.entries(b.goederen).map(([goed, n]) => n + ' ' + goed).join(', ')),
-    rij
-  );
-}
-
-$('lG').append(...HANDEL.map(g => new Option(g, g)));
-$('lStad').append(new Option('(niet bekend)', ''), ...STEDEN.map(s => new Option(s.naam, s.naam)));
-$('lSoort').onchange = soortGekozen;
-$('lG').onchange = () => { zetPrijs(); zetAantal(); toonHint(); };
-$('lStad').onchange = () => { zetPrijs(); toonHint(); };
-$('lAl').onchange = () => { alZelfGezet = true; };
-$('lN').oninput = () => { $('lN').dataset.auto = ''; toonHint(); };
-$('lTotaal').oninput = () => { $('lTotaal').dataset.auto = ''; toonHint(); };
-$('lStop').onclick = leegFormulier;
-$('lAlles').onchange = toonLading;
-$('lErbij').onclick = () => {
-  const soort = $('lSoort').value, goed = $('lG').value, aantal = cijfers($('lN').value);
-  if (!aantal) return $('lN').focus();
-  if (eraf(soort) && !(!$('lAlVak').hidden && $('lAl').checked)) {
-    const aanBoord = aantalAanBoord(goed);
-    if (!aanpassen && aantal > aanBoord && !confirm('Er staat maar ' + aanBoord + ' ' + goed + ' aan boord. Toch opschrijven?')) return;
-  }
-  const regel = {
-    id: 'zelf-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), gemaakt: aanpassen ? aanpassen.gemaakt : new Date().toISOString(),
-    soort, goed, aantal, totaal: soort === 'buit' || kwijt(soort) || cijfers($('lTotaal').value) == null ? null
-      : cijfers($('lTotaal').value) * aantal,
-    stad: soort === 'buit' || kwijt(soort) ? '' : $('lStad').value, datum: $('lDatum').value.trim()
-  };
-  if (!$('lAlVak').hidden && $('lAl').checked) regel.al = true;
-  if (aanpassen) haalWeg(aanpassen.id);
-  eigenLading.eigen.push(regel);
-  bewaarLading();
-  leegFormulier();
-};
-leegFormulier();
-toonLading();
 
 // Mijn anker: welk schip ligt in welke stad
 let schipAanpassen = null;
@@ -1305,15 +441,7 @@ function schipRegel(a, metStad) {
     if (schipAanpassen?.id === a.id) leegSchip();
     bewaarAnker();
   };
-  const varen = el('button', 'naar vloot', 'klein');
-  varen.onclick = () => {
-    if (!confirm((a.naam || a.type) + ' uit ' + a.stad + ' meenemen in je vloot?')) return;
-    vloot.schepen.push({id: 'v-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), type: a.type, naam: a.naam, up: {...(a.up || {})}});
-    ankers = ankers.filter(x => x.id !== a.id);
-    if (schipAanpassen?.id === a.id) leegSchip();
-    bewaarAnker(); bewaarVloot();
-  };
-  li.append(img, tekst, varen, pas, weg);
+  li.append(img, tekst, pas, weg);
   return li;
 }
 
@@ -1327,16 +455,10 @@ function toonAnker() {
   }));
 }
 
-function toonStadSchepen(stad) {
-  $('stadSchepen').replaceChildren(...schepenIn(stad).map(a => schipRegel(a)));
-}
-
 function bewaarAnker() {
   try { localStorage.setItem(ANKER_SLEUTEL, JSON.stringify(ankers)); }
   catch (e) { alert('Bewaren lukt niet in deze browser.'); }
   toonAnker();
-  if (gekozen) toonStadSchepen(gekozen.naam);
-  toonLijst();
 }
 
 
@@ -1357,7 +479,7 @@ function vulSchip(a) {
 }
 
 function naarPagina(id) {
-  [...$('menu').children].find(b => b.dataset.p === id).click();
+  $('menu').querySelector('button[data-p="' + id + '"]').click();
 }
 
 $('aStad').append(new Option('(kies)', ''), ...STEDEN.map(s => new Option(s.naam, s.naam)));
@@ -1375,103 +497,16 @@ $('aErbij').onclick = () => {
   leegSchip();
   bewaarAnker();
 };
-$('stadSchipErbij').onclick = () => {
-  const stad = gekozen.naam;
-  naarPagina('pAnker'); leegSchip(); $('aStad').value = stad; $('aNaam').focus();
-};
 toonUpgradeStand('a');
 toonAnker();
+$('aPlaatsen').textContent = STEDEN.filter(s => s.ankerplaats).map(s => s.naam).join(', ');
 
-// Mijn vloot: de schepen die nu varen. Cijfers: website, Game info > Ships en Crew (v0.2799)
-const VLOOT_SLEUTEL = eigenSleutel('wop-logboek-vloot');
-let vloot = {crew: '', uren: 6, schepen: []};
-try { vloot = {...vloot, ...JSON.parse(localStorage.getItem(VLOOT_SLEUTEL))}; } catch (e) {}
-const FOOD_PER_MAN_PER_UUR = 38.7 / 100;   // echte uren op zee
-let vlootAanpassen = null;
-
+// Cijfers: website, Game info > Ships en Crew (v0.2799)
 function schipWaarden(s) {
   const [, , kost, laad, kanonnen, crew, knopen] = SCHEPEN.find(x => x[0] === s.type);
   const [, c, l, k, cab, v] = UPGRADES[s.type], up = n => s.up[n] || 0;
   return {kost, laad: laad + l * up('cargo'), kanonnen: kanonnen + k * up('cannons'), crew: crew + c * up('crew'),
     cabins: cab * up('cabins'), knopen: Math.round((knopen + v * up('sails')) * 10) / 10};
-}
-
-function tabelVan(rijen) {
-  const t = el('table');
-  for (const [a, b] of rijen) { const tr = el('tr'); tr.append(el('td', a), el('td', b)); t.append(tr); }
-  return t;
-}
-
-function toonFood() {
-  const crew = cijfers($('mCrew').value), uren = cijfers($('mUren').value);
-  if (!crew || !uren) return $('mFood').replaceChildren(el('p', 'Vul je crew en het aantal speluren in.', 'uitleg'));
-  const nodig = u => Math.ceil(crew * FOOD_PER_MAN_PER_UUR * u);
-  $('mFood').replaceChildren(
-    tabelVan([[uren + ' speluren op zee (' + Math.round(uren * 5) + ' minuten echt)', nodig(uren / 12) + ' food']]),
-    el('p', 'Minimaal, zonder visser. Een visser vangt onderweg eten en dan heb je minder nodig.', 'uitleg'));
-}
-
-function toonVloot() {
-  toonFood();
-  const lijst = vloot.schepen.map(s => ({s, w: schipWaarden(s)}));
-  const som = veld => lijst.reduce((t, x) => t + x.w[veld], 0);
-  const nav = mijnVloot.nav || 0, crew = Number(vloot.crew) || 0;
-  if (!lijst.length) $('mTotaal').replaceChildren(el('p', 'Nog geen schepen. Voeg ze hieronder toe.', 'uitleg'));
-  else {
-    const meldingen = [];
-    if (som('kost') > nav) meldingen.push('Je komt ' + (som('kost') - nav) + ' navigatie tekort: je vloot vaart langzamer.');
-    if (crew > som('crew')) meldingen.push('Te veel crew: er passen er ' + som('crew') + '.');
-    $('mTotaal').replaceChildren(tabelVan([
-      ['Cargo ruimte', String(som('laad'))], ['Cabins', String(som('cabins'))],
-      ['Crew hoogstens', String(som('crew'))], ['Kanonnen', String(som('kanonnen'))],
-      ['Navigatie gebruikt', som('kost') + ' van ' + nav],
-      ['Snelheid (langzaamste schip)', Math.min(...lijst.map(x => x.w.knopen)).toLocaleString('nl-NL') + ' knopen']]),
-      ...meldingen.map(m => el('p', m, 'tekort')));
-  }
-  $('vLijst').replaceChildren(...lijst.map(({s, w}) => {
-    const li = el('li'), img = el('img', '', 'schip'), tekst = el('div'), pas = el('button', 'aanpassen', 'klein'), weg = el('button', 'weg', 'klein');
-    img.src = schipBeeld(s.type); img.alt = s.type;
-    tekst.append(el('span', s.naam ? s.naam + ' (' + s.type + ')' : s.type), ...schipUitleg(s));
-    pas.onclick = () => vulVloot(s);
-    weg.onclick = () => {
-      if (!confirm('Dit schip uit je vloot halen?')) return;
-      vloot.schepen = vloot.schepen.filter(x => x.id !== s.id);
-      if (vlootAanpassen?.id === s.id) leegVloot();
-      bewaarVloot();
-    };
-    const anker = el('button', 'naar anker', 'klein');
-    anker.onclick = () => {
-      const stad = hierStad();
-      if (!stad) return alert('Vul eerst rechts bij "Ik ben nu in" de stad in waar je bent.');
-      if (!confirm((s.naam || s.type) + ' aan anker leggen in ' + stad + '?')) return;
-      ankers = [...ankers, {id: 'schip-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), stad, type: s.type, naam: s.naam || '', up: {...(s.up || {})}}];
-      vloot.schepen = vloot.schepen.filter(x => x.id !== s.id);
-      if (vlootAanpassen?.id === s.id) leegVloot();
-      bewaarVloot(); bewaarAnker();
-    };
-    li.append(img, tekst, anker, pas, weg);
-    return li;
-  }));
-}
-
-// Rekenblokje: hoeveel schepen van een gekozen type kan je varen, op basis van je navigatiepunten.
-$('rkType').append(...SCHEPEN.map(s => new Option(s[0], s[0])));
-function toonRekenblok() {
-  const type = $('rkType').value, nav = Number($('rkNav').value.replace(',', '.')) || 0;
-  const [, vanaf, kost] = SCHEPEN.find(s => s[0] === type);
-  if (!nav) { $('rkUit').textContent = ''; return; }
-  const max = nav >= vanaf ? Math.floor(nav / kost) : 0;
-  $('rkUit').textContent = nav < vanaf ? 'Pas vanaf level ' + vanaf + '.' : 'Je kan er ' + max + ' varen.';
-}
-$('rkType').onchange = toonRekenblok;
-$('rkNav').oninput = toonRekenblok;
-$('rkType').value = 'Barque';
-toonRekenblok();
-
-function bewaarVloot() {
-  try { localStorage.setItem(VLOOT_SLEUTEL, JSON.stringify(vloot)); }
-  catch (e) { alert('Bewaren lukt niet in deze browser.'); }
-  toonVloot();
 }
 
 function upInvoer(p = 'm') { return Object.fromEntries(SOORTEN.map(([k]) => [k, cijfers($(p + 'U-' + k).value) || 0]).filter(x => x[1])); }
@@ -1503,84 +538,6 @@ function schipUitleg(s) {
     el('small', ups.length ? 'Upgrades: ' + ups.join(', ') : 'Geen upgrades'),
     el('small', 'Upgrades over: ' + (UPGRADES[s.type][0] - Object.values(s.up).reduce((a, n) => a + n, 0)))];
 }
-
-// Voor navigatie telt het totaal mee in de vloot en op de pagina Schepen
-const SKILLS = [['nav', 'Navigation'], ['weapon', 'Weapons'], ['fence', 'Fencing'], ['trade', 'Trading']];
-const skill = k => vloot.skills?.[k] || {eigen: '', extra: ''};
-
-function toonSkillTotaal(k) {
-  const s = skill(k), totaal = (Number(s.eigen) || 0) + (Number(s.extra) || 0);
-  $('mS-' + k + '-totaal').textContent = totaal || '–';
-  return totaal;
-}
-
-function vulSkills() {
-  const extra = Number(skill('nav').extra) || 0;
-  // het level op de pagina Schepen is het totaal
-  vloot.skills = {...vloot.skills, nav: {eigen: Math.max(0, (mijnVloot.nav || 0) - extra), extra: skill('nav').extra}};
-  for (const [k] of SKILLS) {
-    $('mS-' + k + '-eigen').value = skill(k).eigen;
-    $('mS-' + k + '-extra').value = skill(k).extra;
-    toonSkillTotaal(k);
-  }
-}
-
-function wijzigSkill(k) {
-  vloot.skills = {...vloot.skills, [k]: {eigen: cijfers($('mS-' + k + '-eigen').value) ?? '', extra: cijfers($('mS-' + k + '-extra').value) ?? ''}};
-  const totaal = toonSkillTotaal(k);
-  if (k === 'nav') { mijnVloot.nav = totaal; bewaarSchepen(); }
-  bewaarVloot();
-}
-
-function leegVloot() {
-  vlootAanpassen = null;
-  $('mKop').textContent = 'Schip toevoegen'; $('mErbij').textContent = 'Erbij'; $('mStop').hidden = true;
-  $('mNaam').value = '';
-  for (const [k] of SOORTEN) $('mU-' + k).value = '';
-  toonUpgradeStand();
-}
-
-function vulVloot(s) {
-  vlootAanpassen = s;
-  $('mKop').textContent = 'Schip aanpassen'; $('mErbij').textContent = 'Opslaan'; $('mStop').hidden = false;
-  $('mType').value = s.type; $('mNaam').value = s.naam;
-  for (const [k] of SOORTEN) $('mU-' + k).value = s.up[k] || '';
-  toonUpgradeStand();
-  $('mKop').scrollIntoView();
-}
-
-$('mType').append(...SCHEPEN.map(s => new Option(s[0], s[0])));
-maakUpVelden('m');
-$('mType').onchange = () => toonUpgradeStand();
-$('mCrew').value = vloot.crew; $('mUren').value = vloot.uren;
-$('mCrew').oninput = () => { vloot.crew = cijfers($('mCrew').value) || ''; bewaarVloot(); toonMoraalVak(); };
-$('mUren').oninput = () => { vloot.uren = cijfers($('mUren').value) || ''; bewaarVloot(); };
-$('mStop').onclick = leegVloot;
-$('mSkills').append(...SKILLS.map(([k, naam]) => {
-  const tr = el('tr');
-  tr.append(el('td', naam));
-  for (const [deel, kop] of [['eigen', 'Mijn level'], ['extra', 'Van specialisten']]) {
-    const td = el('td'), i = el('input', '', 'getal');
-    i.id = 'mS-' + k + '-' + deel; i.inputMode = 'numeric'; i.ariaLabel = naam + ' ' + kop;
-    i.oninput = () => wijzigSkill(k);
-    td.append(i); tr.append(td);
-  }
-  const totaal = el('td', '', 'winst');
-  totaal.id = 'mS-' + k + '-totaal';
-  tr.append(totaal);
-  return tr;
-}));
-vulSkills();
-$('mErbij').onclick = () => {
-  if (!toonUpgradeStand()) return alert('Niet opgeslagen. ' + $('mFout').textContent + ' Vul het aantal upgrades in, niet de waarde.');
-  const schip = {id: vlootAanpassen?.id || 'vloot-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-    type: $('mType').value, naam: $('mNaam').value.trim(), up: upInvoer()};
-  vloot.schepen = vlootAanpassen ? vloot.schepen.map(s => s.id === schip.id ? schip : s) : [...vloot.schepen, schip];
-  leegVloot();
-  bewaarVloot();
-};
-leegVloot();
-toonVloot();
 
 // Specialisten: handmatig ingevuld, want elke specialist heeft maar een deel van alle kwalificaties
 const SPECIALISMEN = ['Mate', 'Medic', 'Carpenter', 'Cannoneer', 'Merchant', 'Soldier', 'Fisher', 'Cook', 'Lookout', '1st Officer'];
@@ -1770,7 +727,6 @@ function toonKandidaatVak() {
 
 function toonSpecialisten() {
   toonKandidaatVak();
-  toonMoraalVak();
   const groepen = {};
   for (const s of specialisten) (groepen[s.specialisme] || (groepen[s.specialisme] = [])).push(s);
   const namen = [...new Set([...SPECIALISMEN, ...Object.keys(groepen)])];
@@ -1827,154 +783,50 @@ $('spErbij').onclick = () => {
 };
 leegSpecialist();
 
-// Crew moraal meten: geen vaste formule bekend voor hoeveel cook-moraalpunten je nodig hebt per crewlid,
-// dus leggen we Danny's eigen metingen vast (crew nu, cooks nu, en of moraal op dat moment steeg/daalde)
-// om er zelf een vuistregel uit te halen.
-const MORAAL_SLEUTEL = eigenSleutel('wop-logboek-moraal');
-let moraalMetingen = [];
-try { moraalMetingen = JSON.parse(localStorage.getItem(MORAAL_SLEUTEL)) || []; } catch (e) {}
-const bewaarMoraal = () => { try { localStorage.setItem(MORAAL_SLEUTEL, JSON.stringify(moraalMetingen)); } catch (e) {} };
-
-// Som van "Morale bonus at sea" van alle Cooks (ze stapelen op, zie Specialisten-uitleg) - komt dus
-// vanzelf mee uit wat Danny al bij Specialisten heeft ingevuld, geen aparte invoer nodig.
-function cookPuntenNu() {
-  return specialisten.filter(s => s.specialisme === 'Cook')
-    .reduce((som, s) => som + s.eigenschappen.reduce((n, e) => n + (getallenUit(e.waarde)[0] || 0), 0), 0);
-}
-function moraalVerhouding(m) { return m.cookPunten ? m.crew / m.cookPunten : null; }
-
-function toonMoraalVak() {
-  const crew = Number(vloot.crew) || 0, cookPunten = cookPuntenNu();
-  $('moraalNu').textContent = crew && cookPunten
-    ? 'Nu: ' + crew + ' crew, ' + fmtGetal(cookPunten) + ' cook-moraalpunten samen (verhouding ' + fmtGetal(crew / cookPunten) + ' crew per punt).'
-    : 'Vul eerst je crew in bij Mijn vloot' + (cookPunten ? '' : ' en minstens één Cook bij Specialisten') + ' om een meting op te slaan.';
-  $('moraalErbij').disabled = !(crew && cookPunten);
-
-  const t = el('table'), kr = el('tr');
-  kr.append(el('th', 'Datum'), el('th', 'Crew'), el('th', 'Cook-punten'), el('th', 'Per punt'), el('th', 'Moraal'), el('th', ''));
-  t.append(kr);
-  const STATUS_TEKST = {stijgt: 'Stijgt', stabiel: 'Blijft gelijk', daalt: 'Daalt'};
-  [...moraalMetingen].reverse().forEach(m => {
-    const tr = el('tr'), weg = el('button', '×', 'klein');
-    weg.onclick = () => { moraalMetingen = moraalMetingen.filter(x => x !== m); bewaarMoraal(); toonMoraalVak(); };
-    tr.append(el('td', new Date(m.gemaakt).toLocaleDateString('nl-NL')), el('td', String(m.crew)), el('td', fmtGetal(m.cookPunten)),
-      el('td', fmtGetal(moraalVerhouding(m))), el('td', STATUS_TEKST[m.status] + (m.waarde ? ' (' + m.waarde + ')' : '')));
-    const wegTd = el('td'); wegTd.append(weg); tr.append(wegTd);
-    t.append(tr);
-  });
-  $('moraalTabel').replaceChildren(moraalMetingen.length ? t : el('p', 'Nog geen metingen.', 'uitleg'));
-
-  const daalt = moraalMetingen.filter(m => m.status === 'daalt').map(moraalVerhouding).filter(v => v != null);
-  const goed = moraalMetingen.filter(m => m.status !== 'daalt').map(moraalVerhouding).filter(v => v != null);
-  if (!daalt.length || !goed.length) {
-    $('moraalAdvies').textContent = moraalMetingen.length
-      ? 'Nog te weinig soorten metingen voor een vuistregel: nodig zijn zowel situaties waarin het goed gaat als waarin moraal daalt.'
-      : '';
-  } else {
-    const minDaalt = Math.min(...daalt), maxGoed = Math.max(...goed);
-    $('moraalAdvies').textContent = minDaalt > maxGoed
-      ? 'Vuistregel tot nu toe: onder ' + fmtGetal(maxGoed) + ' crew per cook-punt bleef je moraal goed; vanaf ' + fmtGetal(minDaalt) + ' zag je hem dalen. Blijf lager dan ' + fmtGetal(maxGoed) + ' crew per cook-punt.'
-      : 'De metingen spreken elkaar nog tegen (bij een vergelijkbare verhouding ging het soms goed, soms niet) — er spelen waarschijnlijk ook andere dingen mee (bv. rum aan boord). Meer metingen helpen.';
-  }
-}
-$('moraalErbij').onclick = () => {
-  const crew = Number(vloot.crew) || 0, cookPunten = cookPuntenNu();
-  if (!crew || !cookPunten) return;
-  moraalMetingen.push({gemaakt: new Date().toISOString(), crew, cookPunten, status: $('moraalStatus').value, waarde: $('moraalWaarde').value.trim()});
-  bewaarMoraal();
-  $('moraalWaarde').value = '';
-  toonMoraalVak();
-};
 toonSpecialisten();
 
-// Scuttle-jobs per stad: door Danny zelf verzameld (scuttle-lijst.js), puur informatief, niet aan te passen door bezoekers.
-const scuttleJobs = window.SCUTTLE_LIJST || [];
-
+// Scuttle & Capture per stad (jobs.js)
+const JOBS = window.JOBS || {steden: {}, klassen: []};
+const klasseNaam = k => SCHEPEN[k - 1][0];
+function schipCel(klasse) {
+  const td = el('td'), img = el('img', '', 'icoon');
+  img.src = schipBeeld(klasseNaam(klasse)); img.alt = '';
+  td.append(img, klasseNaam(klasse));
+  return td;
+}
+let scSort = 0;
 function toonScuttle() {
-  if (!scuttleJobs.length) { $('scLijst').replaceChildren(el('p', 'Nog geen stad bekend.', 'uitleg')); return; }
+  const q = $('scZoek').value.trim().toLowerCase();
+  const rijen = Object.entries(JOBS.steden).filter(([n]) => n.toLowerCase().includes(q))
+    .sort((a, b) => (scSort ? a[1][scSort - 1] - b[1][scSort - 1] : 0) || a[0].localeCompare(b[0]));
+  if (!rijen.length) return $('scLijst').replaceChildren(el('p', 'Geen stad gevonden.', 'uitleg'));
   const t = el('table'), kr = el('tr');
-  kr.append(...['Stad', '', 'Scheepstype'].map(x => el('th', x)));
-  const typeNr = type => Math.max(0, SCHEPEN.findIndex(s => s[0] === type));
-  t.append(kr, ...[...scuttleJobs].sort((a, b) => typeNr(a.type) - typeNr(b.type) || a.stad.localeCompare(b.stad) || Date.parse(b.gemaakt) - Date.parse(a.gemaakt)).map(r => {
-    const tr = el('tr'), beeldTd = el('td'), img = el('img', '', 'icoon');
-    img.src = schipBeeld(r.type); img.alt = '';
-    beeldTd.append(img);
-    tr.append(el('td', r.stad), beeldTd, el('td', r.type));
+  ['Stad', 'Scuttle', 'Capture'].forEach((x, i) => {
+    const th = el('th', x, 'sorteer');
+    th.onclick = () => { scSort = i; toonScuttle(); };
+    kr.append(th);
+  });
+  t.append(kr, ...rijen.map(([n, [s, c]]) => {
+    const tr = el('tr');
+    tr.append(el('td', n), schipCel(s), schipCel(c));
     return tr;
   }));
   $('scLijst').replaceChildren(t);
 }
+$('scZoek').oninput = toonScuttle;
 toonScuttle();
-
-// Winstvak: wat uit Mijn lading levert hier meer op dan je betaalde
-const KLAP_SLEUTEL = 'wop-logboek-winstvak';
-// Aan boord: wat de meekijker in de linkerkolom van de handelaar zag; anders wat in Mijn lading staat
-// Aantal aan boord: laatste telling van de meekijker, plus wat daarna is opgeschreven
-function naTelling(r) { const m = eigenMeting()?.lading; return Boolean(m) && Date.parse(r.gemaakt) > m.gemaakt; }
-function aantalAanBoord(goed, partijen = rekenLading().partijen) {
-  const m = eigenMeting()?.lading;
-  if (!m) return partijen[goed].reduce((s, x) => s + x.n, 0);
-  return Math.max(0, alleRegels().filter(r => r.goed === goed && naTelling(r))
-    .reduce((n, r) => r.al ? n : eraf(r.soort) ? n - r.aantal : n + r.aantal, m.aantal[SPEL.indexOf(goed)]));
-}
-function toonRuim() {
-  const m = eigenMeting()?.lading, {partijen} = rekenLading();
-  const lijst = HANDEL.map(g => ({goed: g, n: aantalAanBoord(g, partijen)})).filter(r => r.n);
-  $('ruimLijst').replaceChildren(...lijst.map(r => {
-    const li = el('li'), img = el('img', '', 'icoon');
-    img.src = 'plaatjes/goed-' + r.goed + '.png'; img.alt = '';
-    li.append(img, r.n + ' ' + r.goed);
-    const bekend = opSchip(r.goed, partijen).filter(x => x.prijs != null), n = bekend.reduce((s, x) => s + x.n, 0);
-    if (n) {
-      const betaald = bekend.reduce((s, x) => s + x.n * x.prijs, 0);
-      li.append(el('small', betaald ? 'betaald ' + dollar(betaald / n) : 'buit', 'uitleg'));
-    }
-    return li;
+{
+  const t = el('table'), kr = el('tr');
+  kr.append(...['Schip', 'Navigation', 'Weapons', 'Fencing', 'Loon scuttle', 'Loon capture'].map(x => el('th', x)));
+  const loon = ([a, b]) => '$ ' + a.toLocaleString('nl-NL') + ' - ' + b.toLocaleString('nl-NL');
+  t.append(kr, ...JOBS.klassen.map((k, i) => {
+    const tr = el('tr');
+    tr.append(el('td', klasseNaam(i + 1)), el('td', String(k.nav)), el('td', String(k.waffen)), el('td', String(k.fechten)),
+      el('td', loon(k.versenken)), el('td', loon(k.kapern)));
+    return tr;
   }));
-  $('ruimInfo').textContent = (lijst.length ? '' : 'Geen handelswaar aan boord. ')
-    + (m ? (m.stad ? 'Geteld in ' + m.stad : 'Geteld op zee') + ', ' + m.datum.slice(0, 5) + ' om ' + m.tijd + (alleRegels().some(naTelling) ? ', daarna bijgewerkt met Mijn lading.' : '.')
-         : 'Uit Mijn lading. Druk bij een Merchant op F8, dan staat hier je echte lading.');
+  $('scEisen').replaceChildren(t);
 }
-// hoogste en laagste prijs die van dit goed in welke stad ook gezien is. Verkopen: hoog is goed; kopen: laag is goed
-function uitersten(goed, kopen) {
-  const alle = Object.keys(PRIJZEN).map(n => (kopen ? koop : verkoop)(n, goed)).filter(Boolean);
-  const e = el('div', '', 'uitersten');
-  if (alle.length) e.append(el('span', '▲ ' + dollar(Math.max(...alle)), kopen ? 'tekort' : 'goedkoop'),
-    el('span', '▼ ' + dollar(Math.min(...alle)), kopen ? 'goedkoop' : 'tekort'));
-  return e;
-}
-function toonVerkoop() {
-  toonRuim();
-  const stad = hierStad();
-  const heeftPrijs = Boolean(PRIJZEN[stad]);
-  $('winstStad').textContent = !stad ? '' : heeftPrijs ? 'In ' + stad + ', prijzen van ' + wanneer(stad) : 'Van ' + stad + ' heb je nog geen prijzen.';
-  const {partijen} = rekenLading();
-  let totaal = 0, aanBoord = 0, onbekend = 0;
-  const regels = [];
-  for (const g of HANDEL) {
-    const echt = opSchip(g, partijen);
-    aanBoord += echt.length;
-    const prijs = heeftPrijs ? verkoop(stad, g) : 0;
-    if (!prijs) continue;
-    onbekend += echt.filter(x => x.prijs == null).reduce((s, x) => s + x.n, 0);
-    const goed = echt.filter(x => x.prijs != null && prijs > x.prijs);
-    if (!goed.length) continue;
-    const n = goed.reduce((s, x) => s + x.n, 0), betaald = goed.reduce((s, x) => s + x.n * x.prijs, 0), winst = n * prijs - betaald;
-    totaal += winst;
-    const li = el('li'), kop = el('div'), img = el('img', '', 'icoon');
-    img.src = 'plaatjes/goed-' + g + '.png'; img.alt = '';
-    kop.append(img, n + ' ' + g);
-    li.append(kop, el('small', (betaald ? 'betaald ' + dollar(betaald / n) : 'buit') + ' · hier ' + dollar(prijs)),
-      el('div', 'winst ' + dollar(winst), 'goedkoop winst'), uitersten(g));
-    regels.push(li);
-  }
-  if (!regels.length && heeftPrijs) regels.push(el('li', aanBoord ? 'Niets uit je lading levert hier winst op.' : 'Er staat niets in Mijn lading.', 'uitleg'));
-  $('winstLijst').replaceChildren(...regels);
-  $('winstUitleg').textContent = [totaal ? 'Samen ' + dollar(totaal) + '. Verkoop in één keer: dan krijg je voor alles deze prijs, daarna zakt hij.' : '',
-    onbekend ? onbekend + ' stuks zonder bekende inkoopprijs staan er niet bij.' : ''].filter(Boolean).join(' ');
-}
-const HIER_SLEUTEL = eigenSleutel('wop-logboek-hier');
-function hierStad() { return $('hierStad').dataset.stad || ''; }
 
 // Typveld voor een stad: laat tijdens het typen alle steden zien waar die letters in zitten
 function stadVeld(id, naKiezen) {
@@ -2006,38 +858,6 @@ function stadVeld(id, naKiezen) {
   veld.onblur = () => { lijst.hidden = true; veld.value = veld.dataset.stad || ''; };
   return zet;
 }
-function toonKoop() {
-  const stad = hierStad(), echt = Boolean(PRIJZEN[stad]), lijst = stad ? slimLijst(stad) : [];
-  $('koopInfo').textContent = !stad ? 'Kies hierboven waar je bent.'
-    : !lijst.length ? (echt ? 'Hier is nu niets goedkoop genoeg.' : 'Nog niet bezocht, en niet bekend wat deze stad maakt.')
-    : echt ? 'Prijzen van ' + wanneer(stad) : 'Nog niet bezocht: verwachte prijzen (±).';
-  $('koopLijst').replaceChildren(...lijst.map(r => {
-    const li = el('li'), kop = el('div'), img = el('img', '', 'icoon'), ong = echt ? '' : '± ';
-    img.src = 'plaatjes/goed-' + r.goed + '.png'; img.alt = '';
-    kop.append(img, r.goed + ' ');
-    kop.append(el('span', r.k ? ong + dollar(r.k) : 'prijs onbekend', echt ? 'goedkoop' : 'verwacht'));
-    li.append(kop);
-    if (r.doel) li.append(el('small', 'naar ' + r.doel + ' ' + dollar(r.v) + ' · ' + afstand(stad, r.doel) + ' zeemijl'),
-      el('div', ong + '+' + (r.v - r.k).toLocaleString('nl-NL') + ' per stuk', echt ? 'goedkoop winst' : 'verwacht winst'));
-    li.append(uitersten(r.goed, true));
-    return li;
-  }));
-}
-const zetHier = stadVeld('hierStad', () => {
-  try { localStorage.setItem(HIER_SLEUTEL, hierStad()); localStorage.setItem(HIER_SLEUTEL + '-tijd', Date.now()); } catch (e) {}
-  toonVerkoop(); toonKoop();
-});
-{
-  let bewaardHier = '';
-  try { bewaardHier = localStorage.getItem(HIER_SLEUTEL) || ''; } catch (e) {}
-  zetHier(bewaardHier || '');
-}
-try { $('koopKlap').open = localStorage.getItem('wop-logboek-koopvak') !== 'dicht'; } catch (e) {}
-$('koopKlap').ontoggle = () => { try { localStorage.setItem('wop-logboek-koopvak', $('koopKlap').open ? 'open' : 'dicht'); } catch (e) {} };
-toonKoop();
-try { $('verkoopKlap').open = localStorage.getItem(KLAP_SLEUTEL) !== 'dicht'; } catch (e) {}
-$('verkoopKlap').ontoggle = () => { try { localStorage.setItem(KLAP_SLEUTEL, $('verkoopKlap').open ? 'open' : 'dicht'); } catch (e) {} };
-toonVerkoop();
 
 // Waar koop ik dit: steden die het goed maken, dichtstbij eerst
 function tabelMet(koppen, rijen) {
@@ -2081,62 +901,7 @@ $('wGoed').value = 'Rum';
 const zetWaarStad = stadVeld('wStad', toonWaar);
 $('wGoed').onchange = toonWaar;
 
-// Metingen van de meekijker (F8). Nieuwer dan wat er al staat? Dan gaat de meting voor.
-let meetVersie = 0, kandidaatVersie = 0, buitVersie = 0;
 const tijdSleutel = x => x && x.datum ? x.datum.split('.').reverse().join('') + (x.tijd || '') : '';
-
-function verwerkMeting() {
-  const m = window.METING;
-  if (!m || m.versie === meetVersie) return false;
-  meetVersie = m.versie;
-  let laatste = null;
-  for (const [stad, blokken] of Object.entries(m.steden || {})) {
-    const handel = ['koop', 'verkoop'].filter(s => blokken[s]).sort((a, b) => tijdSleutel(blokken[a]).localeCompare(tijdSleutel(blokken[b])));
-    for (const soort of handel) {
-      const b = blokken[soort];
-      if (tijdSleutel(b) < tijdSleutel(PRIJZEN[stad])) continue;
-      const stadData = PRIJZEN[stad] || (PRIJZEN[stad] = {goederen: Object.fromEntries(SPEL.map(g => [g, [0, 0, 0]]))});
-      SPEL.forEach((g, i) => {
-        const [, k, v] = stadData.goederen[g] || [0, 0, 0];
-        stadData.goederen[g] = soort === 'koop' ? [b.voorraad[i], b.prijs[i], v] : [b.voorraad[i], k, b.prijs[i]];
-      });
-      stadData.datum = b.datum; stadData.tijd = b.tijd; stadData.gekocht = b.gekocht; delete stadData.site;     // gekochte info: niet bezocht
-    }
-    const nw = blokken.nieuws;
-    if (nw && tijdSleutel({datum: nw.datum}) >= tijdSleutel({datum: NIEUWS[stad]?.gezien})) NIEUWS[stad] = {gezien: nw.datum, berichten: nw.berichten};
-    const ind = blokken.industrie;
-    if (ind && tijdSleutel(ind) >= tijdSleutel(INDUSTRIE[stad])) {
-      const maakt = SPEL.filter((g, i) => ind.verbruik[i] > 0).map(g => g + ' (' + ind.verbruik[SPEL.indexOf(g)] + ')');
-      INDUSTRIE[stad] = {gekocht: ind.gekocht, datum: ind.datum, tijd: ind.tijd, inwoners: ind.inwoners, groei: ind.groei,
-        bedrijven: maakt.length ? 'Maakt ' + maakt.join(', ') : 'Maakt niets',
-        goederen: Object.fromEntries(SPEL.map((g, i) => [g, [ind.vraag[i], ind.verbruik[i]]]))};
-    }
-  }
-  const hier = eigenMeting()?.hier;
-  if (hier) {
-    let handmatig = 0;
-    try { handmatig = Number(localStorage.getItem(HIER_SLEUTEL + '-tijd')) || 0; } catch (e) {}
-    if (hier.gemaakt > handmatig) {
-      zetHier(hier.stad);
-      try { localStorage.setItem(HIER_SLEUTEL, hier.stad); } catch (e) {}
-    }
-    $('meetInfo').textContent = 'Meekijker: laatst gelezen in ' + hier.stad + ', ' + new Date(hier.gemaakt).toLocaleTimeString('nl-NL') + '.';
-  }
-  const kandidaat = eigenMeting()?.kandidaat;
-  if (kandidaat && kandidaat.gemaakt !== kandidaatVersie) {
-    kandidaatVersie = kandidaat.gemaakt;
-    specKandidaat = kandidaat;
-    toonKandidaatVak();
-  }
-  const buit = eigenMeting()?.buit;
-  if (buit && buit.gemaakt !== buitVersie) {
-    buitVersie = buit.gemaakt;
-    buitKandidaat = buit;
-    toonBuitVak();
-  }
-  return true;
-}
-
 // Stadsprijzen van alle steden van de website (siteprijzen.js, elke minuut opgehaald door de meekijker).
 // Nieuwer dan wat er staat (speltijd)? Dan gaan die voor. eigen = de stad had al prijzen van jezelf (F8/kijk).
 let siteVersie = 0;
@@ -2152,21 +917,52 @@ function verwerkSite() {
   return true;
 }
 
-function ververs() {
-  const nieuwSite = verwerkSite();
-  if (!verwerkMeting() && !nieuwSite) return;
-  for (const id of ['vA', 'vB']) {
-    const kiezen = $(id), heeft = new Set([...kiezen.options].map(o => o.value));
-    for (const n of Object.keys(PRIJZEN)) if (!heeft.has(n)) kiezen.add(new Option(n, n), [...kiezen.options].find(x => x.value && x.value.localeCompare(n) > 0) || null);   // op alfabet ertussen
+// Handelsprijzen: alle goederen van een stad, of een goed in alle steden
+let prSort = 1;
+function toonPrijzen() {
+  const goed = $('prGoed').value, stad = $('prStad').dataset.stad || '';
+  const d = window.SITEPRIJZEN;
+  $('prInfo').textContent = d ? 'Prijzen van ' + d.datum + ' om ' + d.tijd + ' (speltijd)' : 'Nog geen prijzen.';
+  const geld = x => x ? dollar(x) : '–';
+  const t = el('table'), kr = el('tr');
+  if (stad) {
+    const p = PRIJZEN[stad];
+    if (!p) return $('prUit').replaceChildren(el('p', 'Nog geen prijzen van deze stad.', 'uitleg'));
+    kr.append(...['Goed', 'Voorraad', 'Koop', 'Verkoop'].map(x => el('th', x)));
+    t.append(kr, ...SPEL.map(g => {
+      const [voorraad, k, v] = p.goederen[g] || [0, 0, 0], tr = el('tr');
+      tr.append(goedCel(g), el('td', String(voorraad)), el('td', geld(k), k ? kleur(g, k) : ''), el('td', geld(v), v ? verkoopKleur(g, v) : ''));
+      return tr;
+    }));
+  } else {
+    const rijen = Object.keys(PRIJZEN).map(n => ({n, voorraad: (PRIJZEN[n].goederen[goed] || [0])[0], k: koop(n, goed), v: verkoop(n, goed)}))
+      .filter(r => (r.voorraad && r.k) || r.v);
+    // kopen: goedkoopste eerst (alleen wat er te koop is); verkopen: hoogste eerst
+    const koopbaar = r => r.voorraad && r.k ? r.k : Infinity;
+    rijen.sort((a, b) => (prSort === 1 ? koopbaar(a) - koopbaar(b) : prSort === 2 ? b.v - a.v : 0) || a.n.localeCompare(b.n));
+    ['Stad', 'Koop', 'Verkoop', 'Voorraad'].forEach((x, i) => {
+      const th = el('th', x, i < 3 ? 'sorteer' : '');
+      if (i < 3) th.onclick = () => { prSort = i; toonPrijzen(); };
+      kr.append(th);
+    });
+    t.append(kr, ...rijen.map(r => {
+      const tr = el('tr');
+      tr.append(el('td', (dicht(r.n) ? '⚔ ' : '') + r.n), el('td', r.voorraad ? geld(r.k) : '–', r.voorraad && r.k ? kleur(goed, r.k) : ''),
+        el('td', geld(r.v), r.v ? verkoopKleur(goed, r.v) : ''), el('td', String(r.voorraad)));
+      return tr;
+    }));
   }
-  if (gekozen) {
-    const plek = $('links').scrollTop;
-    kies(gekozen);
-    $('links').scrollTop = plek;
-  } else toonLijst();
-  toonVerkoop(); toonKoop();
-  toonLading(); toonAl();
-  if (!$('pVergelijk').hidden) toonVergelijk();
+  $('prUit').replaceChildren(t);
+}
+$('prGoed').append(...SPEL.map(g => new Option(g, g)));
+$('prGoed').value = 'Rum';
+const zetPrStad = stadVeld('prStad', toonPrijzen);
+$('prGoed').onchange = () => { zetPrStad(''); toonPrijzen(); };
+$('prAlle').onclick = () => { zetPrStad(''); toonPrijzen(); };
+
+function ververs() {
+  if (!verwerkSite()) return;
+  if (!$('pPrijzen').hidden) toonPrijzen();
   if (!$('pWaar').hidden) toonWaar();
 }
 ververs();
@@ -2177,92 +973,65 @@ setInterval(() => {
   s.onerror = () => s.remove();
   document.head.append(s);
 }, 20000);
-setInterval(() => {
-  const s = el('script');
-  s.src = 'meting.js?' + Date.now();
-  s.onload = () => { s.remove(); ververs(); };
-  s.onerror = () => s.remove();
-  document.head.append(s);
-}, 3000);
 
-// Vergelijk: de stad uit "Ik ben nu in" als stad 1 zetten
-$('vHier').onclick = () => {
-  const stad = hierStad();
-  if (!stad || !PRIJZEN[stad]) {
-    $('vMelding').textContent = stad ? 'Van ' + stad + ' heb je nog geen prijzen.' : 'Vul eerst rechts in waar je bent.';
-    return;
-  }
-  $('vMelding').textContent = '';
-  $('vA').value = stad;
-  if ($('vB').value === stad) $('vB').value = '';
-  toonVergelijk();
-};
-
-// Regel rechtsboven met de oorlogen, en hoe oud die stand is
-var wisselOpen = true;
-function toonOorlog() {
-  const o = window.OORLOG, uit = $('oorlogInfo');
-  if (!o) return uit.replaceChildren(el('small', 'Oorlogen nog niet opgehaald: start de meekijker.', 'uitleg'));
-  const met = vijanden().map(n => LANDNAAM[n]);
-  const oud = Date.now() - o.gehaald > 20 * 60000;
-  const toen = new Date(o.gehaald);
-  uit.replaceChildren(
-    el('div', met.length ? '⚔ ' + EIGENLAND + ' in oorlog met: ' + met.join(', ') : EIGENLAND + ' heeft nu geen oorlog', met.length ? 'tekort' : 'goedkoop'),
-    el('small', 'Bekeken om ' + toen.toLocaleTimeString('nl-NL', {hour: '2-digit', minute: '2-digit'})
-      + (oud ? (toen.toDateString() === new Date().toDateString() ? '' : ' op ' + toen.toLocaleDateString('nl-NL')) + '. Kan verouderd zijn: start de meekijker.' : ''), 'uitleg'),
-    ...oorlogWissels(o));
-}
-// de laatste wijzigingen die jouw land raken, nieuwste bovenaan
-function oorlogWissels(o) {
-  const klok = t => new Date(t).toLocaleTimeString('nl-NL', {hour: '2-digit', minute: '2-digit'});
-  const dag = t => new Date(t).toLocaleDateString('nl-NL', {day: 'numeric', month: 'numeric'});
-  const regels = (o.wijzigingen || []).flatMap(w => [['erbij', 'oorlog met '], ['weg', 'vrede met ']].flatMap(([soort, tekst]) =>
-    w[soort].filter(k => k.includes(LAND)).map(k => ({w, tekst: tekst + LANDNAAM[k[0] === LAND ? k[1] : k[0]]}))));
-  if (!regels.length) return [];
-  const vak = el('details'), kop = el('summary', 'Wijzigingen (' + regels.length + ')');
-  kop.style.cssText = 'font-size:15px;margin:2px 0';
-  vak.open = wisselOpen;
-  vak.ontoggle = () => { wisselOpen = vak.open; };
-  vak.append(kop, ...regels.reverse().slice(0, 10).map(r => el('p',
-    dag(r.w.tot) + ' tussen ' + klok(r.w.van) + ' en ' + klok(r.w.tot) + ': ' + r.tekst, 'uitleg')));
-  return [vak];
-}
-// Alles opnieuw tekenen als de oorlogen veranderd zijn
+// Alles opnieuw tekenen als de oorlogen veranderd zijn (dicht-status, prijzen, Waar koop)
 let oorlogStand = JSON.stringify([vijanden(), window.OORLOG?.steden]);
 function nieuweOorlog() {
-  toonOorlog();
   const nu = JSON.stringify([vijanden(), window.OORLOG?.steden]);
   if (nu === oorlogStand) return;
   oorlogStand = nu;
-  const plek = $('links').scrollTop;
-  if (gekozen) kies(gekozen);
-  toonLijst();
-  $('links').scrollTop = plek;
-  toonVerkoop(); toonKoop();
-  if (!$('pVergelijk').hidden) toonVergelijk();
+  if (!$('pPrijzen').hidden) toonPrijzen();
   if (!$('pWaar').hidden) toonWaar();
 }
-toonOorlog();
 setInterval(() => {
   const s = el('script');
   s.src = 'oorlog.js?' + Date.now();
   s.onload = () => { s.remove(); nieuweOorlog(); };
-  s.onerror = () => { s.remove(); toonOorlog(); };
+  s.onerror = () => s.remove();
   document.head.append(s);
 }, 30000);
 
-for (const b of $('menu').children) b.onclick = () => {
-  for (const x of $('menu').children) x.classList.toggle('aan', x === b);
+// Uitleg rechtsboven: korte tekst over de pagina die nu open staat
+const PAGINA_UITLEG = {
+  pStart: ['', ''],
+  pKaart: ['Zeekaart', 'Klik op een stad voor scuttle- en capture-info, afstand en prijzen. Zoek hierboven een stad om er snel naartoe te springen.'],
+  pPrijzen: ['Handelsprijzen', 'Prijzen van één goed in alle steden, of van één stad alle goederen. Kies een goed of typ een stad.'],
+  pWaar: ['Waar koop ik dit?', 'Zoek een goed op: je ziet welke steden het maken, en waar je het daarna met winst verkoopt.'],
+  pScuttle: ['Scuttle & Capture per stad', 'Alle 134 steden met het scheepstype voor scuttle en capture, en de levels en het loon die je ervoor nodig hebt.'],
+  pAnker: ['Mijn anker', 'Houd bij welke schepen je in welke stad aan anker hebt liggen, met hun upgrades.'],
+  pSpecialisten: ['Specialisten', 'Houd bij welke specialisten je hebt en wat ze samen aan je bemanning toevoegen.']
+};
+function toonUitleg(id) {
+  const [kop, tekst] = PAGINA_UITLEG[id] || ['', ''];
+  $('uitlegKop').textContent = kop;
+  $('uitlegTekst').textContent = tekst;
+}
+// Startpagina: lijst alle onderdelen op met hun uitleg, elk met een knop ernaartoe
+const STARTVOLGORDE = ['pKaart', 'pPrijzen', 'pWaar', 'pScuttle', 'pAnker', 'pSpecialisten'];
+function toonStart() {
+  $('stKop').replaceChildren(...STARTVOLGORDE.map(id => {
+    const [kop, tekst] = PAGINA_UITLEG[id];
+    const blok = el('div', '', 'stBlok');
+    const b = el('button', 'Ga naar', 'klein');
+    b.onclick = () => naarPagina(id);
+    blok.append(el('h3', kop), el('p', tekst, 'uitleg'), b);
+    return blok;
+  }));
+}
+
+const menuKnoppen = () => $('menu').querySelectorAll('button[data-p]');
+for (const b of menuKnoppen()) b.onclick = () => {
+  for (const x of menuKnoppen()) x.classList.toggle('aan', x === b);
   for (const p of document.querySelectorAll('.pagina')) p.hidden = p.id !== b.dataset.p;
-  if (b.dataset.p === 'pVergelijk') toonVergelijk();
-  if (b.dataset.p === 'pWaar') { zetWaarStad(hierStad() || gekozen?.naam || ''); toonWaar(); }
-  if (b.dataset.p === 'pVloot') { vulSkills(); toonVloot(); toonMoraalVak(); }
+  if (b.dataset.p === 'pPrijzen') toonPrijzen();
+  if (b.dataset.p === 'pWaar') toonWaar();
   if (b.dataset.p === 'pSpecialisten') toonSpecialisten();
-  if (b.dataset.p === 'pScuttle') toonScuttle();
-  if (b.dataset.p === 'pLading' && !aanpassen) leegFormulier();
+  toonUitleg(b.dataset.p);
   window.scrollTo(0, 0);
   for (const p of document.querySelectorAll('.pagina')) p.scrollTop = 0;
 };
+toonUitleg('pStart');
+toonStart();
 
 {
   const vak = el('label', 'Mijn profiel'), kies = el('select');
@@ -2288,7 +1057,6 @@ for (const b of $('menu').children) b.onclick = () => {
   $('menu').prepend(vak);
 }
 
-toonLijst();
 </script>
 <script src="kaart-manager.js"></script>
 </body>

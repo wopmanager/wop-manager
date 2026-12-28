@@ -4,20 +4,11 @@
   // De kaart is de kaart van de website: 4600 x 2575 kachels van 2 plaatjepunten, 40 graden breed (100W tot 60W) en 30 hoog (35N tot 5N)
   const BREED_PX = 9200, HOOG_PX = 5150, MAX_ZOOM = 2.5;
   const punt = (breed, lang) => [(100 - lang) * BREED_PX / 40, (35 - breed) * HOOG_PX / 30];
-  // tabel "sailing time" van de website: 100 zeemijl bij 10 knoop duurt 6,7 minuten echt
-  const minuten = (nm, knopen) => nm / knopen / 1.5;
-
   const venster = $('kVenster'), vlak = $('kVlak'), paneel = $('kPaneel');
   let zoom = 1, x = 0, y = 0, gekozenStad = null, uitgebreid = false, ingesteld = false;
 
   const lees = (sleutel, anders) => { try { return localStorage.getItem(sleutel) ?? anders; } catch (e) { return anders; } };
   const bewaar = (sleutel, waarde) => { try { localStorage.setItem(sleutel, waarde); } catch (e) {} };
-
-  function vlootSnelheid() {
-    const snel = vloot.schepen.map(s => schipWaarden(s).knopen);
-    return snel.length ? Math.min(...snel) : 11.4;
-  }
-  const snelheid = () => Number($('kKnopen').value.replace(',', '.')) || vlootSnelheid();
 
   // ---- schuiven en zoomen ------------------------------------------------
   function plaats() {
@@ -57,7 +48,7 @@
   });
   window.addEventListener('pointermove', e => {
     if (!sleep) return;
-    if (Math.hypot(e.clientX - sleep[2], e.clientY - sleep[3]) > 5) { gesleept = true; $('kVolg').checked = false; }
+    if (Math.hypot(e.clientX - sleep[2], e.clientY - sleep[3]) > 5) gesleept = true;
     if (!gesleept) return;
     x = e.clientX - sleep[0]; y = e.clientY - sleep[1];
     plaats();
@@ -65,7 +56,7 @@
   window.addEventListener('pointerup', () => { sleep = null; });
   $('kMeer').onclick = () => zoomNaar(1.4);
   $('kMinder').onclick = () => zoomNaar(1 / 1.4);
-  $('kAlles').onclick = () => { $('kVolg').checked = false; zoom = 0; plaats(); };
+  $('kAlles').onclick = () => { zoom = 0; plaats(); };
 
   // ---- steden ------------------------------------------------------------
   function maakSteden() {
@@ -99,10 +90,6 @@
   }
 
   // ---- paneel bij een stad -------------------------------------------------
-  function vanaf() {
-    const stad = hierStad();
-    return stad && POSITIE[stad] ? {naam: stad, plek: POSITIE[stad]} : null;
-  }
   // het spel wil honderdsten van graden: eerst noorderbreedte, dan westerlengte (18,43N 76,61W -> 1843 7661)
   const routepunt = naam => `/addwaypoint ${POSITIE[naam].map(g => Math.round(g * 100)).join(' ')} "${naam}"`;
 
@@ -117,17 +104,22 @@
     uit.push(sluit, kop, el('p', POSITIE[naam][0].toFixed(2) + '°N ' + POSITIE[naam][1].toFixed(2) + '°W', 'uitleg'));
     if (uitgebreid) uit.push(el('p', stad.vlag, 'uitleg'));
     if (dicht(naam)) uit.push(el('p', '⚔ ' + NIET_BINNEN, 'tekort winst'));
-
-    const van = vanaf();
-    if (van) {
-      // vanuit een stad (geen live schippositie) kennen we de echte vaarroute; anders rechte lijn als terugval
-      const echt = window.VAARAFSTAND?.[van.naam]?.[naam];
-      const nm = echt ?? mijlen(van.plek, POSITIE[naam]), min = minuten(nm, snelheid());
-      const klok = new Date(Date.now() + min * 60000).toLocaleTimeString('nl-NL', {hour: '2-digit', minute: '2-digit'});
-      uit.push(el('p', nm + ' zeemijl van ' + van.naam),
-        el('p', 'ETA ' + klok + ' (' + (min < 1 ? 'minder dan 1' : Math.round(min)) + ' min)', 'winst'));
-      if (uitgebreid) uit.push(el('p', (echt != null ? 'Langs de kust gevaren' : 'Rechte lijn') + ' bij ' + snelheid().toLocaleString('nl-NL') + ' knoop' + (echt != null ? '' : '; wind en land maken het langer') + '.', 'uitleg'));
-    } else uit.push(el('p', 'Afstand onbekend: nog geen positie.', 'uitleg'));
+    const job = JOBS.steden[naam];
+    if (job) {
+      const t = el('table');
+      [['Scuttle', job[0]], ['Capture', job[1]]].forEach(([soort, k]) => {
+        const tr = el('tr'), eis = JOBS.klassen[k - 1];
+        tr.append(el('td', soort), schipCel(k));
+        t.append(tr);
+        if (uitgebreid && eis) {
+          const rij = el('tr'), td = el('td', 'Nodig: Nav ' + eis.nav + ', Weapons ' + eis.waffen + ', Fencing ' + eis.fechten, 'uitleg');
+          td.colSpan = 2; rij.append(td); t.append(rij);
+        }
+      });
+      uit.push(t);
+    }
+    if (stad.ankerplaats) uit.push(el('p', '⚓ Ankerplaats op de zeekaart', 'uitleg'));
+    if (uitgebreid && stad.maakt.length) uit.push(el('p', 'Maakt: ' + stad.maakt.join(', ') + '.', 'uitleg'));
 
     paneel.classList.toggle('klein', !uitgebreid);
     const wissel = () => { uitgebreid = !uitgebreid; toonPaneel(); };
@@ -140,7 +132,7 @@
     }
 
     const p = PRIJZEN[naam];
-    if (!p) uit.push(el('p', 'Nog geen prijzen van deze stad.' + (stad.maakt.length ? ' Maakt: ' + stad.maakt.join(', ') + '.' : ''), 'uitleg'));
+    if (!p) uit.push(el('p', 'Nog geen prijzen van deze stad.', 'uitleg'));
     else {
       uit.push(el('p', 'Prijzen van ' + wanneer(naam) + ' (speltijd)', 'uitleg'));
       const {partijen} = rekenLading();
@@ -168,56 +160,42 @@
       try { await navigator.clipboard.writeText(regel.value); } catch (e) { document.execCommand('copy'); }
       kopieer.textContent = 'Gekopieerd ✓';
     };
-    const open = el('button', 'Naar stadpagina', 'klein');
-    open.onclick = () => { naarPagina('pSteden'); kies(stad); };
+    const open = el('button', 'Alle prijzen', 'klein');
+    open.onclick = () => { zetPrStad(naam); naarPagina('pPrijzen'); };
     uit.push(el('h4', 'Routepunt voor in het spel'), regel, kopieer, el('p', 'In het spel: Enter, Ctrl+V, Enter.', 'uitleg'), open);
     paneel.replaceChildren(...uit);
   }
 
-  // ---- eigen positie: zelf gekozen stad ("Ik ben nu in"), geen live meekijker ----
-  let vorigeHier = '';
-  function eigenSchip() {
-    const stad = hierStad();
-    return stad && POSITIE[stad] ? {breed: POSITIE[stad][0], lang: POSITIE[stad][1], stad} : null;
+  // ---- zoeken: spring naar een stad ---------------------------------------
+  $('kStadLijst').append(...STEDEN.map(s => new Option(s.naam, s.naam)).sort((a, b) => a.value.localeCompare(b.value)));
+  function gaNaarStad(tekst) {
+    const q = tekst.trim().toLowerCase();
+    if (!q) return;
+    const gevonden = STEDEN.find(s => s.naam.toLowerCase() === q) || STEDEN.find(s => s.naam.toLowerCase().startsWith(q))
+      || STEDEN.find(s => s.naam.toLowerCase().includes(q));
+    if (!gevonden) return;
+    gekozenStad = gevonden.naam; uitgebreid = false;
+    zoom = Math.max(zoom, 0.6);
+    centreer(...POSITIE[gevonden.naam]);
+    maakSteden(); toonPaneel();
   }
-  function toonSchip() {
-    const teken = $('kSchip'), stand = $('kStand'), s = eigenSchip();
-    teken.hidden = !s;
-    if (!s) { stand.textContent = 'Vul rechts bij "Ik ben nu in" je stad in om hem hier te zien.'; return; }
-    const [px, py] = punt(s.breed, s.lang);
-    teken.style.left = px + 'px'; teken.style.top = py + 'px';
-    teken.classList.remove('oud');
-    stand.textContent = 'Jouw positie: ' + s.stad;
-    if (s.stad !== vorigeHier) {
-      vorigeHier = s.stad;
-      if ($('kVolg').checked && !$('pKaart').hidden) centreer(s.breed, s.lang);
-    }
-  }
+  $('kZoek').addEventListener('keydown', e => { if (e.key === 'Enter') gaNaarStad($('kZoek').value); });
+  $('kZoek').addEventListener('change', () => gaNaarStad($('kZoek').value));
 
   // ---- knoppen -----------------------------------------------------------
   $('kGoed').append(new Option('(geen)', ''), ...SPEL.map(g => new Option(g, g)));
   $('kGoed').onchange = maakSteden;
-  $('kKnopen').value = lees(eigenSleutel('wop-logboek-knopen'), '');
-  $('kKnopen').oninput = () => { bewaar(eigenSleutel('wop-logboek-knopen'), $('kKnopen').value); toonPaneel(); };
-  $('kVolg').checked = lees('wop-logboek-volg', '1') === '1';
-  $('kVolg').onchange = () => { bewaar('wop-logboek-volg', $('kVolg').checked ? '1' : '0'); const s = eigenSchip(); if ($('kVolg').checked && s) { zoom = Math.max(zoom, 0.35); centreer(s.breed, s.lang); } };
   $('kKenmerken').checked = lees('wop-logboek-kenmerken', '1') === '1';
   $('kKenmerken').onchange = () => { bewaar('wop-logboek-kenmerken', $('kKenmerken').checked ? '1' : '0'); plaats(); };
 
   function openKaart() {
-    $('kKnopen').placeholder = vlootSnelheid().toLocaleString('nl-NL');
     maakSteden(); toonPaneel();
-    if (!ingesteld) {
-      ingesteld = true;
-      const s = eigenSchip();
-      if ($('kVolg').checked && s) { zoom = 0.35; centreer(s.breed, s.lang); }
-      else { zoom = 0; plaats(); }
-    } else plaats();
-    toonSchip();
+    if (!ingesteld) { ingesteld = true; zoom = 0; plaats(); }
+    else plaats();
   }
   // het menu wisselt de pagina's al; hier alleen de breedte en het opnieuw tekenen
   $('menu').addEventListener('click', e => {
-    const b = e.target.closest('button');
+    const b = e.target.closest('button[data-p]');
     if (!b) return;
     const kaart = b.dataset.p === 'pKaart';
     document.querySelector('.bord').classList.toggle('opKaart', kaart);
@@ -225,9 +203,6 @@
   });
   window.addEventListener('resize', () => { if (!$('pKaart').hidden) plaats(); });
 
-  toonSchip();
-  setInterval(toonSchip, 2000);
   setInterval(() => { if (!$('pKaart').hidden && !sleep) maakSteden(); }, 15000);    // oorlog en nieuwe prijzen
-  // op het tweede scherm: na F5 meteen weer de kaart
-  if (lees('wop-logboek-kaart', '0') === '1') naarPagina('pKaart');
+  naarPagina('pStart');   // de uitleg is de startpagina
 })();
