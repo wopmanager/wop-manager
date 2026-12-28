@@ -694,6 +694,34 @@
  "Naar Fleet Manager": [
   "Go to Fleet Manager",
   "Zu Fleet Manager"
+ ],
+ "Vul hiernaast je profiel in, en je kunt ook zien of je een stad wel of niet in kunt (vanwege natie-oorlog).": [
+  "Fill in your profile on the side, and you can also see whether or not you can enter a city (because of a nation war).",
+  "Trage nebenan dein Profil ein, und du siehst auch, ob du eine Stadt betreten kannst oder nicht (wegen eines Nationenkriegs)."
+ ],
+ "Hier kun je berekenen hoeveel schepen (en van welk type) je kunt varen met jouw level.": [
+  "Here you can calculate how many ships (and which type) you can sail with your level.",
+  "Hier kannst du berechnen, wie viele Schiffe (und welchen Typs) du mit deinem Level segeln kannst."
+ ],
+ "Hier kun je inzoomen en bij elke stad zien of ze een fort, bank en welke werf (shipyard) hebben: F = fort, B = bank, S5 = werf class 5. Klik op een stad om te zien welke scuttle- en capture-jobs er zijn en welke goederen de stad produceert. Klik bovenin op 'Prijzen van' om per goed de in- en verkoopprijzen te zien. De goederenprijzen worden elke 10 minuten ververst.": [
+  "Here you can zoom in and see for each city whether it has a fort, bank and which shipyard: F = fort, B = bank, S5 = shipyard class 5. Click a city to see which scuttle and capture jobs there are and which goods the city produces. Click 'Prices of' at the top to see the buy and sell prices per good. Goods prices are refreshed every 10 minutes.",
+  "Hier kannst du hineinzoomen und bei jeder Stadt sehen, ob sie ein Fort, eine Bank und welche Werft hat: F = Fort, B = Bank, S5 = Werft Klasse 5. Klicke auf eine Stadt, um zu sehen, welche Scuttle- und Capture-Jobs es gibt und welche Güter die Stadt herstellt. Klicke oben auf 'Preise von', um pro Gut die Kauf- und Verkaufspreise zu sehen. Die Güterpreise werden alle 10 Minuten aktualisiert."
+ ],
+ "Hier kun je per goed zien wat de prijzen zijn in elke stad.": [
+  "Here you can see per good what the prices are in every city.",
+  "Hier siehst du pro Gut, wie die Preise in jeder Stadt sind."
+ ],
+ "Hier kun je terugvinden welke scuttle- en capture-jobs er bij elke stad horen.": [
+  "Here you can look up which scuttle and capture jobs belong to each city.",
+  "Hier findest du, welche Scuttle- und Capture-Jobs zu welcher Stadt gehören."
+ ],
+ "Hier kun je invullen welke schepen je voor anker hebt liggen en waar ze liggen. Ook kun je hier aangeven welke upgrades een schip heeft.": [
+  "Here you can fill in which ships you have at anchor and where they lie. You can also enter which upgrades a ship has.",
+  "Hier kannst du eintragen, welche Schiffe du vor Anker hast und wo sie liegen. Du kannst hier auch angeben, welche Upgrades ein Schiff hat."
+ ],
+ "Hier kun je je eigen specialisten invullen met hun skills, zo heb je een beter overzicht van wat je hebt.": [
+  "Here you can enter your own specialists with their skills, so you have a better overview of what you have.",
+  "Hier kannst du deine eigenen Spezialisten mit ihren Fähigkeiten eintragen, damit du einen besseren Überblick hast, was du hast."
  ]
 };
 

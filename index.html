@@ -166,11 +166,12 @@
     <img class="spijker l" src="plaatjes/spijker.png" alt=""><img class="spijker r" src="plaatjes/spijker.png" alt="">
     <h2>Welkom bij WoP-manager</h2>
     <p class="uitleg">WoP-manager is een hulppagina voor het spel World of Pirates, gemaakt door spelers voor spelers. Je vindt hier scuttle- en capture-informatie, handelsprijzen, en meer, allemaal bij elkaar.</p>
+    <p class="uitleg">Vul hiernaast je profiel in, en je kunt ook zien of je een stad wel of niet in kunt (vanwege natie-oorlog).</p>
     <p class="tekort">Let op: deze site slaat niets op een server op. Alles wat je hier invult blijft alleen in jouw eigen browser. Vul hier nooit je echte e-mailadres, wachtwoord of andere persoonlijke gegevens in.</p>
     <h2>Wat kun je hier doen</h2>
     <div id="stKop"></div>
     <h2>Fleet Manager</h2>
-    <p class="uitleg">Reken uit hoeveel navigatie je nodig hebt om je schepen samen te laten varen, en hoeveel je nog over hebt.</p>
+    <p class="uitleg">Hier kun je berekenen hoeveel schepen (en van welk type) je kunt varen met jouw level.</p>
     <a href="Fleet-Manager.html" class="plank" style="display:inline-block;padding:6px 14px;text-decoration:none;color:inherit">Naar Fleet Manager</a>
   </div>
   <div id="pKaart" class="pagina" hidden>
@@ -994,12 +995,12 @@ setInterval(() => {
 // Uitleg rechtsboven: korte tekst over de pagina die nu open staat
 const PAGINA_UITLEG = {
   pStart: ['', ''],
-  pKaart: ['Zeekaart', 'Klik op een stad voor scuttle- en capture-info, afstand en prijzen. Zoek hierboven een stad om er snel naartoe te springen.'],
-  pPrijzen: ['Handelsprijzen', 'Prijzen van één goed in alle steden, of van één stad alle goederen. Kies een goed of typ een stad.'],
+  pKaart: ['Zeekaart', "Hier kun je inzoomen en bij elke stad zien of ze een fort, bank en welke werf (shipyard) hebben: F = fort, B = bank, S5 = werf class 5. Klik op een stad om te zien welke scuttle- en capture-jobs er zijn en welke goederen de stad produceert. Klik bovenin op 'Prijzen van' om per goed de in- en verkoopprijzen te zien. De goederenprijzen worden elke 10 minuten ververst."],
+  pPrijzen: ['Handelsprijzen', 'Hier kun je per goed zien wat de prijzen zijn in elke stad.'],
   pWaar: ['Waar koop ik dit?', 'Zoek een goed op: je ziet welke steden het maken, en waar je het daarna met winst verkoopt.'],
-  pScuttle: ['Scuttle & Capture per stad', 'Alle 134 steden met het scheepstype voor scuttle en capture, en de levels en het loon die je ervoor nodig hebt.'],
-  pAnker: ['Mijn anker', 'Houd bij welke schepen je in welke stad aan anker hebt liggen, met hun upgrades.'],
-  pSpecialisten: ['Specialisten', 'Houd bij welke specialisten je hebt en wat ze samen aan je bemanning toevoegen.']
+  pScuttle: ['Scuttle & Capture per stad', 'Hier kun je terugvinden welke scuttle- en capture-jobs er bij elke stad horen.'],
+  pAnker: ['Mijn anker', 'Hier kun je invullen welke schepen je voor anker hebt liggen en waar ze liggen. Ook kun je hier aangeven welke upgrades een schip heeft.'],
+  pSpecialisten: ['Specialisten', 'Hier kun je je eigen specialisten invullen met hun skills, zo heb je een beter overzicht van wat je hebt.']
 };
 function toonUitleg(id) {
   const [kop, tekst] = PAGINA_UITLEG[id] || ['', ''];
